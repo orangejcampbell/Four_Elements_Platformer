@@ -95,6 +95,7 @@ movie_writer/movie_file="video.avi"
 2d_physics/layer_4="Spikes"
 2d_physics/layer_5="Water"
 2d_physics/layer_6="Lava"
+2d_physics/layer_7="Buttons and switches"
 
 [physics]
 

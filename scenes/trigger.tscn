@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://da12emfprtf33"]
+
+[ext_resource type="Script" uid="uid://l1ef4ionj1d2" path="res://scripts/trigger.gd" id="1_du5ex"]
+
+[node name="Trigger" type="Node"]
+script = ExtResource("1_du5ex")
