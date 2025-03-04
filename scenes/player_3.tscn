@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://u2eo5jjed5nn"]
+
+[ext_resource type="PackedScene" uid="uid://wve4hks2v0cs" path="res://scenes/player.tscn" id="1_d8g3h"]
+[ext_resource type="Script" path="res://scripts/player3.gd" id="2_ib07y"]
+[ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="2_oljrk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0qb86"]
+atlas = ExtResource("2_oljrk")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bjf0"]
+atlas = ExtResource("2_oljrk")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpym7"]
+atlas = ExtResource("2_oljrk")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g1o84"]
+atlas = ExtResource("2_oljrk")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4evk3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0qb86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bjf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpym7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g1o84")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="Player 3" instance=ExtResource("1_d8g3h")]
+collision_mask = 17
+script = ExtResource("2_ib07y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_4evk3")
+animation = &"idle"
+autoplay = "idle"

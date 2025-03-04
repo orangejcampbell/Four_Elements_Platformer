@@ -1,0 +1,53 @@
+[gd_scene load_steps=9 format=3 uid="uid://cwvbv15um45a5"]
+
+[ext_resource type="PackedScene" uid="uid://wve4hks2v0cs" path="res://scenes/player.tscn" id="1_bw8mn"]
+[ext_resource type="Script" path="res://scripts/player4.gd" id="2_h1knx"]
+[ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="2_vc8w4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_37yx7"]
+atlas = ExtResource("2_vc8w4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8vegd"]
+atlas = ExtResource("2_vc8w4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgm2m"]
+atlas = ExtResource("2_vc8w4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a842m"]
+atlas = ExtResource("2_vc8w4")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jf4k0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_37yx7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8vegd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgm2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a842m")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="Player 4" instance=ExtResource("1_bw8mn")]
+collision_mask = 33
+script = ExtResource("2_h1knx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_jf4k0")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="DeathCollisionArea" parent="." index="2"]
+collision_mask = 24

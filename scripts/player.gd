@@ -1,0 +1,52 @@
+class_name Player
+extends CharacterBody2D
+
+@onready var gamemanager = %"GameManager"
+const SPEED = 100.0
+const ACCEL = 400.0
+const FRIC = 250.0
+const TURN = 550.0
+const JUMP_HEIGHT = 24.0
+@export var player_number := 0
+
+var jumping := false
+var deltaHeight := 0.0
+
+func _physics_process(delta: float) -> void:
+	handleJump()
+	if is_on_floor():
+		deltaHeight = 0
+	else:
+		velocity += get_gravity() * delta
+	handleMove(delta)
+	move_and_slide()
+	deltaHeight += velocity.y
+
+func handleJump() -> void:
+	jumping = Input.is_action_pressed(action("jump"))
+	if jumping and is_on_floor():
+		velocity.y = calculateJumpVelocity()
+
+func handleMove(delta: float) -> void:
+	var direction := Input.get_axis(action("left"), action("right"))
+	if direction:
+		if direction * velocity.x < 0:
+			if is_on_floor():
+				velocity.x = move_toward(velocity.x, direction * SPEED, TURN * delta)
+			else:
+				velocity.x = move_toward(velocity.x, direction * SPEED, ACCEL * delta)
+		elif is_on_floor():
+			velocity.x = move_toward(velocity.x, direction * SPEED, ACCEL * delta)
+		else:
+			velocity.x = move_toward(velocity.x, direction * SPEED, FRIC * delta)
+	else:
+		velocity.x = move_toward(velocity.x, 0, FRIC * delta)
+
+func calculateJumpVelocity() -> float:
+	return -sqrt(2.0 * get_gravity().y * JUMP_HEIGHT)
+
+func action(a: String) -> String:
+	return "p{0} {1}".format([player_number, a])
+
+func _on_area_2d_body_entered(_body: Node2D) -> void:
+	gamemanager.die()
