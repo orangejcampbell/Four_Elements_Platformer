@@ -1,5 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1741057979
+::res://::1741058580
 icon.svg::CompressedTexture2D::7758338765821114058::1733255186::1733255193::1::::<><>::
 ::res://assets/::1741057793
 ::res://assets/sprites/::1741057793
@@ -9,7 +9,7 @@ player_2.png::CompressedTexture2D::5170940953585909391::1733359507::1733359510::
 player_3.png::CompressedTexture2D::349409260181526391::1736809979::1736810054::1::::<><>::
 player_4.png::CompressedTexture2D::6236940419915908117::1736988403::1736988424::1::::<><>::
 tileset_test.png::CompressedTexture2D::7025381088947273043::1738712411::1738712414::1::::<><>::
-::res://scenes/::1741057785
+::res://scenes/::1741058056
 cloud.tscn::PackedScene::4796741058305568576::1739835643::0::1::::<><>::res://scripts/cloud.gd
 goal.tscn::PackedScene::196392407932379264::1739835643::0::1::::<><>::res://scripts/goal.gd
 player.tscn::PackedScene::1587801532832543826::1739835643::0::1::::<><>::res://scripts/player.gd
@@ -17,8 +17,8 @@ player_1.tscn::PackedScene::3763320427924446999::1739835643::0::1::::<><>::uid:/
 player_2.tscn::PackedScene::8550380147406965712::1739835643::0::1::::<><>::uid://wve4hks2v0cs::::res://scenes/player.tscn<>res://scripts/player2.gd<>uid://cfw3v3gavb4b8::::res://assets/sprites/player_2.png
 player_3.tscn::PackedScene::1459784531224157303::1739835643::0::1::::<><>::uid://wve4hks2v0cs::::res://scenes/player.tscn<>res://scripts/player3.gd<>uid://e8iypx5ekrqd::::res://assets/sprites/player_3.png
 player_4.tscn::PackedScene::6360447491800094398::1739835643::0::1::::<><>::uid://wve4hks2v0cs::::res://scenes/player.tscn<>res://scripts/player4.gd<>uid://cu4hq6diu0saf::::res://assets/sprites/player_4.png
-test_scene.tscn::PackedScene::6209059099455708673::1739835643::0::1::::<><>::res://scripts/game_manager.gd<>uid://btu8lqj2whm6r::::res://scenes/player_1.tscn<>res://scripts/camera_2d.gd<>uid://dt24rnv36tlgq::::res://scenes/player_2.tscn<>uid://c7dfaaeqi4g7t::::res://assets/sprites/tileset_test.png<>uid://u2eo5jjed5nn::::res://scenes/player_3.tscn<>uid://cwvbv15um45a5::::res://scenes/player_4.tscn<>uid://c2es3y30qgn5::::res://scenes/goal.tscn
-::res://scripts/::1741057785
+test_scene.tscn::PackedScene::6209059099455708673::1741058056::0::1::::<><>::res://scripts/game_manager.gd<>uid://btu8lqj2whm6r::::res://scenes/player_1.tscn<>res://scripts/camera_2d.gd<>uid://dt24rnv36tlgq::::res://scenes/player_2.tscn<>uid://c7dfaaeqi4g7t::::res://assets/sprites/tileset_test.png<>uid://u2eo5jjed5nn::::res://scenes/player_3.tscn<>uid://cwvbv15um45a5::::res://scenes/player_4.tscn<>uid://c2es3y30qgn5::::res://scenes/goal.tscn
+::res://scripts/::1741058056
 camera_2d.gd::GDScript::-1::1736894555::0::1::::<>Node<>::
 cloud.gd::GDScript::-1::1739238978::0::1::::Cloud<>StaticBody2D<>::
 game_manager.gd::GDScript::-1::1739242244::0::1::::<>Node<>::
@@ -27,4 +27,4 @@ player1.gd::GDScript::-1::1739240145::0::1::::Player1<>Player<>::
 player2.gd::GDScript::-1::1739240538::0::1::::Player2<>Player<>::
 player3.gd::GDScript::-1::1739240274::0::1::::Player3<>Player<>::
 player4.gd::GDScript::-1::1739240618::0::1::::Player4<>Player<>::
-player.gd::GDScript::-1::1739835370::0::1::::Player<>CharacterBody2D<>::
+player.gd::GDScript::-1::1741058056::0::1::::Player<>CharacterBody2D<>::
