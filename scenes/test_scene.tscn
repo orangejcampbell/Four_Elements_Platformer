@@ -106,5 +106,6 @@ offset_left = 43.0
 offset_top = -95.0
 offset_right = 237.0
 offset_bottom = -40.0
-text = "Can you see this?"
+text = "Can you see this?
+yes"
 label_settings = SubResource("LabelSettings_h3xc6")
