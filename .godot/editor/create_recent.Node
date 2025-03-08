@@ -1,4 +1,10 @@
-Trigger
+Label
+TextureRect
+PanelContainer
+Control
+BoxContainer
+Button
+MarginContainer
 TileMapLayer
 Sprite2D
 CollisionShape2D
@@ -6,9 +12,3 @@ Area2D
 Timer
 Node
 StaticBody2D
-Label
-AnimatedSprite2D
-Player
-Node2D
-Camera2D
-TileMap
