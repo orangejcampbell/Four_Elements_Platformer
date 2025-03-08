@@ -1,10 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=6 format=3 uid="uid://bsnkp2un43men"]
 
-[ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scenes/menu.gd" id="1_yqeox"]
+[ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
-[ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scenes/texture_rect.gd" id="3_con2f"]
+[ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/texture_rect.gd" id="3_con2f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_con2f"]
 font_size = 70
 
 [node name="Menu" type="Control"]
@@ -16,31 +19,37 @@ offset_right = -45.0
 offset_bottom = -2.0
 script = ExtResource("1_yqeox")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="Start Menu" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Start Menu"]
+layout_mode = 0
 offset_left = 853.0
 offset_top = 650.0
 offset_right = 1163.0
 offset_bottom = 959.0
 
-[node name="BoxContainer" type="BoxContainer" parent="MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="Start Menu/MarginContainer"]
 layout_mode = 2
 alignment = 1
 vertical = true
 
-[node name="Play" type="Button" parent="MarginContainer/BoxContainer"]
+[node name="Play" type="Button" parent="Start Menu/MarginContainer/BoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 60
 text = "Play"
 
-[node name="Quit" type="Button" parent="MarginContainer/BoxContainer"]
+[node name="Quit" type="Button" parent="Start Menu/MarginContainer/BoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 60
 text = "Quit
 "
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="TextureRect" type="TextureRect" parent="Start Menu"]
 layout_mode = 0
 offset_left = 877.0
 offset_top = 314.0
@@ -50,14 +59,60 @@ texture = ExtResource("2_vjb58")
 expand_mode = 1
 script = ExtResource("3_con2f")
 
-[node name="Label" type="Label" parent="."]
+[node name="Label" type="Label" parent="Start Menu"]
 layout_mode = 0
 offset_left = 581.0
-offset_top = 178.0
-offset_right = 1451.0
-offset_bottom = 292.0
+offset_top = 162.0
+offset_right = 1453.0
+offset_bottom = 276.0
 text = "Four Elements Platformer"
 label_settings = SubResource("LabelSettings_vjb58")
 
-[connection signal="button_down" from="MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
-[connection signal="button_down" from="MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
+[node name="Level Select" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Level 1" type="Button" parent="Level Select"]
+layout_mode = 0
+offset_left = 471.0
+offset_top = 610.0
+offset_right = 893.0
+offset_bottom = 794.0
+theme_override_font_sizes/font_size = 60
+text = "Level 1
+"
+
+[node name="Test Level" type="Button" parent="Level Select"]
+layout_mode = 0
+offset_left = 1117.0
+offset_top = 610.0
+offset_right = 1539.0
+offset_bottom = 794.0
+theme_override_font_sizes/font_size = 60
+text = "Test Level"
+
+[node name="Back" type="Button" parent="Level Select"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 130.0
+offset_right = 296.0
+offset_bottom = 207.0
+theme_override_font_sizes/font_size = 50
+text = "Back"
+
+[node name="Select Level" type="Label" parent="Level Select"]
+layout_mode = 0
+offset_left = 805.0
+offset_top = 162.0
+offset_right = 1205.0
+offset_bottom = 258.0
+text = "Select Level"
+label_settings = SubResource("LabelSettings_con2f")
+
+[connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
+[connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
+[connection signal="button_down" from="Level Select/Level 1" to="." method="_on_level_1_button_down"]
+[connection signal="button_down" from="Level Select/Test Level" to="." method="_on_test_level_button_down"]
+[connection signal="button_down" from="Level Select/Back" to="." method="_on_back_button_down"]
