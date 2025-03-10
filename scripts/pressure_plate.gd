@@ -1,10 +1,10 @@
 extends Area2D
 
 var triggers: Array[Trigger]
-var open = 0
+var open := 0
 
 func _ready() -> void:
-	var nodes = get_children()
+	var nodes := get_children()
 	for node in nodes:
 		if node is Trigger:
 			triggers.append(node)

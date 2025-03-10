@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://v3a6w4iku4ms"]
+
+[ext_resource type="Script" uid="uid://5i75l3xd5g5p" path="res://scripts/redirect_trigger.gd" id="1_js8m3"]
+
+[node name="Redirect Trigger" type="Node"]
+script = ExtResource("1_js8m3")
+metadata/_custom_type_script = "uid://l1ef4ionj1d2"
