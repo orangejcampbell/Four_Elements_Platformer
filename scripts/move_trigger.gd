@@ -3,15 +3,16 @@ extends Trigger
 @export var offset: Vector2
 @export var moveTime = 0.0
 @export var target: TileMapLayer
-@export var cancel_num = -1
+@export var forward_num = 0
+@export var backward_num = 1
 @onready var velocity = offset / moveTime
 @onready var transform = target.get_transform()
 var timeLeft = 0.0
 
 func activate(num: int) -> void:
-	if num == trigger_num:
+	if num == forward_num:
 		timeLeft += moveTime
-	if num == cancel_num:
+	if num == backward_num:
 		timeLeft -= moveTime
 
 func _physics_process(delta: float) -> void:

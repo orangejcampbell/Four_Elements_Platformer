@@ -108,4 +108,3 @@ position = Vector2(-28, 22)
 offset = Vector2(0, 24)
 moveTime = 0.5
 target = NodePath("../../TileMapLayer2")
-cancel_num = 1

@@ -1,5 +1,7 @@
 res://scenes/test_scene.tscn
 res://scripts/player.gd
+res://scripts/move_trigger.gd
+res://scripts/trigger.gd
 res://scenes/player.tscn
 res://scenes/player_1.tscn
 res://scenes/player_2.tscn
@@ -7,10 +9,7 @@ res://scenes/player_3.tscn
 res://scenes/player_4.tscn
 res://scenes/cloud.tscn
 res://scenes/goal.tscn
-res://scripts/trigger.gd
 res://scenes/trigger.tscn
-res://move_trigger.gd
 res://scenes/move_trigger.tscn
-res://scripts/move_trigger.gd
-res://scripts/pressure_plate.gd
 res://scenes/pressure_plate.tscn
+res://scripts/pressure_plate.gd
