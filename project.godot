@@ -15,6 +15,10 @@ run/main_scene="uid://bsnkp2un43men"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="uid://c16rdheumxesk"
 
+[autoload]
+
+MenuGlobal="*res://menu_global.gd"
+
 [display]
 
 window/size/viewport_width=1920

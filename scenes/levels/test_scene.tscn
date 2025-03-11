@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=12 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
 [ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/base_tilemap.tres" id="2_q0k0a"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/goal.tscn" id="8_pnd8y"]
 [ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/pressure_plate.tscn" id="9_0mkso"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/move_trigger.tscn" id="10_58nvf"]
+[ext_resource type="PackedScene" uid="uid://c3hfm6a0glur8" path="res://scenes/pause_menu.tscn" id="11_j3vxy"]
 
 [node name="Test Scene" type="Node2D"]
 
@@ -69,4 +70,5 @@ position = Vector2(-28, 22)
 offset = Vector2(0, 24)
 moveTime = 0.5
 target = NodePath("../../TileMapLayer2")
-cancel_num = 1
+
+[node name="Pause Menu" parent="." instance=ExtResource("11_j3vxy")]

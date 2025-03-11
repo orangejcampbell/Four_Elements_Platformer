@@ -16,8 +16,6 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	updateScreen()
-	if Input.is_action_just_pressed("Escape"):
-		get_tree().quit()
 
 func updateScreen():
 	var min_vector = Vector2(players[0].get_global_position())
