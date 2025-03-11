@@ -5,15 +5,17 @@ var goal_reached := 0
 @export var number_of_players := 4
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
 @onready var canvas_transform := get_viewport().get_canvas_transform()
+@onready var player_container = $"../Players"
 var players: Array[Node2D]
 var cameraZoom: float
 var defaultCameraZoom: float
 
 func _ready() -> void:
-	var nodes = get_tree().get_current_scene().get_children()
-	for node in nodes:
-		if node is Player:
-			players.append(node)
+	var player_nodes = player_container.get_children()
+	for player in player_nodes:
+		if player is Player:
+			players.append(player)
+	
 	defaultCameraZoom = screenSize.x / 240
 	updateScreen(true)
 

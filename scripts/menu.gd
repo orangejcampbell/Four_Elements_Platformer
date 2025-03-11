@@ -9,6 +9,7 @@ func _ready():
 		level_select_menu.visible = true
 		MenuGlobal.from_pause_menu = false
 
+
 func _process(_delta) -> void:
 	if Input.is_action_just_pressed("Escape"):
 		get_tree().quit()
