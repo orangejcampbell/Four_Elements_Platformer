@@ -1,8 +1,7 @@
-[gd_scene load_steps=15 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=17 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_n2ofa"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/player_1.tscn" id="1_qvne6"]
-[ext_resource type="Script" uid="uid://dcw3mmmnphdw4" path="res://scripts/camera_2d.gd" id="2_1cpfg"]
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/player_2.tscn" id="2_bv5ok"]
 [ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="3_fr6si"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/logic_gate_trigger.tscn" id="3_gthg3"]
@@ -11,7 +10,9 @@
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/goal.tscn" id="8_u72hy"]
 [ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/pressure_plate.tscn" id="9_h3xc6"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/move_trigger.tscn" id="10_s36qc"]
+[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/area_trigger.tscn" id="12_gthg3"]
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/redirect_trigger.tscn" id="12_ntc4i"]
+[ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/camera_include_trigger.tscn" id="13_ntc4i"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2abqn"]
 texture = ExtResource("3_fr6si")
@@ -52,6 +53,9 @@ physics_layer_3/collision_layer = 32
 physics_layer_3/collision_mask = 32
 sources/0 = SubResource("TileSetAtlasSource_2abqn")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gthg3"]
+size = Vector2(72, 72)
+
 [node name="Test Scene" type="Node2D"]
 
 [node name="GameManager" type="Node" parent="."]
@@ -81,22 +85,19 @@ offset = Vector2(-16, 0)
 moveTime = 0.5
 target = NodePath("../..")
 
-[node name="Players" type="Node" parent="."]
-script = ExtResource("2_1cpfg")
-
-[node name="Player 1" parent="Players" instance=ExtResource("1_qvne6")]
+[node name="Player 1" parent="." instance=ExtResource("1_qvne6")]
 position = Vector2(-10, 6)
 player_number = 1
 
-[node name="Player 2" parent="Players" instance=ExtResource("2_bv5ok")]
+[node name="Player 2" parent="." instance=ExtResource("2_bv5ok")]
 position = Vector2(16, 0)
 player_number = 2
 
-[node name="Player 3" parent="Players" instance=ExtResource("5_q46il")]
+[node name="Player 3" parent="." instance=ExtResource("5_q46il")]
 position = Vector2(85, 17)
 player_number = 3
 
-[node name="Player 4" parent="Players" instance=ExtResource("6_2gvo5")]
+[node name="Player 4" parent="." instance=ExtResource("6_2gvo5")]
 position = Vector2(113, -15)
 player_number = 4
 
@@ -146,3 +147,19 @@ out_num = 2
 target = NodePath("../../TileMapLayer3/Logic Gate Trigger")
 in_num = 1
 out_num = 3
+
+[node name="Area Trigger" parent="." instance=ExtResource("12_gthg3")]
+position = Vector2(-58, 7)
+player_number = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger"]
+position = Vector2(-2, -19)
+shape = SubResource("RectangleShape2D_gthg3")
+
+[node name="Camera Include Trigger" parent="Area Trigger" instance=ExtResource("13_ntc4i")]
+
+[node name="Node2D" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
+position = Vector2(-96, 24)
+
+[node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
+position = Vector2(-96, -48)

@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://c1dwdwimsrwna"]
+
+[ext_resource type="Script" uid="uid://ccc24ga4oymsh" path="res://scripts/pressure_plate.gd" id="1_q5v47"]
+
+[node name="Area Trigger" type="Area2D"]
+collision_layer = 64
+collision_mask = 2
+script = ExtResource("1_q5v47")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

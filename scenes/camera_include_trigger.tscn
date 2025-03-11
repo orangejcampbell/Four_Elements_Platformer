@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ci1kafypvsl7g"]
+
+[ext_resource type="Script" uid="uid://s0sodbt28rt4" path="res://scripts/camera_include_trigger.gd" id="1_x0xu6"]
+
+[node name="Camera Include Trigger" type="Node"]
+script = ExtResource("1_x0xu6")
+metadata/_custom_type_script = "uid://l1ef4ionj1d2"
