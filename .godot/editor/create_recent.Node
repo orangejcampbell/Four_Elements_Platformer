@@ -1,3 +1,5 @@
+Node
+ShaderGlobalsOverride
 Node2D
 Trigger
 CollisionShape2D
@@ -5,10 +7,8 @@ Area2D
 TileMapLayer
 Sprite2D
 Timer
-Node
 StaticBody2D
 Label
 AnimatedSprite2D
 Player
 Camera2D
-TileMap

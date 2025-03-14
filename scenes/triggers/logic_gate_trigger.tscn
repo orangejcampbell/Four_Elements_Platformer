@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://cyava1bv71oi3"]
 
-[ext_resource type="Script" uid="uid://bd2llcgseukm7" path="res://scripts/logic_gate_trigger.gd" id="1_17w6x"]
+[ext_resource type="Script" uid="uid://bd2llcgseukm7" path="res://scripts/triggers/logic_gate_trigger.gd" id="1_17w6x"]
 
 [node name="Logic Gate Trigger" type="Node"]
 script = ExtResource("1_17w6x")
