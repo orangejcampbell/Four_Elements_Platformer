@@ -14,6 +14,7 @@ font_size = 70
 script = ExtResource("1_yqeox")
 
 [node name="Start Menu" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -65,7 +66,6 @@ text = "Four Elements Platformer"
 label_settings = SubResource("LabelSettings_vjb58")
 
 [node name="Level Select" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -73,19 +73,28 @@ offset_bottom = 40.0
 
 [node name="Level 1" type="Button" parent="Level Select"]
 layout_mode = 0
-offset_left = 426.0
+offset_left = 271.0
 offset_top = 610.0
-offset_right = 848.0
+offset_right = 693.0
 offset_bottom = 794.0
 theme_override_font_sizes/font_size = 60
 text = "Level 1
 "
 
+[node name="Level 2" type="Button" parent="Level Select"]
+layout_mode = 0
+offset_left = 749.0
+offset_top = 610.0
+offset_right = 1171.0
+offset_bottom = 794.0
+theme_override_font_sizes/font_size = 60
+text = "Level 2"
+
 [node name="Test Level" type="Button" parent="Level Select"]
 layout_mode = 0
-offset_left = 1072.0
+offset_left = 1229.0
 offset_top = 610.0
-offset_right = 1494.0
+offset_right = 1651.0
 offset_bottom = 794.0
 theme_override_font_sizes/font_size = 60
 text = "Test Level"
@@ -111,5 +120,6 @@ label_settings = SubResource("LabelSettings_con2f")
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
 [connection signal="button_down" from="Level Select/Level 1" to="." method="_on_level_1_button_down"]
+[connection signal="button_down" from="Level Select/Level 2" to="." method="_on_level_2_button_down"]
 [connection signal="button_down" from="Level Select/Test Level" to="." method="_on_test_level_button_down"]
 [connection signal="button_down" from="Level Select/Back" to="." method="_on_back_button_down"]

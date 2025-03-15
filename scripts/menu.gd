@@ -8,6 +8,9 @@ func _ready():
 		start_menu.visible = false
 		level_select_menu.visible = true
 		MenuGlobal.from_pause_menu = false
+	else:
+		start_menu.visible = true
+		level_select_menu.visible = false
 
 
 func _process(_delta) -> void:
@@ -26,6 +29,10 @@ func _on_play_button_down() -> void:
 
 func _on_level_1_button_down() -> void:
 	get_tree().change_scene_to_file("res://scenes/levels/level_1.tscn")
+
+
+func _on_level_2_button_down():
+	get_tree().change_scene_to_file("res://scenes/levels/level_2.tscn")
 
 
 func _on_test_level_button_down() -> void:

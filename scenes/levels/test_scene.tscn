@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=17 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_n2ofa"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/player_1.tscn" id="1_qvne6"]
@@ -13,7 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/area_trigger.tscn" id="12_gthg3"]
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/redirect_trigger.tscn" id="12_ntc4i"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/camera_include_trigger.tscn" id="13_ntc4i"]
-[ext_resource type="PackedScene" uid="uid://c3hfm6a0glur8" path="res://scenes/pause_menu.tscn" id="14_wxhui"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2abqn"]
 texture = ExtResource("3_fr6si")
@@ -166,5 +165,3 @@ position = Vector2(-96, 24)
 
 [node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
 position = Vector2(-96, -48)
-
-[node name="Pause Menu" parent="." instance=ExtResource("14_wxhui")]
