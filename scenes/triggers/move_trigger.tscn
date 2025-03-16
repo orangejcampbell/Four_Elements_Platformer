@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://443iq5qovla5"]
+
+[ext_resource type="PackedScene" uid="uid://da12emfprtf33" path="res://scenes/triggers/trigger.tscn" id="1_1wlj3"]
+[ext_resource type="Script" uid="uid://0j5cqy7el0aw" path="res://scripts/triggers/move_trigger.gd" id="2_2uwj1"]
+
+[node name="Move Trigger" instance=ExtResource("1_1wlj3")]
+script = ExtResource("2_2uwj1")
+offset = Vector2(0, 0)
+moveTime = 0.0
+forward_num = 0
+backward_num = 1

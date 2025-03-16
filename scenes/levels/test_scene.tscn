@@ -1,21 +1,22 @@
-[gd_scene load_steps=17 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=18 format=4 uid="uid://cupykcomj8f7v"]
 
-[ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_n2ofa"]
-[ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/player_1.tscn" id="1_qvne6"]
-[ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/player_2.tscn" id="2_bv5ok"]
-[ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="3_fr6si"]
-[ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/logic_gate_trigger.tscn" id="3_gthg3"]
-[ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/player_3.tscn" id="5_q46il"]
-[ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/player_4.tscn" id="6_2gvo5"]
-[ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/goal.tscn" id="8_u72hy"]
-[ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/pressure_plate.tscn" id="9_h3xc6"]
-[ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/move_trigger.tscn" id="10_s36qc"]
-[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/area_trigger.tscn" id="12_gthg3"]
-[ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/redirect_trigger.tscn" id="12_ntc4i"]
-[ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/camera_include_trigger.tscn" id="13_ntc4i"]
+[ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
+[ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="2_sghpj"]
+[ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="3_wxhui"]
+[ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="4_sghpj"]
+[ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="5_wxhui"]
+[ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="6_7jghb"]
+[ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="7_tc41t"]
+[ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="8_pnd8y"]
+[ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/game objects/pressure_plate.tscn" id="9_0mkso"]
+[ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="10_58nvf"]
+[ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="11_7jghb"]
+[ext_resource type="PackedScene" uid="uid://c3hfm6a0glur8" path="res://scenes/pause_menu.tscn" id="11_j3vxy"]
+[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_tc41t"]
+[ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="13_pnd8y"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2abqn"]
-texture = ExtResource("3_fr6si")
+texture = ExtResource("2_sghpj")
 texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
@@ -60,7 +61,7 @@ size = Vector2(72, 72)
 
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
-script = ExtResource("1_n2ofa")
+script = ExtResource("1_q0k0a")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -1
@@ -77,80 +78,84 @@ z_index = -2
 tile_map_data = PackedByteArray("AAAVAPz/AAABAAAAAAAVAP3/AAABAAAAAAAVAP7/AAABAAAAAAAWAPz/AAAAAAEAAAAWAP3/AAAAAAEAAAAWAP7/AAAAAAEAAAA=")
 tile_set = SubResource("TileSet_7642h")
 
-[node name="Logic Gate Trigger" parent="TileMapLayer3" instance=ExtResource("3_gthg3")]
+[node name="Logic Gate Trigger" parent="TileMapLayer3" instance=ExtResource("3_wxhui")]
 logic_operator = 2
 
-[node name="Move Trigger" parent="TileMapLayer3/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("10_s36qc")]
+[node name="Move Trigger" parent="TileMapLayer3/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("10_58nvf")]
 offset = Vector2(-16, 0)
 moveTime = 0.5
 target = NodePath("../..")
 
 [node name="Players" type="Node" parent="."]
+unique_name_in_owner = true
 
-[node name="Player 1" parent="Players" instance=ExtResource("1_qvne6")]
+[node name="Player 1" parent="Players" instance=ExtResource("4_sghpj")]
 position = Vector2(-10, 6)
 player_number = 1
 
-[node name="Player 2" parent="Players" instance=ExtResource("2_bv5ok")]
+[node name="Player 2" parent="Players" instance=ExtResource("5_wxhui")]
 position = Vector2(16, 0)
 player_number = 2
 
-[node name="Player 3" parent="Players" instance=ExtResource("5_q46il")]
+[node name="Player 3" parent="Players" instance=ExtResource("6_7jghb")]
 position = Vector2(85, 17)
 player_number = 3
 
-[node name="Player 4" parent="Players" instance=ExtResource("6_2gvo5")]
+[node name="Player 4" parent="Players" instance=ExtResource("7_tc41t")]
 position = Vector2(113, -15)
 player_number = 4
 
-[node name="Goal" parent="." instance=ExtResource("8_u72hy")]
+[node name="Goals" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Goal" parent="Goals" instance=ExtResource("8_pnd8y")]
 position = Vector2(44, -140)
 player_number = 1
 
-[node name="Goal2" parent="." instance=ExtResource("8_u72hy")]
+[node name="Goal2" parent="Goals" instance=ExtResource("8_pnd8y")]
 position = Vector2(68, -156)
 player_number = 2
 
-[node name="Goal3" parent="." instance=ExtResource("8_u72hy")]
+[node name="Goal3" parent="Goals" instance=ExtResource("8_pnd8y")]
 position = Vector2(92, -140)
 player_number = 3
 
-[node name="Goal4" parent="." instance=ExtResource("8_u72hy")]
+[node name="Goal4" parent="Goals" instance=ExtResource("8_pnd8y")]
 position = Vector2(124, -148)
 player_number = 4
 
-[node name="Pressure Plate" parent="." instance=ExtResource("9_h3xc6")]
+[node name="Pressure Plate" parent="." instance=ExtResource("9_0mkso")]
 position = Vector2(-28, 22)
 
-[node name="Move Trigger" parent="Pressure Plate" node_paths=PackedStringArray("target") instance=ExtResource("10_s36qc")]
+[node name="Move Trigger" parent="Pressure Plate" node_paths=PackedStringArray("target") instance=ExtResource("10_58nvf")]
 offset = Vector2(0, 24)
 moveTime = 0.5
 target = NodePath("../../TileMapLayer2")
 
-[node name="Pressure Plate2" parent="." instance=ExtResource("9_h3xc6")]
+[node name="Pressure Plate2" parent="." instance=ExtResource("9_0mkso")]
 position = Vector2(118, -10)
 
-[node name="Redirect Trigger" parent="Pressure Plate2" node_paths=PackedStringArray("target") instance=ExtResource("12_ntc4i")]
+[node name="Redirect Trigger" parent="Pressure Plate2" node_paths=PackedStringArray("target") instance=ExtResource("11_7jghb")]
 target = NodePath("../../TileMapLayer3/Logic Gate Trigger")
 
-[node name="Redirect Trigger2" parent="Pressure Plate2" node_paths=PackedStringArray("target") instance=ExtResource("12_ntc4i")]
+[node name="Redirect Trigger2" parent="Pressure Plate2" node_paths=PackedStringArray("target") instance=ExtResource("11_7jghb")]
 target = NodePath("../../TileMapLayer3/Logic Gate Trigger")
 in_num = 1
 out_num = 1
 
-[node name="Pressure Plate3" parent="." instance=ExtResource("9_h3xc6")]
+[node name="Pressure Plate3" parent="." instance=ExtResource("9_0mkso")]
 position = Vector2(134, -10)
 
-[node name="Redirect Trigger" parent="Pressure Plate3" node_paths=PackedStringArray("target") instance=ExtResource("12_ntc4i")]
+[node name="Redirect Trigger" parent="Pressure Plate3" node_paths=PackedStringArray("target") instance=ExtResource("11_7jghb")]
 target = NodePath("../../TileMapLayer3/Logic Gate Trigger")
 out_num = 2
 
-[node name="Redirect Trigger2" parent="Pressure Plate3" node_paths=PackedStringArray("target") instance=ExtResource("12_ntc4i")]
+[node name="Redirect Trigger2" parent="Pressure Plate3" node_paths=PackedStringArray("target") instance=ExtResource("11_7jghb")]
 target = NodePath("../../TileMapLayer3/Logic Gate Trigger")
 in_num = 1
 out_num = 3
 
-[node name="Area Trigger" parent="." instance=ExtResource("12_gthg3")]
+[node name="Area Trigger" parent="." instance=ExtResource("12_tc41t")]
 position = Vector2(-58, 7)
 player_number = 4
 
@@ -158,10 +163,12 @@ player_number = 4
 position = Vector2(-2, -19)
 shape = SubResource("RectangleShape2D_gthg3")
 
-[node name="Camera Include Trigger" parent="Area Trigger" instance=ExtResource("13_ntc4i")]
+[node name="Camera Include Trigger" parent="Area Trigger" instance=ExtResource("13_pnd8y")]
 
 [node name="Node2D" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
 position = Vector2(-96, 24)
 
 [node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
 position = Vector2(-96, -48)
+
+[node name="Pause Menu" parent="." instance=ExtResource("11_j3vxy")]

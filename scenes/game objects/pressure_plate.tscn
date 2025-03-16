@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://ct34qofphm0xj"]
 
-[ext_resource type="Script" uid="uid://ccc24ga4oymsh" path="res://scripts/pressure_plate.gd" id="1_ct5vs"]
+[ext_resource type="Script" uid="uid://ccc24ga4oymsh" path="res://scripts/game objects/pressure_plate.gd" id="1_ct5vs"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ct5vs"]
 size = Vector2(8, 4)

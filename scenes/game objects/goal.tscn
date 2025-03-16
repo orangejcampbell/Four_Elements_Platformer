@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://c2es3y30qgn5"]
 
-[ext_resource type="Script" uid="uid://dakcnnhp33w1l" path="res://scripts/goal.gd" id="1_xxro8"]
+[ext_resource type="Script" uid="uid://dakcnnhp33w1l" path="res://scripts/game objects/goal.gd" id="1_xxro8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i1n0n"]
 size = Vector2(8, 8)

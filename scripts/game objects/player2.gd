@@ -16,7 +16,7 @@ func handleJump() -> void:
 	if doubleJump and Input.is_action_just_pressed(action("jump")) and not is_on_floor():
 		velocity.y = calculateJumpVelocity()
 		doubleJump = false
-		var cloud = preload("res://scenes/cloud.tscn").instantiate()
+		var cloud = preload("res://scenes/game objects/cloud.tscn").instantiate()
 		cloud.position = position + Vector2(0, 5)
 		get_parent().add_child(cloud)
 

@@ -1,23 +1,25 @@
 extends Node
 
-var reload := false
-var goal_reached := 0
-@export var number_of_players := 4
+var number_of_players: int
+@onready var players_node := %"Players"
+@onready var goals_node := %"Goals"
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
 @onready var canvas_transform := get_viewport().get_canvas_transform()
-@onready var player_container = $"../Players"
 var pause_menu = preload("res://scenes/pause_menu.tscn").instantiate()
-var players: Array[Node2D]
+var camera_points: Array[Node2D]
 var cameraZoom: float
 var defaultCameraZoom: float
+var reload := false
+var goal_reached := 0
 
 func _ready() -> void:
 	self.add_child(pause_menu)
-	var player_nodes = player_container.get_children()
-	for player in player_nodes:
-		if player is Player:
-			players.append(player)
-	
+	var players_array = players_node.get_children()
+	var goals_array = goals_node.get_children()
+	number_of_players = goals_array.size()
+	camera_points.resize(number_of_players)
+	for n in range(number_of_players):
+		camera_points[n] = players_array[n]
 	defaultCameraZoom = screenSize.x / 240
 	updateScreen(true)
 
@@ -41,11 +43,11 @@ func _process(_delta: float) -> void:
 		get_tree().reload_current_scene()
 
 func updateScreen(firstFrame := false):
-	var min_vector = Vector2(players[0].get_global_position())
+	var min_vector = Vector2(camera_points[0].get_global_position())
 	var max_vector = Vector2(min_vector)
 	
-	for n in range(1, players.size()):
-		var v = players[n].get_global_position()
+	for n in range(1, camera_points.size()):
+		var v = camera_points[n].get_global_position()
 		if (v.x < min_vector.x):
 			min_vector.x = v.x
 		if (v.x > max_vector.x):
@@ -71,7 +73,7 @@ func updateScreen(firstFrame := false):
 func camera_include(point: Node2D, include := true) -> void:
 	if include:
 		print("adding node")
-		players.append(point)
+		camera_points.append(point)
 	else:
 		print("removing node")
-		players.erase(point)
+		camera_points.erase(point)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://cwvbv15um45a5"]
 
-[ext_resource type="PackedScene" uid="uid://wve4hks2v0cs" path="res://scenes/player.tscn" id="1_bw8mn"]
-[ext_resource type="Script" uid="uid://cf3hphsu3nnkf" path="res://scripts/player4.gd" id="2_h1knx"]
+[ext_resource type="PackedScene" uid="uid://wve4hks2v0cs" path="res://scenes/game objects/player.tscn" id="1_bw8mn"]
+[ext_resource type="Script" uid="uid://cf3hphsu3nnkf" path="res://scripts/game objects/player4.gd" id="2_h1knx"]
 [ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="2_vc8w4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_37yx7"]
