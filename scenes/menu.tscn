@@ -14,7 +14,6 @@ font_size = 70
 script = ExtResource("1_yqeox")
 
 [node name="Start Menu" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -66,6 +65,7 @@ text = "Four Elements Platformer"
 label_settings = SubResource("LabelSettings_vjb58")
 
 [node name="Level Select" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

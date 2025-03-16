@@ -1,16 +1,16 @@
 [gd_scene load_steps=12 format=4 uid="uid://6ue2bkbgqm6v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j2425"]
-[ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/player_1.tscn" id="2_l37oo"]
-[ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/player_2.tscn" id="3_qpwj6"]
-[ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/player_3.tscn" id="4_ibugp"]
-[ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/player_4.tscn" id="5_8qukl"]
+[ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_l37oo"]
+[ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="3_qpwj6"]
+[ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="4_ibugp"]
+[ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_8qukl"]
 [ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/base_tilemap.tres" id="6_qpwj6"]
-[ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/logic_gate_trigger.tscn" id="7_3p04p"]
-[ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/goal.tscn" id="7_ibugp"]
-[ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/pressure_plate.tscn" id="8_8qukl"]
-[ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/move_trigger.tscn" id="8_qsp8v"]
-[ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/redirect_trigger.tscn" id="9_nt80m"]
+[ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="7_3p04p"]
+[ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="7_ibugp"]
+[ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/game objects/pressure_plate.tscn" id="8_8qukl"]
+[ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="8_qsp8v"]
+[ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="9_nt80m"]
 
 [node name="Level 2" type="Node2D"]
 
@@ -19,6 +19,7 @@ unique_name_in_owner = true
 script = ExtResource("1_j2425")
 
 [node name="Players" type="Node" parent="."]
+unique_name_in_owner = true
 
 [node name="Player 1" parent="Players" instance=ExtResource("2_l37oo")]
 position = Vector2(260, -94)
@@ -41,6 +42,7 @@ tile_map_data = PackedByteArray("AAAnAPX/AAAAAAAAAAAoAPX/AAAAAAAAAAApAPX/AAAAAAA
 tile_set = ExtResource("6_qpwj6")
 
 [node name="Goals" type="Node" parent="."]
+unique_name_in_owner = true
 
 [node name="Goal" parent="Goals" instance=ExtResource("7_ibugp")]
 position = Vector2(268, -188)
@@ -87,12 +89,12 @@ out_num = 3
 
 [node name="Right Side Gate" type="TileMapLayer" parent="Movement Gate"]
 z_index = -1
-tile_map_data = PackedByteArray("AAAqAOv/AAAEAAEAAAApAOv/AAAEAAEAAAAoAOv/AAAEAAEAAAAnAOv/AAAEAAEAAAAnAOz/AAAEAAEAAAAnAO3/AAAEAAEAAAAnAO7/AAAEAAEAAAAnAO//AAAEAAEAAAAoAO//AAAEAAEAAAApAO//AAAEAAEAAAAqAO//AAAEAAEAAAAoAO3/AAAEAAEAAAApAO3/AAAEAAEAAAAqAO3/AAAEAAEAAAAoAOz/AAAEAAAAAAApAOz/AAAEAAAAAAAqAOz/AAAEAAAAAAAoAO7/AAAEAAAAAAApAO7/AAAEAAAAAAAqAO7/AAAEAAAAAAAmAOv/AAAEAAAAAAAmAOz/AAAEAAAAAAAmAO3/AAAEAAAAAAAmAO7/AAAEAAAAAAAmAO//AAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAqAOv/AAAEAAEAAAApAOv/AAAEAAEAAAAoAOv/AAAEAAEAAAAnAOv/AAAEAAEAAAAnAOz/AAAEAAEAAAAnAO3/AAAEAAEAAAAnAO7/AAAEAAEAAAAnAO//AAAEAAEAAAAoAO//AAAEAAEAAAApAO//AAAEAAEAAAAqAO//AAAEAAEAAAAoAO3/AAAEAAEAAAApAO3/AAAEAAEAAAAqAO3/AAAEAAEAAAAoAOz/AAAEAAAAAAApAOz/AAAEAAAAAAAqAOz/AAAEAAAAAAAoAO7/AAAEAAAAAAApAO7/AAAEAAAAAAAqAO7/AAAEAAAAAAAmAOv/AAAEAAAAAAAmAOz/AAAEAAAAAAAmAO3/AAAEAAEAAAAmAO7/AAAEAAAAAAAmAO//AAAEAAAAAAA=")
 tile_set = ExtResource("6_qpwj6")
 
 [node name="Left Side Gate" type="TileMapLayer" parent="Movement Gate"]
 z_index = -1
-tile_map_data = PackedByteArray("AAAiAOv/AAAEAAEAAAAiAOz/AAAEAAAAAAAiAO3/AAAEAAEAAAAiAO7/AAAEAAAAAAAiAO//AAAEAAEAAAAjAOv/AAAEAAEAAAAjAOz/AAAEAAAAAAAjAO3/AAAEAAEAAAAjAO7/AAAEAAAAAAAjAO//AAAEAAEAAAAkAOv/AAAEAAEAAAAkAOz/AAAEAAEAAAAkAO3/AAAEAAEAAAAkAO7/AAAEAAEAAAAkAO//AAAEAAEAAAAhAOv/AAAEAAEAAAAhAOz/AAAEAAAAAAAhAO3/AAAEAAEAAAAhAO7/AAAEAAAAAAAhAO//AAAEAAEAAAAlAOv/AAAEAAAAAAAlAOz/AAAEAAAAAAAlAO3/AAAEAAAAAAAlAO7/AAAEAAAAAAAlAO//AAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAiAOv/AAAEAAEAAAAiAOz/AAAEAAAAAAAiAO3/AAAEAAEAAAAiAO7/AAAEAAAAAAAiAO//AAAEAAEAAAAjAOv/AAAEAAEAAAAjAOz/AAAEAAAAAAAjAO3/AAAEAAEAAAAjAO7/AAAEAAAAAAAjAO//AAAEAAEAAAAkAOv/AAAEAAEAAAAkAOz/AAAEAAEAAAAkAO3/AAAEAAEAAAAkAO7/AAAEAAEAAAAkAO//AAAEAAEAAAAhAOv/AAAEAAEAAAAhAOz/AAAEAAAAAAAhAO3/AAAEAAEAAAAhAO7/AAAEAAAAAAAhAO//AAAEAAEAAAAlAOv/AAAEAAAAAAAlAOz/AAAEAAAAAAAlAO3/AAAEAAEAAAAlAO7/AAAEAAAAAAAlAO//AAAEAAAAAAA=")
 tile_set = ExtResource("6_qpwj6")
 
 [node name="Logic Gate Trigger" parent="Movement Gate" instance=ExtResource("7_3p04p")]
