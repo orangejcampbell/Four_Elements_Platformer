@@ -1,5 +1,5 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1741989671
+::res://::1742262306
 icon.svg::CompressedTexture2D/CompressedTexture2D::7758338765821114058::1733255186::1741902851::1::::<><><>0<>0<>f8401ed3f1725d51e146a5e68315d55d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://assets/::1741057793
 ::res://assets/sprites/::1741902851
@@ -9,45 +9,45 @@ player_2.png::CompressedTexture2D/CompressedTexture2D::5170940953585909391::1733
 player_3.png::CompressedTexture2D/CompressedTexture2D::349409260181526391::1736809979::1741902851::1::::<><><>0<>0<>bf216a908f939e373a87dbbe48c6a968<>res://.godot/imported/player_3.png-006f3c5d7e2714b7c5e3d19dc3d5fba1.ctex::
 player_4.png::CompressedTexture2D/CompressedTexture2D::6236940419915908117::1736988403::1741902851::1::::<><><>0<>0<>0f6ef9c67329fa06496b53d225197c1c<>res://.godot/imported/player_4.png-431b7e34baf1e945b9701cffd2497b11.ctex::
 tileset_test.png::CompressedTexture2D/CompressedTexture2D::7025381088947273043::1738712411::1741902851::1::::<><><>0<>0<>3be2b0041b2ddbf26051b6f2e3efa26a<>res://.godot/imported/tileset_test.png-64e845f7e8d5d43d3befbf0cd7a583f1.ctex::
-::res://scenes/::1741903584
-menu.tscn::PackedScene/PackedScene::3677292186473770133::1741903126::0::1::::<><><>0<>0<><>::uid://27f4j8ef5kst::::res://scripts/menu.gd<>uid://c16rdheumxesk::::res://assets/sprites/burning_plant.png<>uid://boip5ex7p7skk::::res://scripts/texture_rect.gd
-pause_menu.tscn::PackedScene/PackedScene::6752906277388432523::1741902583::0::1::::<><><>0<>0<><>::uid://4q3vcfywdt0k::::res://scripts/pause_menu.gd
-::res://scenes/game objects/::1741989671
-cloud.tscn::PackedScene::4796741058305568576::1741989661::0::1::::<><><>0<>0<><>::uid://d1rtqhbwxse0l::::res://scripts/game objects/cloud.gd
-goal.tscn::PackedScene::196392407932379264::1741989671::0::1::::<><><>0<>0<><>::uid://dakcnnhp33w1l::::res://scripts/game objects/goal.gd
-player.tscn::PackedScene/PackedScene::1587801532832543826::1741568301::0::1::::<><><>0<>0<><>::uid://trkc3ts16akf::::res://scripts/player.gd
-player_1.tscn::PackedScene::3763320427924446999::1741989681::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://0mf0ckk3xh4i::::res://assets/sprites/player_1.png<>uid://btvejwv5k6snr::::res://scripts/player1.gd
-player_2.tscn::PackedScene/PackedScene::8550380147406965712::1741903584::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://m8f47uxjbk8s::::res://scripts/player2.gd<>uid://cfw3v3gavb4b8::::res://assets/sprites/player_2.png
-player_3.tscn::PackedScene/PackedScene::1459784531224157303::1741903584::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://beyjh8tmimwdp::::res://scripts/player3.gd<>uid://e8iypx5ekrqd::::res://assets/sprites/player_3.png
-player_4.tscn::PackedScene/PackedScene::6360447491800094398::1741903584::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://cf3hphsu3nnkf::::res://scripts/player4.gd<>uid://cu4hq6diu0saf::::res://assets/sprites/player_4.png
-pressure_plate.tscn::PackedScene::6166022082857508075::1741989681::0::1::::<><><>0<>0<><>::uid://ccc24ga4oymsh::::res://scripts/pressure_plate.gd
-::res://scenes/levels/::1741989615
-level_1.tscn::PackedScene/PackedScene::1236023581089333481::1741989221::0::1::::<><><>0<>0<><>::uid://cd1ipm3hywuy0::::res://scripts/game_manager.gd<>uid://djcg8r1jwc36m::::res://scripts/base_tilemap.tres<>uid://btu8lqj2whm6r::::res://scenes/game objects/player_1.tscn<>uid://dt24rnv36tlgq::::res://scenes/game objects/player_2.tscn<>uid://u2eo5jjed5nn::::res://scenes/game objects/player_3.tscn<>uid://cwvbv15um45a5::::res://scenes/game objects/player_4.tscn<>uid://c2es3y30qgn5::::res://scenes/game objects/goal.tscn<>uid://c3hfm6a0glur8::::res://scenes/pause_menu.tscn
-test_scene.tscn::PackedScene/PackedScene::6209059099455708673::1741989615::0::1::::<><><>0<>0<><>::uid://cd1ipm3hywuy0::::res://scripts/game_manager.gd<>uid://c7dfaaeqi4g7t::::res://assets/sprites/tileset_test.png<>uid://cyava1bv71oi3::::res://scenes/triggers/logic_gate_trigger.tscn<>uid://btu8lqj2whm6r::::res://scenes/game objects/player_1.tscn<>uid://dt24rnv36tlgq::::res://scenes/game objects/player_2.tscn<>uid://u2eo5jjed5nn::::res://scenes/game objects/player_3.tscn<>uid://cwvbv15um45a5::::res://scenes/game objects/player_4.tscn<>uid://c2es3y30qgn5::::res://scenes/game objects/goal.tscn<>uid://ct34qofphm0xj::::res://scenes/game objects/pressure_plate.tscn<>uid://443iq5qovla5::::res://scenes/triggers/move_trigger.tscn<>uid://v3a6w4iku4ms::::res://scenes/triggers/redirect_trigger.tscn<>uid://c3hfm6a0glur8::::res://scenes/pause_menu.tscn<>uid://c1dwdwimsrwna::::res://scenes/triggers/area_trigger.tscn<>uid://ci1kafypvsl7g::::res://scenes/triggers/camera_include_trigger.tscn
-::res://scenes/triggers/::1741989615
-area_trigger.tscn::PackedScene::6605286734901911994::1741989681::0::1::::<><><>0<>0<><>::uid://ccc24ga4oymsh::::res://scripts/pressure_plate.gd
-camera_include_trigger.tscn::PackedScene/PackedScene::5388633408426052402::1741989568::0::1::::<><><>0<>0<><>::uid://s0sodbt28rt4::::res://scripts/triggers/camera_include_trigger.gd
+::res://scenes/::1741989686
+menu.tscn::PackedScene::3677292186473770133::1741989686::0::1::::<><><>0<>0<><>::uid://27f4j8ef5kst::::res://scripts/menu.gd<>uid://c16rdheumxesk::::res://assets/sprites/burning_plant.png<>uid://boip5ex7p7skk::::res://scripts/texture_rect.gd
+pause_menu.tscn::PackedScene::6752906277388432523::1741989686::0::1::::<><><>0<>0<><>::uid://4q3vcfywdt0k::::res://scripts/pause_menu.gd
+::res://scenes/game objects/::1741989686
+cloud.tscn::PackedScene/PackedScene::4796741058305568576::1741989661::0::1::::<><><>0<>0<><>::uid://d1rtqhbwxse0l::::res://scripts/game objects/cloud.gd
+goal.tscn::PackedScene/PackedScene::196392407932379264::1741989671::0::1::::<><><>0<>0<><>::uid://dakcnnhp33w1l::::res://scripts/game objects/goal.gd
+player.tscn::PackedScene::1587801532832543826::1741989681::0::1::::<><><>0<>0<><>::uid://trkc3ts16akf::::res://scripts/game objects/player.gd
+player_1.tscn::PackedScene::3763320427924446999::1741989686::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://0mf0ckk3xh4i::::res://assets/sprites/player_1.png<>uid://btvejwv5k6snr::::res://scripts/game objects/player1.gd
+player_2.tscn::PackedScene::8550380147406965712::1741989681::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://m8f47uxjbk8s::::res://scripts/game objects/player2.gd<>uid://cfw3v3gavb4b8::::res://assets/sprites/player_2.png
+player_3.tscn::PackedScene::1459784531224157303::1741989681::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://beyjh8tmimwdp::::res://scripts/game objects/player3.gd<>uid://e8iypx5ekrqd::::res://assets/sprites/player_3.png
+player_4.tscn::PackedScene::6360447491800094398::1741989681::0::1::::<><><>0<>0<><>::uid://wve4hks2v0cs::::res://scenes/game objects/player.tscn<>uid://cf3hphsu3nnkf::::res://scripts/game objects/player4.gd<>uid://cu4hq6diu0saf::::res://assets/sprites/player_4.png
+pressure_plate.tscn::PackedScene::6166022082857508075::1741989686::0::1::::<><><>0<>0<><>::uid://ccc24ga4oymsh::::res://scripts/game objects/pressure_plate.gd
+::res://scenes/levels/::1741989686
+level_1.tscn::PackedScene::1236023581089333481::1741989686::0::1::::<><><>0<>0<><>::uid://cd1ipm3hywuy0::::res://scripts/game_manager.gd<>uid://djcg8r1jwc36m::::res://scripts/base_tilemap.tres<>uid://btu8lqj2whm6r::::res://scenes/game objects/player_1.tscn<>uid://dt24rnv36tlgq::::res://scenes/game objects/player_2.tscn<>uid://u2eo5jjed5nn::::res://scenes/game objects/player_3.tscn<>uid://cwvbv15um45a5::::res://scenes/game objects/player_4.tscn<>uid://c2es3y30qgn5::::res://scenes/game objects/goal.tscn<>uid://c3hfm6a0glur8::::res://scenes/pause_menu.tscn
+test_scene.tscn::PackedScene::6209059099455708673::1741989686::0::1::::<><><>0<>0<><>::uid://cd1ipm3hywuy0::::res://scripts/game_manager.gd<>uid://c7dfaaeqi4g7t::::res://assets/sprites/tileset_test.png<>uid://cyava1bv71oi3::::res://scenes/triggers/logic_gate_trigger.tscn<>uid://btu8lqj2whm6r::::res://scenes/game objects/player_1.tscn<>uid://dt24rnv36tlgq::::res://scenes/game objects/player_2.tscn<>uid://u2eo5jjed5nn::::res://scenes/game objects/player_3.tscn<>uid://cwvbv15um45a5::::res://scenes/game objects/player_4.tscn<>uid://c2es3y30qgn5::::res://scenes/game objects/goal.tscn<>uid://ct34qofphm0xj::::res://scenes/game objects/pressure_plate.tscn<>uid://443iq5qovla5::::res://scenes/triggers/move_trigger.tscn<>uid://v3a6w4iku4ms::::res://scenes/triggers/redirect_trigger.tscn<>uid://c3hfm6a0glur8::::res://scenes/pause_menu.tscn<>uid://c1dwdwimsrwna::::res://scenes/triggers/area_trigger.tscn<>uid://ci1kafypvsl7g::::res://scenes/triggers/camera_include_trigger.tscn
+::res://scenes/triggers/::1741989686
+area_trigger.tscn::PackedScene::6605286734901911994::1741989686::0::1::::<><><>0<>0<><>::uid://ccc24ga4oymsh::::res://scripts/game objects/pressure_plate.gd
+camera_include_trigger.tscn::PackedScene::5388633408426052402::1741989686::0::1::::<><><>0<>0<><>::uid://s0sodbt28rt4::::res://scripts/triggers/camera_include_trigger.gd
 logic_gate_trigger.tscn::PackedScene/PackedScene::6458650039696928276::1741989576::0::1::::<><><>0<>0<><>::uid://bd2llcgseukm7::::res://scripts/triggers/logic_gate_trigger.gd
 move_trigger.tscn::PackedScene/PackedScene::2097058669983621202::1741989583::0::1::::<><><>0<>0<><>::uid://da12emfprtf33::::res://scenes/triggers/trigger.tscn<>uid://0j5cqy7el0aw::::res://scripts/triggers/move_trigger.gd
 redirect_trigger.tscn::PackedScene/PackedScene::1531824853814103582::1741989595::0::1::::<><><>0<>0<><>::uid://5i75l3xd5g5p::::res://scripts/triggers/redirect_trigger.gd
 trigger.tscn::PackedScene/PackedScene::7214583013374397872::1741989601::0::1::::<><><>0<>0<><>::uid://l1ef4ionj1d2::::res://scripts/triggers/trigger.gd
-::res://scripts/::1741989671
-base_tilemap.tres::TileSet/TileSet::7795514565985472042::1741989215::0::1::::<><><>0<>0<><>::uid://c7dfaaeqi4g7t::::res://assets/sprites/tileset_test.png
+::res://scripts/::1741989681
+base_tilemap.tres::TileSet::7795514565985472042::1741989215::0::1::::<><><>0<>0<><>::uid://c7dfaaeqi4g7t::::res://assets/sprites/tileset_test.png
 camera_2d.gd::GDScript/GDScript::7346778203697842397::1741674715::0::1::::<>Node<><>0<>0<><>::
-game_manager.gd::GDScript/GDScript::5037594916642292649::1741989215::0::1::::<>Node<><>0<>0<><>::
+game_manager.gd::GDScript::5037594916642292649::1741989215::0::1::::<>Node<><>0<>0<><>::
 menu.gd::GDScript/GDScript::1961514763222173215::1741902583::0::1::::<>CanvasLayer<><>0<>0<><>::
 menu_global.gd::GDScript/GDScript::1441645489778663877::1741902583::0::1::::<>Node<><>0<>0<><>::
 pause_menu.gd::GDScript/GDScript::2070244200928072032::1741902583::0::1::::<>CanvasLayer<><>0<>0<><>::
-player1.gd::GDScript/GDScript::3763620775099443243::1739240145::0::1::::Player1<>Player<><>0<>0<><>::
-player2.gd::GDScript/GDScript::910747675227822228::1741903677::0::1::::Player2<>Player<><>0<>0<><>::
-player3.gd::GDScript/GDScript::2717281841013149293::1739240274::0::1::::Player3<>Player<><>0<>0<><>::
-player4.gd::GDScript/GDScript::5182040364964559157::1739240618::0::1::::Player4<>Player<><>0<>0<><>::
-player.gd::GDScript/GDScript::1369294693315994993::1741675648::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
-pressure_plate.gd::GDScript/GDScript::4919039273475717595::1741675648::0::1::::<>Area2D<><>0<>0<><>::
 texture_rect.gd::GDScript/GDScript::3386544092465836118::1741902583::0::1::::<>TextureRect<><>0<>0<><>::
-::res://scripts/game objects/::1741989671
-cloud.gd::GDScript::9020448973291485933::1739238978::0::1::::Cloud<>StaticBody2D<><>0<>0<><>::
-goal.gd::GDScript::7180051172263455895::1739242002::0::1::::<>Area2D<><>0<>0<><>::
+::res://scripts/game objects/::1741989681
+cloud.gd::GDScript/GDScript::9020448973291485933::1739238978::0::1::::Cloud<>StaticBody2D<><>0<>0<><>::
+goal.gd::GDScript/GDScript::7180051172263455895::1739242002::0::1::::<>Area2D<><>0<>0<><>::
+player1.gd::GDScript::3763620775099443243::1739240145::0::1::::Player1<>Player<><>0<>0<><>::
+player2.gd::GDScript::910747675227822228::1741903677::0::1::::Player2<>Player<><>0<>0<><>::
+player3.gd::GDScript::2717281841013149293::1739240274::0::1::::Player3<>Player<><>0<>0<><>::
+player4.gd::GDScript::5182040364964559157::1739240618::0::1::::Player4<>Player<><>0<>0<><>::
+player.gd::GDScript::1369294693315994993::1741675648::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
+pressure_plate.gd::GDScript::4919039273475717595::1741675648::0::1::::<>Area2D<><>0<>0<><>::
 ::res://scripts/triggers/::1741989601
 camera_include_trigger.gd::GDScript/GDScript::1316126696336068543::1741675201::0::1::::<>Trigger<><>0<>0<><>::
 logic_gate_trigger.gd::GDScript/GDScript::2653413059759704960::1741568344::0::1::::<>Trigger<><>0<>0<><>::

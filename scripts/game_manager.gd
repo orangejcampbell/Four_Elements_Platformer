@@ -1,5 +1,6 @@
 extends Node
 
+const PLAYER_CAMERA_MARGIN = Vector2(80, 40)
 var number_of_players: int
 @onready var players_node := %"Players"
 @onready var goals_node := %"Goals"
@@ -39,23 +40,31 @@ func _process(_delta: float) -> void:
 	if reload:
 		get_tree().reload_current_scene()
 
-func updateScreen(firstFrame := false):
+func updateScreen(firstFrame := false) -> void:
 	var min_vector = Vector2(camera_points[0].get_global_position())
 	var max_vector = Vector2(min_vector)
+	if camera_points[0] is Player:
+		min_vector -= PLAYER_CAMERA_MARGIN
+		max_vector += PLAYER_CAMERA_MARGIN
 	
 	for n in range(1, camera_points.size()):
-		var v = camera_points[n].get_global_position()
-		if (v.x < min_vector.x):
-			min_vector.x = v.x
-		if (v.x > max_vector.x):
-			max_vector.x = v.x
-		if (v.y < min_vector.y):
-			min_vector.y = v.y
-		if (v.y > max_vector.y):
-			max_vector.y = v.y
+		var node = camera_points[n]
+		var v1 = Vector2(node.get_global_position())
+		var v2 = Vector2(v1)
+		if node is Player:
+			v1 -= PLAYER_CAMERA_MARGIN
+			v2 += PLAYER_CAMERA_MARGIN
+		if (v1.x < min_vector.x):
+			min_vector.x = v1.x
+		if (v2.x > max_vector.x):
+			max_vector.x = v2.x
+		if (v1.y < min_vector.y):
+			min_vector.y = v1.y
+		if (v2.y > max_vector.y):
+			max_vector.y = v2.y
 	var center = (min_vector + max_vector) / 2
 	
-	cameraZoom = min(defaultCameraZoom, screenSize.x / ((max_vector.x - min_vector.x) * 1.5), screenSize.y / ((max_vector.y - min_vector.y) * 1.5))
+	cameraZoom = min(defaultCameraZoom, screenSize.x / (max_vector.x - min_vector.x), screenSize.y / (max_vector.y - min_vector.y))
 	
 	if firstFrame:
 		canvas_transform[0] = Vector2(cameraZoom, 0)
@@ -69,8 +78,6 @@ func updateScreen(firstFrame := false):
 
 func camera_include(point: Node2D, include := true) -> void:
 	if include:
-		print("adding node")
 		camera_points.append(point)
 	else:
-		print("removing node")
 		camera_points.erase(point)
