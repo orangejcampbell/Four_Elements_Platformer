@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://c3hfm6a0glur8"]
 
 [ext_resource type="Script" uid="uid://4q3vcfywdt0k" path="res://scripts/pause_menu.gd" id="1_n87rw"]
-[ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/pause_menu.tres" id="2_myx47"]
+[ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/resources/pause_menu.tres" id="2_myx47"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
 bg_color = Color(0.861782, 0.40161, 0.228624, 1)

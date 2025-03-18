@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=7 format=3 uid="uid://bsnkp2un43men"]
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
 [ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/texture_rect.gd" id="3_con2f"]
+[ext_resource type="PackedScene" uid="uid://bygubls7knis6" path="res://scenes/level_buttons.tscn" id="4_mhnvy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
 font_size = 70
@@ -14,6 +15,7 @@ font_size = 70
 script = ExtResource("1_yqeox")
 
 [node name="Start Menu" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -65,39 +67,23 @@ text = "Four Elements Platformer"
 label_settings = SubResource("LabelSettings_vjb58")
 
 [node name="Level Select" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+metadata/_edit_lock_ = true
 
-[node name="Level 1" type="Button" parent="Level Select"]
-layout_mode = 0
-offset_left = 271.0
-offset_top = 610.0
-offset_right = 693.0
-offset_bottom = 794.0
-theme_override_font_sizes/font_size = 60
-text = "Level 1
-"
+[node name="Button Pages" type="Control" parent="Level Select"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Level 2" type="Button" parent="Level Select"]
-layout_mode = 0
-offset_left = 749.0
-offset_top = 610.0
-offset_right = 1171.0
-offset_bottom = 794.0
-theme_override_font_sizes/font_size = 60
-text = "Level 2"
-
-[node name="Test Level" type="Button" parent="Level Select"]
-layout_mode = 0
-offset_left = 1229.0
-offset_top = 610.0
-offset_right = 1651.0
-offset_bottom = 794.0
-theme_override_font_sizes/font_size = 60
-text = "Test Level"
+[node name="Page 1" parent="Level Select/Button Pages" instance=ExtResource("4_mhnvy")]
+visible = false
+layout_mode = 1
 
 [node name="Back" type="Button" parent="Level Select"]
 layout_mode = 0
@@ -108,18 +94,50 @@ offset_bottom = 207.0
 theme_override_font_sizes/font_size = 50
 text = "Back"
 
+[node name="Left Menu Scroll" type="Button" parent="Level Select"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 101.0
+offset_top = -59.0
+offset_right = 155.0
+offset_bottom = 59.0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 80
+text = "<"
+
+[node name="Right Menu Scroll" type="Button" parent="Level Select"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -155.0
+offset_top = -59.0
+offset_right = -101.0
+offset_bottom = 59.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 80
+text = ">"
+
 [node name="Select Level" type="Label" parent="Level Select"]
-layout_mode = 0
-offset_left = 760.0
-offset_top = 162.0
-offset_right = 1160.0
-offset_bottom = 258.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 160.0
+offset_right = 200.0
+offset_bottom = 256.0
+grow_horizontal = 2
 text = "Select Level"
 label_settings = SubResource("LabelSettings_con2f")
 
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
-[connection signal="button_down" from="Level Select/Level 1" to="." method="_on_level_1_button_down"]
-[connection signal="button_down" from="Level Select/Level 2" to="." method="_on_level_2_button_down"]
-[connection signal="button_down" from="Level Select/Test Level" to="." method="_on_test_level_button_down"]
 [connection signal="button_down" from="Level Select/Back" to="." method="_on_back_button_down"]
+[connection signal="button_down" from="Level Select/Left Menu Scroll" to="." method="_on_left_menu_scroll_button_down"]
+[connection signal="button_down" from="Level Select/Right Menu Scroll" to="." method="_on_right_menu_scroll_button_down"]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=4 uid="uid://ru0ely4m0cm8"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_ksju7"]
-[ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/base_tilemap.tres" id="2_6iamk"]
+[ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/resources/base_tilemap.tres" id="2_6iamk"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_nsrm0"]
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="5_oc4kc"]
