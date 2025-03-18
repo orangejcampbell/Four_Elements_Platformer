@@ -6,6 +6,7 @@ var number_of_players: int
 @onready var goals_node := %"Goals"
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
 @onready var canvas_transform := get_viewport().get_canvas_transform()
+var pause_menu = preload("res://scenes/pause_menu.tscn").instantiate()
 var camera_points: Array[Node2D]
 var cameraZoom: float
 var defaultCameraZoom: float
@@ -13,6 +14,7 @@ var reload := false
 var goal_reached := 0
 
 func _ready() -> void:
+	self.add_child(pause_menu)
 	var players_array = players_node.get_children()
 	var goals_array = goals_node.get_children()
 	number_of_players = goals_array.size()
@@ -21,6 +23,7 @@ func _ready() -> void:
 		camera_points[n] = players_array[n]
 	defaultCameraZoom = screenSize.x / 240
 	updateScreen(true)
+
 
 func die() -> void:
 	print("Oh no! Someone died!")

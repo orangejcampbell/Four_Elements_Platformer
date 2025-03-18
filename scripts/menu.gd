@@ -2,12 +2,68 @@ extends CanvasLayer
 
 @onready var start_menu: Control = $"Start Menu"
 @onready var level_select_menu: Control = $"Level Select"
+@onready var left_menu_scroll: Button = $"Level Select/Left Menu Scroll"
+@onready var right_menu_scroll: Button = $"Level Select/Right Menu Scroll"
+
+# const LEVEL_BUTTONS = preload("res://scenes/level_buttons.tscn")
+var level_select_pages: Array[Node] = []
+var menu_index: int = 0
+
 
 func _ready():
+	create_level_select()
+	
+	left_menu_scroll.visible = false
+	if MenuGlobal.level_menu_data.levels.size() <= 6:
+		right_menu_scroll.visible = false
+	else:
+		right_menu_scroll.visible = true
+	
 	if MenuGlobal.from_pause_menu == true:
+		menu_index = MenuGlobal.curr_menu_index
 		start_menu.visible = false
 		level_select_menu.visible = true
+		level_select_pages[menu_index].visible = true
+		if menu_index > 0:
+			left_menu_scroll.visible = true
+		if right_menu_scroll.visible and menu_index == level_select_pages.size() - 1:
+			right_menu_scroll.visible = false
 		MenuGlobal.from_pause_menu = false
+	else:
+		start_menu.visible = true
+		level_select_menu.visible = false
+
+
+func create_level_select() -> void:
+	level_select_pages = level_select_menu.get_node("Button Pages").get_children()
+	
+	var active_levels: int = MenuGlobal.level_menu_data.levels.size()
+	var button_index: int = 0
+	var super_break: bool = false
+	
+	for page in level_select_pages:
+		page.level_select_button_activated.connect(_on_level_select_button_activated)
+		
+		for container in page.get_button_containers():
+			if super_break: break
+			container.visible = true
+			
+			for button in container.get_children():
+				button.visible = true
+				button.text = MenuGlobal.level_menu_data.levels[button_index].level_name
+				
+				button_index += 1
+				if button_index > active_levels - 1:
+					super_break = true
+					break
+
+
+func _on_level_select_button_activated(button_number: int) -> void:
+	MenuGlobal.curr_menu_index = menu_index
+	var array_offset: int = 6 * menu_index + button_number
+	var level_path: String = MenuGlobal.level_menu_data.levels[array_offset].level_path
+	get_tree().change_scene_to_file(level_path)
+
 
 func _process(_delta) -> void:
 	if Input.is_action_just_pressed("Escape"):
@@ -21,16 +77,34 @@ func _on_quit_button_down() -> void:
 func _on_play_button_down() -> void:
 	start_menu.visible = false
 	level_select_menu.visible = true
-
-
-func _on_level_1_button_down() -> void:
-	get_tree().change_scene_to_file("res://scenes/levels/level_1.tscn")
-
-
-func _on_test_level_button_down() -> void:
-	get_tree().change_scene_to_file("res://scenes/levels/test_scene.tscn")
+	level_select_pages[menu_index].visible = true
 
 
 func _on_back_button_down() -> void:
 	start_menu.visible = true
 	level_select_menu.visible = false
+	level_select_pages[menu_index].visible = false
+	left_menu_scroll.visible = false
+	if MenuGlobal.level_menu_data.levels.size() <= 6:
+		right_menu_scroll.visible = false
+	else:
+		right_menu_scroll.visible = true
+	menu_index = 0
+
+
+func _on_left_menu_scroll_button_down():
+	level_select_pages[menu_index].visible = false
+	menu_index -= 1
+	level_select_pages[menu_index].visible = true
+	right_menu_scroll.visible = true
+	if menu_index == 0:
+		left_menu_scroll.visible = false
+
+
+func _on_right_menu_scroll_button_down():
+	level_select_pages[menu_index].visible = false
+	menu_index += 1
+	level_select_pages[menu_index].visible = true
+	left_menu_scroll.visible = true
+	if menu_index == level_select_pages.size() - 1:
+		right_menu_scroll.visible = false

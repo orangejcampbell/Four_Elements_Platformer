@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3 uid="uid://bale8nl0dsuph"]
+
+[ext_resource type="Script" uid="uid://btamrdnwipq4k" path="res://scripts/level_data.gd" id="1_3g80a"]
+
+[resource]
+resource_name = "Level Data"
+script = ExtResource("1_3g80a")
+level_name = ""
+unlocked = false
+level_path = ""

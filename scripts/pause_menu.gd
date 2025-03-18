@@ -1,5 +1,10 @@
 extends CanvasLayer
 
+func _ready():
+	get_tree().paused = false
+	self.hide()
+
+
 func _process(_delta):
 	if Input.is_action_just_pressed("Escape"):
 		if get_tree().paused == false:
@@ -8,7 +13,7 @@ func _process(_delta):
 		else:
 			get_tree().paused = false
 			self.hide()
-		
+
 
 func _on_continue_pressed():
 	get_tree().paused = false
@@ -18,6 +23,7 @@ func _on_continue_pressed():
 func _on_level_select_pressed():
 	get_tree().paused = false
 	MenuGlobal.from_pause_menu = true
+	self.hide()
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 

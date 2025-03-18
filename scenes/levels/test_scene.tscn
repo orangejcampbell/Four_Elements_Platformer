@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=17 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
 [ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="2_sghpj"]
@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/game objects/pressure_plate.tscn" id="9_0mkso"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="10_58nvf"]
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="11_7jghb"]
-[ext_resource type="PackedScene" uid="uid://c3hfm6a0glur8" path="res://scenes/pause_menu.tscn" id="11_j3vxy"]
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_tc41t"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="13_pnd8y"]
 
@@ -170,5 +169,3 @@ position = Vector2(-96, 24)
 
 [node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
 position = Vector2(-96, -48)
-
-[node name="Pause Menu" parent="." instance=ExtResource("11_j3vxy")]

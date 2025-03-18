@@ -1,0 +1,93 @@
+[gd_scene load_steps=2 format=3 uid="uid://bygubls7knis6"]
+
+[ext_resource type="Script" uid="uid://b0abfs6nywpkh" path="res://scripts/level_buttons.gd" id="1_2dylg"]
+
+[node name="Level Buttons" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2dylg")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -632.0
+offset_right = 640.0
+offset_bottom = -184.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Top Buttons" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Button 1" type="Button" parent="VBoxContainer/Top Buttons"]
+custom_minimum_size = Vector2(384, 192)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+
+[node name="Button 2" type="Button" parent="VBoxContainer/Top Buttons"]
+visible = false
+custom_minimum_size = Vector2(384, 192)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+
+[node name="Button 3" type="Button" parent="VBoxContainer/Top Buttons"]
+visible = false
+custom_minimum_size = Vector2(384, 192)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+
+[node name="Bottom Buttons" type="HBoxContainer" parent="VBoxContainer"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Button 4" type="Button" parent="VBoxContainer/Bottom Buttons"]
+custom_minimum_size = Vector2(384, 192)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+
+[node name="Button 5" type="Button" parent="VBoxContainer/Bottom Buttons"]
+visible = false
+custom_minimum_size = Vector2(384, 192)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+
+[node name="Button 6" type="Button" parent="VBoxContainer/Bottom Buttons"]
+visible = false
+custom_minimum_size = Vector2(384, 192)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 60
+
+[connection signal="button_down" from="VBoxContainer/Top Buttons/Button 1" to="." method="_on_button_1_button_down"]
+[connection signal="button_down" from="VBoxContainer/Top Buttons/Button 2" to="." method="_on_button_2_button_down"]
+[connection signal="button_down" from="VBoxContainer/Top Buttons/Button 3" to="." method="_on_button_3_button_down"]
+[connection signal="button_down" from="VBoxContainer/Bottom Buttons/Button 4" to="." method="_on_button_4_button_down"]
+[connection signal="button_down" from="VBoxContainer/Bottom Buttons/Button 5" to="." method="_on_button_5_button_down"]
+[connection signal="button_down" from="VBoxContainer/Bottom Buttons/Button 6" to="." method="_on_button_6_button_down"]
