@@ -1,7 +1,8 @@
-[gd_scene load_steps=17 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=18 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
 [ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="2_sghpj"]
+[ext_resource type="PackedScene" uid="uid://kfa6t4ne05rq" path="res://scenes/triggers/camera_edge_trigger.tscn" id="2_wxhui"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="3_wxhui"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="4_sghpj"]
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="5_wxhui"]
@@ -61,6 +62,18 @@ size = Vector2(72, 72)
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_q0k0a")
+
+[node name="Camera Edge Trigger" parent="GameManager" instance=ExtResource("2_wxhui")]
+border = 1
+borderCoord = 40.0
+
+[node name="Camera Edge Trigger2" parent="GameManager" instance=ExtResource("2_wxhui")]
+border = 2
+borderCoord = -112.0
+
+[node name="Camera Edge Trigger3" parent="GameManager" instance=ExtResource("2_wxhui")]
+border = 3
+borderCoord = 184.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -1
