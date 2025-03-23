@@ -9,7 +9,7 @@ var number_of_players: int
 var pause_menu = preload("res://scenes/pause_menu.tscn").instantiate()
 var camera_points: Array[Node2D]
 var cameraZoom: float
-var defaultCameraZoom: float
+var defaultCameraZoom := 240.0
 var reload := false
 var goal_reached := 0
 var camera_edges := [NAN, NAN, NAN, NAN]
@@ -23,7 +23,6 @@ func _ready() -> void:
 	camera_points.resize(number_of_players)
 	for n in range(number_of_players):
 		camera_points[n] = players_array[n]
-	defaultCameraZoom = screenSize.x / 240
 	updateScreen(true)
 	for node in triggers_array:
 		if node is Trigger:
@@ -72,10 +71,36 @@ func updateScreen(firstFrame := false) -> void:
 			max_vector.y = v2.y
 	
 	var center := (min_vector + max_vector) / 2
-	if camera_edges[0] == camera_edges[0] and camera_edges[1] == camera_edges[1] and camera_edges[1] - camera_edges[0] < max_vector.y - min_vector.y:
-		var ratio: float = (camera_edges[1] - camera_edges[0]) / (max_vector.y - min_vector.y)
+	var vectorZoom := Vector2(max_vector.x - min_vector.x, max_vector.y - min_vector.y)
+	
+	var screenRatio := screenSize.x / screenSize.y
+	if vectorZoom.x / vectorZoom.y > screenRatio:
+		var ratio := (screenSize.y * vectorZoom.x) / (vectorZoom.y * screenSize.x)
+		min_vector.y = (min_vector.y - center.y) * ratio + center.y
+		max_vector.y = (max_vector.y - center.y) * ratio + center.y
+		vectorZoom.y *= ratio
+	else:
+		var ratio := (screenSize.x * vectorZoom.y) / (vectorZoom.x * screenSize.y)
+		min_vector.x = (min_vector.x - center.x) * ratio + center.x
+		max_vector.x = (max_vector.x - center.x) * ratio + center.x
+		vectorZoom.x *= ratio
+	
+	if vectorZoom.x < defaultCameraZoom:
+		var ratio := defaultCameraZoom / vectorZoom.x
 		min_vector = (min_vector - center) * ratio + center
 		max_vector = (max_vector - center) * ratio + center
+		vectorZoom *= ratio
+	if camera_edges[0] == camera_edges[0] and camera_edges[1] == camera_edges[1] and camera_edges[1] - camera_edges[0] < vectorZoom.y:
+		var ratio: float = (camera_edges[1] - camera_edges[0]) / vectorZoom.y
+		min_vector = (min_vector - center) * ratio + center
+		max_vector = (max_vector - center) * ratio + center
+		vectorZoom *= ratio
+	if camera_edges[2] == camera_edges[2] and camera_edges[3] == camera_edges[3] and camera_edges[3] - camera_edges[2] < vectorZoom.x:
+		var ratio: float = (camera_edges[3] - camera_edges[2]) / vectorZoom.x
+		min_vector = (min_vector - center) * ratio + center
+		max_vector = (max_vector - center) * ratio + center
+		vectorZoom *= ratio
+	
 	if camera_edges[0] == camera_edges[0] and camera_edges[0] > min_vector.y:
 		var offset: float = camera_edges[0] - min_vector.y
 		min_vector.y += offset
@@ -86,11 +111,6 @@ func updateScreen(firstFrame := false) -> void:
 		min_vector.y += offset
 		max_vector.y += offset
 		center.y += offset
-	
-	if camera_edges[2] == camera_edges[2] and camera_edges[3] == camera_edges[3] and camera_edges[3] - camera_edges[2] < max_vector.x - min_vector.x:
-		var ratio: float = (camera_edges[3] - camera_edges[2]) / (max_vector.x - min_vector.x)
-		min_vector = (min_vector - center) * ratio + center
-		max_vector = (max_vector - center) * ratio + center
 	if camera_edges[2] == camera_edges[2] and camera_edges[2] > min_vector.x:
 		var offset: float = camera_edges[2] - min_vector.x
 		min_vector.x += offset
@@ -102,7 +122,7 @@ func updateScreen(firstFrame := false) -> void:
 		max_vector.x += offset
 		center.x += offset
 	
-	cameraZoom = min(defaultCameraZoom, screenSize.x / (max_vector.x - min_vector.x), screenSize.y / (max_vector.y - min_vector.y))
+	cameraZoom = screenSize.x / vectorZoom.x
 	
 	if firstFrame:
 		canvas_transform[0] = Vector2(cameraZoom, 0)
