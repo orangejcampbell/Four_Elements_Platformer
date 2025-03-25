@@ -12,4 +12,4 @@ func activate(num: int):
 	if num == lockNum:
 		gamemanager.camera_edge(borderCoord, border)
 	if num == unlockNum:
-		gamemanager.camera_edge(NAN, border)
+		gamemanager.camera_edge(borderCoord, border, false)

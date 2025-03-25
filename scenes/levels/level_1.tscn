@@ -13,6 +13,8 @@
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_ksju7")
+camera_top_edge_coord = -240.0
+camera_right_edge_coord = 520.0
 
 [node name="Players" type="Node" parent="."]
 unique_name_in_owner = true

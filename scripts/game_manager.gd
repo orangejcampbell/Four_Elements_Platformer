@@ -1,18 +1,27 @@
 extends Node
 
 const PLAYER_CAMERA_MARGIN = Vector2(80, 40)
-var number_of_players: int
+@export var camera_top_edge_coord: float
+@export var camera_bottom_edge_coord: float
+@export var camera_left_edge_coord: float
+@export var camera_right_edge_coord: float
 @onready var players_node := %"Players"
 @onready var goals_node := %"Goals"
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
+@onready var camera_edges := [camera_top_edge_coord, camera_bottom_edge_coord, camera_left_edge_coord, camera_right_edge_coord]
+@onready var camera_top_borders := [camera_top_edge_coord]
+@onready var camera_bottom_borders := [camera_bottom_edge_coord]
+@onready var camera_left_borders := [camera_left_edge_coord]
+@onready var camera_right_borders := [camera_right_edge_coord]
 @onready var canvas_transform := get_viewport().get_canvas_transform()
 var pause_menu = preload("res://scenes/pause_menu.tscn").instantiate()
+var number_of_players: int
 var camera_points: Array[Node2D]
 var cameraZoom: float
 var defaultCameraZoom := 240.0
 var reload := false
 var goal_reached := 0
-var camera_edges := [NAN, NAN, NAN, NAN]
+
 
 func _ready() -> void:
 	self.add_child(pause_menu)
@@ -140,5 +149,41 @@ func camera_include(point: Node2D, include := true) -> void:
 	else:
 		camera_points.erase(point)
 
-func camera_edge(coord: float, edge: int):
-	camera_edges[edge] = coord
+func camera_edge(coord: float, edge: int, lock := true) -> void:
+	match (edge):
+		0:
+			if lock:
+				if coord > camera_top_borders.min():
+					camera_edges[0] = coord
+				camera_top_borders.append(coord)
+			else:
+				camera_top_borders.erase(coord)
+				if camera_top_borders.min() < camera_edges[0]:
+					camera_edges[0] = camera_top_borders.min()
+		1:
+			if lock:
+				if coord < camera_bottom_borders.max():
+					camera_edges[1] = coord
+				camera_bottom_borders.append(coord)
+			else:
+				camera_bottom_borders.erase(coord)
+				if camera_bottom_borders.max() > camera_edges[1]:
+					camera_edges[1] = camera_top_borders.max()
+		2:
+			if lock:
+				if coord > camera_left_borders.min():
+					camera_edges[2] = coord
+				camera_left_borders.append(coord)
+			else:
+				camera_left_borders.erase(coord)
+				if camera_left_borders.min() < camera_edges[2]:
+					camera_edges[2] = camera_left_borders.min()
+		3:
+			if lock:
+				if coord < camera_right_borders.max():
+					camera_edges[3] = coord
+				camera_right_borders.append(coord)
+			else:
+				camera_right_borders.erase(coord)
+				if camera_right_borders.max() > camera_edges[3]:
+					camera_edges[3] = camera_right_borders.max()
