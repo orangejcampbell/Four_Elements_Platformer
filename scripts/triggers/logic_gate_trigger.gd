@@ -1,6 +1,6 @@
 extends Trigger
 
-enum logic_operators{AND, OR, XOR, NOR, NAND, NXOR}
+enum logic_operators{AND, OR, XOR, NOR, NAND, NXOR, IMPLIES}
 
 @export var logic_operator: logic_operators
 @export var true_in_num_1 := 0
@@ -21,7 +21,7 @@ func _ready() -> void:
 			triggers.append(node)
 	
 	match (logic_operator):
-		logic_operators.AND, logic_operators.OR, logic_operators.XOR:
+		logic_operators.AND, logic_operators.OR, logic_operators.XOR, logic_operators.IMPLIES:
 			state = false
 		logic_operators.NOR, logic_operators.NAND, logic_operators.NXOR:
 			state = true
@@ -61,6 +61,8 @@ func activate(num: int) -> void:
 				new_state = not (in1 and in2)
 			logic_operators.NXOR:
 				new_state = in1 == in2
+			logic_operators.IMPLIES:
+				new_state = in2 or not in1
 		
 		if state != new_state:
 			state = new_state

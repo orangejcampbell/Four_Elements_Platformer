@@ -1,6 +1,6 @@
 extends Node
 
-const PLAYER_CAMERA_MARGIN = Vector2(80, 40)
+const PLAYER_CAMERA_MARGIN := Vector2(80, 40)
 @export var camera_top_edge_coord: float
 @export var camera_bottom_edge_coord: float
 @export var camera_left_edge_coord: float
@@ -64,7 +64,7 @@ func updateScreen(firstFrame := false) -> void:
 		max_vector += PLAYER_CAMERA_MARGIN
 	
 	for n in range(1, camera_points.size()):
-		var node = camera_points[n]
+		var node := camera_points[n]
 		var v1 := Vector2(node.get_global_position())
 		var v2 := Vector2(v1)
 		if node is Player:
@@ -99,33 +99,33 @@ func updateScreen(firstFrame := false) -> void:
 		min_vector = (min_vector - center) * ratio + center
 		max_vector = (max_vector - center) * ratio + center
 		vectorZoom *= ratio
-	if camera_edges[0] == camera_edges[0] and camera_edges[1] == camera_edges[1] and camera_edges[1] - camera_edges[0] < vectorZoom.y:
+	if camera_edges[1] - camera_edges[0] < vectorZoom.y:
 		var ratio: float = (camera_edges[1] - camera_edges[0]) / vectorZoom.y
 		min_vector = (min_vector - center) * ratio + center
 		max_vector = (max_vector - center) * ratio + center
 		vectorZoom *= ratio
-	if camera_edges[2] == camera_edges[2] and camera_edges[3] == camera_edges[3] and camera_edges[3] - camera_edges[2] < vectorZoom.x:
+	if camera_edges[3] - camera_edges[2] < vectorZoom.x:
 		var ratio: float = (camera_edges[3] - camera_edges[2]) / vectorZoom.x
 		min_vector = (min_vector - center) * ratio + center
 		max_vector = (max_vector - center) * ratio + center
 		vectorZoom *= ratio
 	
-	if camera_edges[0] == camera_edges[0] and camera_edges[0] > min_vector.y:
+	if camera_edges[0] > min_vector.y:
 		var offset: float = camera_edges[0] - min_vector.y
 		min_vector.y += offset
 		max_vector.y += offset
 		center.y += offset
-	elif camera_edges[1] == camera_edges[1] and camera_edges[1] < max_vector.y:
+	elif camera_edges[1] < max_vector.y:
 		var offset: float = camera_edges[1] - max_vector.y
 		min_vector.y += offset
 		max_vector.y += offset
 		center.y += offset
-	if camera_edges[2] == camera_edges[2] and camera_edges[2] > min_vector.x:
+	if camera_edges[2] > min_vector.x:
 		var offset: float = camera_edges[2] - min_vector.x
 		min_vector.x += offset
 		max_vector.x += offset
 		center.x += offset
-	elif camera_edges[3] == camera_edges[3] and camera_edges[3] < max_vector.x:
+	elif camera_edges[3] < max_vector.x:
 		var offset: float = camera_edges[3] - max_vector.x
 		min_vector.x += offset
 		max_vector.x += offset

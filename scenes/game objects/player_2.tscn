@@ -51,6 +51,7 @@ frame = 2
 frame_progress = 0.215337
 
 [node name="DeathCollisionArea" parent="." index="2"]
-collision_mask = 44
+scale = Vector2(1.1, 1.1)
+collision_mask = 172
 
 [connection signal="body_exited" from="DeathCollisionArea" to="." method="_on_area_2d_body_exited"]
