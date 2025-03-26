@@ -1,0 +1,2 @@
+class_name CloudPickup
+extends StaticBody2D

@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://kfa6t4ne05rq"]
+
+[ext_resource type="Script" uid="uid://teskxrjkahw5" path="res://scripts/triggers/camera_edge_trigger.gd" id="1_l621r"]
+
+[node name="Camera Edge Trigger" type="Node"]
+script = ExtResource("1_l621r")
+metadata/_custom_type_script = "uid://l1ef4ionj1d2"

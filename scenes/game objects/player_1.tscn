@@ -56,3 +56,6 @@ scale = Vector2(2, 2)
 
 [node name="DeathCollisionArea" parent="." index="2"]
 collision_mask = 32
+
+[node name="CollisionShape2D" parent="DeathCollisionArea" index="0"]
+scale = Vector2(2, 2)

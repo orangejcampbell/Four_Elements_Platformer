@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxtxqwgco6cvt"]
+
+[ext_resource type="Script" uid="uid://cs1x2ydkerta8" path="res://scripts/triggers/timer_trigger.gd" id="1_vtq86"]
+
+[node name="Timer Trigger" type="Node"]
+script = ExtResource("1_vtq86")
+metadata/_custom_type_script = "uid://l1ef4ionj1d2"
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

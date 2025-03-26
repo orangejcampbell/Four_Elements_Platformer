@@ -1,7 +1,8 @@
-[gd_scene load_steps=17 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=19 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
 [ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="2_sghpj"]
+[ext_resource type="PackedScene" uid="uid://kfa6t4ne05rq" path="res://scenes/triggers/camera_edge_trigger.tscn" id="2_wxhui"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="3_wxhui"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="4_sghpj"]
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="5_wxhui"]
@@ -13,8 +14,9 @@
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="11_7jghb"]
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_tc41t"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="13_pnd8y"]
+[ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="15_7jghb"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2abqn"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wxhui"]
 texture = ExtResource("2_sghpj")
 texture_region_size = Vector2i(8, 8)
 0:0/0 = 0
@@ -51,7 +53,7 @@ physics_layer_2/collision_layer = 16
 physics_layer_2/collision_mask = 16
 physics_layer_3/collision_layer = 32
 physics_layer_3/collision_mask = 32
-sources/0 = SubResource("TileSetAtlasSource_2abqn")
+sources/0 = SubResource("TileSetAtlasSource_wxhui")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gthg3"]
 size = Vector2(72, 72)
@@ -61,6 +63,10 @@ size = Vector2(72, 72)
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_q0k0a")
+camera_top_edge_coord = -200.0
+camera_bottom_edge_coord = 40.0
+camera_left_edge_coord = -112.0
+camera_right_edge_coord = 184.0
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 z_index = -1
@@ -169,3 +175,9 @@ position = Vector2(-96, 24)
 
 [node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
 position = Vector2(-96, -48)
+
+[node name="Camera Edge Trigger" parent="Area Trigger" instance=ExtResource("2_wxhui")]
+borderCoord = -56.0
+
+[node name="Cloud Pickup" parent="." instance=ExtResource("15_7jghb")]
+position = Vector2(-45, 5)
