@@ -2,12 +2,13 @@ class_name Player
 extends CharacterBody2D
 
 @onready var gamemanager = %"GameManager"
-const SPEED = 100.0
-const ACCEL = 400.0
-const FRIC = 250.0
-const TURN = 550.0
-const JUMP_HEIGHT = 24.0
+const SPEED := 100.0
+const ACCEL := 400.0
+const FRIC := 250.0
+const TURN := 550.0
+const JUMP_HEIGHT := 24.0
 @export var player_number := 0
+@onready var starting_pos := get_global_position()
 
 var jumping := false
 var deltaHeight := 0.0
@@ -49,4 +50,5 @@ func action(a: String) -> String:
 	return "p{0} {1}".format([player_number, a])
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
-	gamemanager.die()
+	if gamemanager.die():
+		set_global_position(starting_pos)
