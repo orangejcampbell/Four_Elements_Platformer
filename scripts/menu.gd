@@ -51,6 +51,7 @@ func create_level_select() -> void:
 			for button in container.get_children():
 				button.visible = true
 				button.text = MenuGlobal.level_menu_data.levels[button_index].level_name
+				button.set_disabled(!MenuGlobal.level_menu_data.levels[button_index].unlocked)
 				
 				button_index += 1
 				if button_index > active_levels - 1:
