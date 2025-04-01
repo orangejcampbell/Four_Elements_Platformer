@@ -1,6 +1,7 @@
 extends Node
 
 const PLAYER_CAMERA_MARGIN := Vector2(80, 40)
+const LIVES_PER_PLAYER := 5
 @export var camera_top_edge_coord: float
 @export var camera_bottom_edge_coord: float
 @export var camera_left_edge_coord: float
@@ -21,6 +22,7 @@ var cameraZoom: float
 var defaultCameraZoom := 240.0
 var reload := false
 var goal_reached := 0
+var lives: int
 
 
 func _ready() -> void:
@@ -29,6 +31,7 @@ func _ready() -> void:
 	var goals_array := goals_node.get_children()
 	var triggers_array := get_children()
 	number_of_players = goals_array.size()
+	lives = players_array.size() * LIVES_PER_PLAYER
 	camera_points.resize(number_of_players)
 	for n in range(number_of_players):
 		camera_points[n] = players_array[n]
@@ -37,11 +40,15 @@ func _ready() -> void:
 		if node is Trigger:
 			node.activate(0)
 
-
-func die() -> void:
-	print("Oh no! Someone died!")
+func die() -> bool:
+	if lives:
+		lives -= 1
+		print("Oh no, someone died! Lives left: ", lives)
+		return true
+	print("Oh no, someone died! Game over.")
 	reload = true
-	
+	return false
+
 func player_reached_goal() -> void:
 	goal_reached += 1
 	if goal_reached == number_of_players:

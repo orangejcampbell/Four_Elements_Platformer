@@ -92,7 +92,7 @@ position = Vector2(-32, 53)
 player_number = 1
 
 [node name="Player 2" parent="Players" instance=ExtResource("4_kxql1")]
-position = Vector2(84, -17)
+position = Vector2(-65, 55)
 player_number = 2
 
 [node name="Player 3" parent="Players" instance=ExtResource("5_1yee3")]
