@@ -14,7 +14,7 @@ func _ready():
 	create_level_select()
 	
 	left_menu_scroll.visible = false
-	if MenuGlobal.level_menu_data.levels.size() <= 6:
+	if MenuGlobal.level_amount <= 6:
 		right_menu_scroll.visible = false
 	else:
 		right_menu_scroll.visible = true
@@ -37,7 +37,7 @@ func _ready():
 func create_level_select() -> void:
 	level_select_pages = level_select_menu.get_node("Button Pages").get_children()
 	
-	var active_levels: int = MenuGlobal.level_menu_data.levels.size()
+	var active_levels: int = MenuGlobal.level_amount
 	var button_index: int = 0
 	var super_break: bool = false
 	
@@ -61,8 +61,8 @@ func create_level_select() -> void:
 
 func _on_level_select_button_activated(button_number: int) -> void:
 	MenuGlobal.curr_menu_index = menu_index
-	var array_offset: int = 6 * menu_index + button_number
-	var level_path: String = MenuGlobal.level_menu_data.levels[array_offset].level_path
+	MenuGlobal.curr_level = 6 * menu_index + button_number
+	var level_path: String = MenuGlobal.level_menu_data.levels[MenuGlobal.curr_level].level_path
 	get_tree().change_scene_to_file(level_path)
 
 
@@ -86,7 +86,7 @@ func _on_back_button_down() -> void:
 	level_select_menu.visible = false
 	level_select_pages[menu_index].visible = false
 	left_menu_scroll.visible = false
-	if MenuGlobal.level_menu_data.levels.size() <= 6:
+	if MenuGlobal.level_amount <= 6:
 		right_menu_scroll.visible = false
 	else:
 		right_menu_scroll.visible = true

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="LevelOrder" load_steps=7 format=3 uid="uid://2q7ma0c60orv"]
+[gd_resource type="Resource" script_class="LevelOrder" load_steps=10 format=3 uid="uid://2q7ma0c60orv"]
 
 [ext_resource type="Script" uid="uid://btamrdnwipq4k" path="res://scripts/level_data.gd" id="1_w2ol4"]
 [ext_resource type="Script" uid="uid://mq20qhvf2y7o" path="res://scripts/level_order.gd" id="2_g7u68"]
@@ -17,6 +17,13 @@ unlocked = false
 level_path = "uid://6ue2bkbgqm6v"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
+[sub_resource type="Resource" id="Resource_tk7fu"]
+script = ExtResource("1_w2ol4")
+level_name = "Quick Level"
+unlocked = false
+level_path = "uid://ccs8waigp5vis"
+metadata/_custom_type_script = "uid://btamrdnwipq4k"
+
 [sub_resource type="Resource" id="Resource_oeyt7"]
 script = ExtResource("1_w2ol4")
 level_name = "Test Level"
@@ -31,6 +38,20 @@ unlocked = true
 level_path = "uid://cjva6jgpgkmgj"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
+[sub_resource type="Resource" id="Resource_awqi4"]
+script = ExtResource("1_w2ol4")
+level_name = "Quick Level"
+unlocked = true
+level_path = "uid://ccs8waigp5vis"
+metadata/_custom_type_script = "uid://btamrdnwipq4k"
+
+[sub_resource type="Resource" id="Resource_nq7ab"]
+script = ExtResource("1_w2ol4")
+level_name = "Quick Level"
+unlocked = false
+level_path = "uid://ccs8waigp5vis"
+metadata/_custom_type_script = "uid://btamrdnwipq4k"
+
 [resource]
 script = ExtResource("2_g7u68")
-levels = Array[ExtResource("1_w2ol4")]([SubResource("Resource_w2ol4"), SubResource("Resource_g7u68"), SubResource("Resource_oeyt7"), SubResource("Resource_umixp")])
+levels = Array[ExtResource("1_w2ol4")]([SubResource("Resource_w2ol4"), SubResource("Resource_g7u68"), SubResource("Resource_tk7fu"), SubResource("Resource_oeyt7"), SubResource("Resource_umixp"), SubResource("Resource_awqi4"), SubResource("Resource_nq7ab")])

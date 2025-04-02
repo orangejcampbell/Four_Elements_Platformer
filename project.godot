@@ -17,7 +17,7 @@ config/icon="uid://c16rdheumxesk"
 
 [autoload]
 
-MenuGlobal="*res://scripts/menu_global.gd"
+MenuGlobal="*res://scripts/menu scripts/menu_global.gd"
 
 [display]
 

@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=4 uid="uid://ccs8waigp5vis"]
+
+[ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_i67hx"]
+[ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/resources/base_tilemap.tres" id="2_ps0mx"]
+[ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_y307j"]
+[ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="3_x1is1"]
+[ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="4_25etr"]
+[ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_xtxuh"]
+[ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="6_x1is1"]
+
+[node name="QuickBeat" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_i67hx")
+camera_top_edge_coord = -128.0
+camera_right_edge_coord = 216.0
+
+[node name="Players" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Player 1" parent="Players" instance=ExtResource("2_y307j")]
+position = Vector2(24, -80)
+player_number = 1
+
+[node name="Player 2" parent="Players" instance=ExtResource("3_x1is1")]
+position = Vector2(136, -80)
+player_number = 2
+
+[node name="Player 3" parent="Players" instance=ExtResource("4_25etr")]
+position = Vector2(24, -16)
+player_number = 3
+
+[node name="Player 4" parent="Players" instance=ExtResource("5_xtxuh")]
+position = Vector2(128, -16)
+player_number = 4
+
+[node name="Goals" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Goal" parent="Goals" instance=ExtResource("6_x1is1")]
+position = Vector2(96, -80)
+player_number = 1
+
+[node name="Goal2" parent="Goals" instance=ExtResource("6_x1is1")]
+position = Vector2(200, -80)
+player_number = 2
+
+[node name="Goal3" parent="Goals" instance=ExtResource("6_x1is1")]
+position = Vector2(96, -16)
+player_number = 3
+
+[node name="Goal4" parent="Goals" instance=ExtResource("6_x1is1")]
+position = Vector2(200, -16)
+player_number = 4
+
+[node name="LevelTilemap" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAJAP//AAAAAAAAAAAKAP//AAAAAAAAAAALAP//AAAAAAAAAAAMAP//AAAAAAAAAAANAP//AAAAAAAAAAAOAP//AAAAAAAAAAAPAP//AAAAAAAAAAAQAP//AAAAAAAAAAARAP//AAAAAAAAAAASAP//AAAAAAAAAAATAP//AAAAAAAAAAAUAP//AAAAAAAAAAAVAP//AAAAAAAAAAAWAP//AAAAAAAAAAAXAP//AAAAAAAAAAAYAP//AAAAAAAAAAAZAP//AAAAAAAAAAAaAP//AAAAAAAAAAAaAP7/AAAAAAAAAAAaAP3/AAAAAAAAAAAaAPz/AAAAAAAAAAAaAPv/AAAAAAAAAAAaAPr/AAAAAAAAAAAaAPn/AAAAAAAAAAAaAPj/AAAAAAAAAAAaAPf/AAAAAAAAAAAaAPb/AAAAAAAAAAAaAPX/AAAAAAAAAAAaAPT/AAAAAAAAAAAaAPP/AAAAAAAAAAAaAPL/AAAAAAAAAAAaAPH/AAAAAAAAAAAaAPD/AAAAAAAAAAAZAPD/AAAAAAAAAAAYAPD/AAAAAAAAAAAXAPD/AAAAAAAAAAAWAPD/AAAAAAAAAAAVAPD/AAAAAAAAAAAUAPD/AAAAAAAAAAATAPD/AAAAAAAAAAASAPD/AAAAAAAAAAARAPD/AAAAAAAAAAAQAPD/AAAAAAAAAAAPAPD/AAAAAAAAAAAOAPD/AAAAAAAAAAANAPD/AAAAAAAAAAAMAPD/AAAAAAAAAAALAPD/AAAAAAAAAAAKAPD/AAAAAAAAAAAJAPD/AAAAAAAAAAAIAPD/AAAAAAAAAAAHAPD/AAAAAAAAAAAGAPD/AAAAAAAAAAAFAPD/AAAAAAAAAAAEAPD/AAAAAAAAAAADAPD/AAAAAAAAAAACAPD/AAAAAAAAAAABAPD/AAAAAAAAAAAAAPD/AAAAAAAAAAAAAPH/AAAAAAAAAAAAAPL/AAAAAAAAAAAAAPP/AAAAAAAAAAAAAPT/AAAAAAAAAAAAAPX/AAAAAAAAAAAAAPb/AAAAAAAAAAAAAPf/AAAAAAAAAAAAAPj/AAAAAAAAAAAAAPn/AAAAAAAAAAAAAPr/AAAAAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAAAAP7/AAAAAAAAAAABAPf/AAAAAAAAAAACAPf/AAAAAAAAAAADAPf/AAAAAAAAAAAEAPf/AAAAAAAAAAAFAPf/AAAAAAAAAAAGAPf/AAAAAAAAAAAHAPf/AAAAAAAAAAAIAPf/AAAAAAAAAAAJAPf/AAAAAAAAAAAKAPf/AAAAAAAAAAALAPf/AAAAAAAAAAAMAPf/AAAAAAAAAAANAPf/AAAAAAAAAAAOAPf/AAAAAAAAAAAPAPf/AAAAAAAAAAAQAPf/AAAAAAAAAAAWAPf/AAAAAAAAAAAXAPf/AAAAAAAAAAAYAPf/AAAAAAAAAAAZAPf/AAAAAAAAAAAVAPf/AAAAAAAAAAAUAPf/AAAAAAAAAAATAPf/AAAAAAAAAAASAPf/AAAAAAAAAAARAPf/AAAAAAAAAAANAPH/AAAAAAAAAAANAPL/AAAAAAAAAAANAPP/AAAAAAAAAAANAPT/AAAAAAAAAAANAPX/AAAAAAAAAAANAPb/AAAAAAAAAAANAPj/AAAAAAAAAAANAPn/AAAAAAAAAAANAPr/AAAAAAAAAAANAPv/AAAAAAAAAAANAPz/AAAAAAAAAAANAP3/AAAAAAAAAAANAP7/AAAAAAAAAAA=")
+tile_set = ExtResource("2_ps0mx")

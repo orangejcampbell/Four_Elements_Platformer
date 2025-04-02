@@ -1,0 +1,133 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqqnxfcmv2tll"]
+
+[ext_resource type="Script" uid="uid://bprv2uv88wurt" path="res://scripts/menu scripts/beat_level_menu.gd" id="1_fq2cs"]
+[ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/resources/pause_menu.tres" id="2_y7ngc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_y7ngc"]
+font_size = 60
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[node name="BeatLevelMenu" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_fq2cs")
+
+[node name="BackgroundFade" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="BackgroundFade"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -509.0
+offset_top = 256.0
+offset_right = 509.0
+offset_bottom = 366.0
+grow_horizontal = 2
+theme = ExtResource("2_y7ngc")
+
+[node name="Label" type="Label" parent="BackgroundFade/Panel"]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 80
+text = "yo you beat the level yay!!!"
+
+[node name="MarginContainer" type="MarginContainer" parent="BackgroundFade"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -704.0
+offset_top = -440.0
+offset_right = 704.0
+offset_bottom = -312.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BoxContainer" type="BoxContainer" parent="BackgroundFade/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="Level Select Button" type="Button" parent="BackgroundFade/MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(457, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_y7ngc")
+
+[node name="Level Select" type="Label" parent="BackgroundFade/MarginContainer/BoxContainer/Level Select Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -171.5
+offset_top = -54.5
+offset_right = 167.5
+offset_bottom = 55.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Level Select"
+label_settings = SubResource("LabelSettings_y7ngc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Retry Level Button" type="Button" parent="BackgroundFade/MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(457, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_y7ngc")
+
+[node name="Retry" type="Label" parent="BackgroundFade/MarginContainer/BoxContainer/Retry Level Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.5
+offset_top = -55.0
+offset_right = 140.5
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Retry Level"
+label_settings = SubResource("LabelSettings_y7ngc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next Level Button" type="Button" parent="BackgroundFade/MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(457, 128)
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_y7ngc")
+
+[node name="Next Level" type="Label" parent="BackgroundFade/MarginContainer/BoxContainer/Next Level Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -55.0
+offset_right = 176.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Next Level"
+label_settings = SubResource("LabelSettings_y7ngc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_button_pressed"]
+[connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Retry Level Button" to="." method="_on_retry_level_button_pressed"]
+[connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Next Level Button" to="." method="_on_next_level_button_pressed"]

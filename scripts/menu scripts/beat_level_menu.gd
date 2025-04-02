@@ -1,0 +1,35 @@
+extends CanvasLayer
+
+@onready var next_level_button = $"BackgroundFade/MarginContainer/BoxContainer/Next Level Button"
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	self.hide()
+	if MenuGlobal.curr_level == MenuGlobal.level_amount - 1:
+		next_level_button.hide()
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta):
+	#pass
+
+
+func _on_level_select_button_pressed():
+	get_tree().paused = false
+	MenuGlobal.from_pause_menu = true
+	self.hide()
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+
+func _on_retry_level_button_pressed():
+	get_tree().reload_current_scene()
+
+
+func _on_next_level_button_pressed():
+	var level_path: String = MenuGlobal.get_next_level_path()
+	get_tree().change_scene_to_file(level_path)
+
+
+func reveal():
+	get_tree().paused = true
+	self.show()

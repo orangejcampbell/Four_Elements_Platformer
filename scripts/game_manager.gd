@@ -15,7 +15,8 @@ const LIVES_PER_PLAYER := 5
 @onready var camera_left_borders := [camera_left_edge_coord]
 @onready var camera_right_borders := [camera_right_edge_coord]
 @onready var canvas_transform := get_viewport().get_canvas_transform()
-var pause_menu = preload("res://scenes/pause_menu.tscn").instantiate()
+var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiate()
+var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
 var number_of_players: int
 var camera_points: Array[Node2D]
 var cameraZoom: float
@@ -27,6 +28,7 @@ var lives: int
 
 func _ready() -> void:
 	self.add_child(pause_menu)
+	self.add_child(beat_level_menu)
 	var players_array := players_node.get_children()
 	var goals_array := goals_node.get_children()
 	var triggers_array := get_children()
@@ -53,7 +55,12 @@ func player_reached_goal() -> void:
 	goal_reached += 1
 	if goal_reached == number_of_players:
 		print("Yay! Everyone reached the goal!")
-		reload = true
+		# TODO: Unlock next level:
+		self.remove_child(pause_menu)
+		MenuGlobal.level_beat()
+		# NOTE - following pauses game:
+		beat_level_menu.reveal()
+		#reload = true
 
 func player_left_goal() -> void:
 	goal_reached -= 1
