@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://ru0ely4m0cm8"]
+[gd_scene load_steps=13 format=4 uid="uid://ru0ely4m0cm8"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_ksju7"]
 [ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/resources/base_tilemap.tres" id="2_6iamk"]
@@ -6,7 +6,18 @@
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="5_oc4kc"]
 [ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="6_s8va5"]
+[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="8_dga24"]
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="8_s8va5"]
+[ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="9_qxy0u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_excbq"]
+size = Vector2(248, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dga24"]
+size = Vector2(176, 208)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qxy0u"]
+size = Vector2(112, 128)
 
 [node name="Level 1" type="Node2D"]
 
@@ -58,3 +69,49 @@ player_number = 3
 [node name="Goal 4" parent="Goals" instance=ExtResource("8_s8va5")]
 position = Vector2(428, -148)
 player_number = 4
+
+[node name="Camera" type="Node" parent="."]
+
+[node name="Starting Area" parent="Camera" instance=ExtResource("8_dga24")]
+position = Vector2(25, -109)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Starting Area"]
+position = Vector2(115, -11)
+shape = SubResource("RectangleShape2D_excbq")
+
+[node name="Camera Include Trigger" parent="Camera/Starting Area" instance=ExtResource("9_qxy0u")]
+
+[node name="Bottom Left" type="Node2D" parent="Camera/Starting Area/Camera Include Trigger"]
+
+[node name="Top Right" type="Node2D" parent="Camera/Starting Area/Camera Include Trigger"]
+position = Vector2(296, -240)
+
+[node name="Merging Corridors" parent="Camera" instance=ExtResource("8_dga24")]
+position = Vector2(50, -218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Merging Corridors"]
+position = Vector2(262, 98)
+shape = SubResource("RectangleShape2D_dga24")
+
+[node name="Camera Include Trigger" parent="Camera/Merging Corridors" instance=ExtResource("9_qxy0u")]
+
+[node name="Bottom Left" type="Node2D" parent="Camera/Merging Corridors/Camera Include Trigger"]
+position = Vector2(208, -32)
+
+[node name="Top Right" type="Node2D" parent="Camera/Merging Corridors/Camera Include Trigger"]
+position = Vector2(416, -240)
+
+[node name="Goal Area" parent="Camera" instance=ExtResource("8_dga24")]
+position = Vector2(50, -218)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Goal Area"]
+position = Vector2(406, 58)
+shape = SubResource("RectangleShape2D_qxy0u")
+
+[node name="Camera Include Trigger" parent="Camera/Goal Area" instance=ExtResource("9_qxy0u")]
+
+[node name="Bottom Left" type="Node2D" parent="Camera/Goal Area/Camera Include Trigger"]
+position = Vector2(384, -80)
+
+[node name="Top Right" type="Node2D" parent="Camera/Goal Area/Camera Include Trigger"]
+position = Vector2(528, -240)
