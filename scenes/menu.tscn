@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://bsnkp2un43men"]
 
-[ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
-[ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/texture_rect.gd" id="3_con2f"]
+[ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/menu scripts/texture_rect.gd" id="3_con2f"]
 [ext_resource type="PackedScene" uid="uid://bygubls7knis6" path="res://scenes/level_buttons.tscn" id="4_mhnvy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
@@ -82,6 +82,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Page 1" parent="Level Select/Button Pages" instance=ExtResource("4_mhnvy")]
+visible = false
+layout_mode = 1
+
+[node name="Page 2" parent="Level Select/Button Pages" instance=ExtResource("4_mhnvy")]
 visible = false
 layout_mode = 1
 

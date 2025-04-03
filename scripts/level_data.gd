@@ -2,7 +2,7 @@ class_name LevelData
 ## A resource that stores data for a level. To be used by the menu system.
 extends Resource
 
-## The name of the level, displayed on the levels button in the level select menu.
+## The name of the level, displayed on the level's button in the level select menu.
 @export var level_name: String
 
 ## Indicates if the level is available immediately.

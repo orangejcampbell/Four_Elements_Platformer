@@ -7,4 +7,4 @@ func _ready():
 
 func _process(delta):
 	self.rotation += 1 * delta
-	if self.rotation > 360: self.rotation = 0
+	if self.rotation >= 360: self.rotation = 0

@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=32 format=4 uid="uid://bqnhx2vm1njgr"]
+[gd_resource type="Theme" load_steps=33 format=4 uid="uid://bqnhx2vm1njgr"]
 
 [sub_resource type="Image" id="Image_n87rw"]
 data = {
@@ -3377,6 +3377,20 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ernxq"]
+bg_color = Color(0.861782, 0.40161, 0.228624, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.98902, 0.627395, 0.508468, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 10.0
+expand_margin_right = 10.0
+
 [resource]
 Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
@@ -3402,3 +3416,4 @@ Button/styles/focus = SubResource("StyleBoxFlat_myx47")
 Button/styles/hover = SubResource("StyleBoxFlat_kukqi")
 Button/styles/normal = SubResource("StyleBoxFlat_n87rw")
 Button/styles/pressed = SubResource("StyleBoxFlat_n87rw")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_ernxq")
