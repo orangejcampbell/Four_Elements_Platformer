@@ -5,23 +5,23 @@
 
 [sub_resource type="Resource" id="Resource_w2ol4"]
 script = ExtResource("1_w2ol4")
-level_name = "Level 1"
+level_name = "Tutorial"
 unlocked = true
 level_path = "uid://ru0ely4m0cm8"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [sub_resource type="Resource" id="Resource_g7u68"]
 script = ExtResource("1_w2ol4")
-level_name = "Level 2"
+level_name = "Watergate"
 unlocked = false
 level_path = "uid://6ue2bkbgqm6v"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [sub_resource type="Resource" id="Resource_tk7fu"]
 script = ExtResource("1_w2ol4")
-level_name = "Quick Level"
+level_name = "Independence"
 unlocked = false
-level_path = "uid://ccs8waigp5vis"
+level_path = "uid://celryg74o4amu"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [sub_resource type="Resource" id="Resource_oeyt7"]

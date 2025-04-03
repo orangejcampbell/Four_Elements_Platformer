@@ -1,0 +1,94 @@
+[gd_scene load_steps=12 format=4 uid="uid://celryg74o4amu"]
+
+[ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_fkk1g"]
+[ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="2_pimnq"]
+[ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_ugcn1"]
+[ext_resource type="PackedScene" uid="uid://cxtxqwgco6cvt" path="res://scenes/triggers/timer_trigger.tscn" id="3_2bnyt"]
+[ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="3_pimnq"]
+[ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="4_2bnyt"]
+[ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="4_n6eey"]
+[ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_n6eey"]
+[ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="6_qi5uv"]
+[ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/resources/base_tilemap.tres" id="7_f6egh"]
+[ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="11_n6eey"]
+
+[node name="Level 3" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("1_fkk1g")
+camera_top_edge_coord = -999.0
+camera_bottom_edge_coord = 999.0
+camera_left_edge_coord = -999.0
+camera_right_edge_coord = 999.0
+
+[node name="Move Trigger" parent="GameManager" node_paths=PackedStringArray("target") instance=ExtResource("2_pimnq")]
+offset = Vector2(128, 0)
+moveTime = 3.0
+target = NodePath("../../Moving Platform")
+
+[node name="Timer Trigger" parent="GameManager" instance=ExtResource("3_2bnyt")]
+time = 5.0
+
+[node name="Redirect Trigger" parent="GameManager/Timer Trigger" node_paths=PackedStringArray("target") instance=ExtResource("4_n6eey")]
+target = NodePath("../../Move Trigger")
+out_num = 1
+
+[node name="Timer Trigger" parent="GameManager/Timer Trigger" instance=ExtResource("3_2bnyt")]
+time = 5.0
+
+[node name="Redirect Trigger" parent="GameManager/Timer Trigger/Timer Trigger" node_paths=PackedStringArray("target") instance=ExtResource("4_n6eey")]
+target = NodePath("../../../Move Trigger")
+
+[node name="Redirect Trigger2" parent="GameManager/Timer Trigger/Timer Trigger" node_paths=PackedStringArray("target") instance=ExtResource("4_n6eey")]
+target = NodePath("../..")
+
+[node name="Players" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Player 1" parent="Players" instance=ExtResource("2_ugcn1")]
+position = Vector2(32, -18)
+player_number = 1
+
+[node name="Player 2" parent="Players" instance=ExtResource("3_pimnq")]
+position = Vector2(47, -15)
+player_number = 2
+
+[node name="Player 3" parent="Players" instance=ExtResource("4_2bnyt")]
+position = Vector2(61, -16)
+player_number = 3
+
+[node name="Player 4" parent="Players" instance=ExtResource("5_n6eey")]
+position = Vector2(78, -16)
+player_number = 4
+
+[node name="Goals" type="Node" parent="."]
+unique_name_in_owner = true
+
+[node name="Goal" parent="Goals" instance=ExtResource("6_qi5uv")]
+position = Vector2(459, -17)
+player_number = 1
+
+[node name="Goal2" parent="Goals" instance=ExtResource("6_qi5uv")]
+position = Vector2(478, -21)
+player_number = 2
+
+[node name="Goal3" parent="Goals" instance=ExtResource("6_qi5uv")]
+position = Vector2(492, -20)
+player_number = 3
+
+[node name="Goal4" parent="Goals" instance=ExtResource("6_qi5uv")]
+position = Vector2(505, -18)
+player_number = 4
+
+[node name="LevelTilemap" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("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AAAYAAIAAAAAAAAAAAAXAAIAAAAAAAAAAAALAAAAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAEAAEAAAAMAAIAAAAAAAAAAAALAAIAAAAAAAAAAAANAAAAAAAEAAEAAAAMAAAAAAAEAAEAAAANAAEAAAAEAAEAAAAWAAAAAAAEAAEAAAAXAAAAAAAEAAEAAAAXAAEAAAAEAAEAAAAWAAEAAAAEAAEAAAAhAAMAAAAEAAAAAAAiAAMAAAAEAAAAAAAkAAEAAAAEAAAAAAAlAAEAAAAEAAAAAAAnAP//AAAEAAAAAAAoAP//AAAEAAAAAAAqAAEAAAAEAAAAAAArAAEAAAAEAAAAAAAtAP//AAAEAAAAAAAuAP//AAAEAAAAAAAxAP3/AAAEAAAAAAAyAP3/AAAEAAAAAAAzAP3/AAAEAAAAAAA0AP3/AAAEAAAAAAAjAPr/AAAAAAAAAAAkAPr/AAAAAAAAAAA4AP//AAAAAAAAAAA5AP//AAAAAAAAAAA6AAAAAAAAAAAAAAA7AAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA9AAAAAAAAAAAAAAA+AP//AAAAAAAAAAA/AP//AAAAAAAAAAA9AP//AAAAAAAAAAA8AP//AAAAAAAAAAA7AP//AAAAAAAAAAA6AP//AAAAAAAAAAA=")
+tile_set = ExtResource("7_f6egh")
+
+[node name="Moving Platform" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAhAP//AAAAAAAAAAAiAP//AAAAAAAAAAAhAP7/AAAAAAIAAAAiAP7/AAAAAAIAAAA=")
+tile_set = ExtResource("7_f6egh")
+use_kinematic_bodies = true
+
+[node name="Cloud Pickup" parent="." instance=ExtResource("11_n6eey")]
+position = Vector2(288, -88)
