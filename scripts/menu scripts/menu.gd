@@ -4,13 +4,17 @@ extends CanvasLayer
 @onready var level_select_menu: Control = $"Level Select"
 @onready var left_menu_scroll: Button = $"Level Select/Left Menu Scroll"
 @onready var right_menu_scroll: Button = $"Level Select/Right Menu Scroll"
+@onready var reset_confirmation: Control = $"Reset Confirmation"
+@onready var data_reset = $"Start Menu/Data Reset"
 
-# const LEVEL_BUTTONS = preload("res://scenes/level_buttons.tscn")
 var level_select_pages: Array[Node] = []
 var menu_index: int = 0
 
 
 func _ready():
+	reset_confirmation.visible = false
+	data_reset.visible = false
+	
 	create_level_select()
 	
 	left_menu_scroll.visible = false
@@ -34,7 +38,7 @@ func _ready():
 		level_select_menu.visible = false
 
 
-func create_level_select() -> void:
+func create_level_select(reset: bool = true) -> void:
 	level_select_pages = level_select_menu.get_node("Button Pages").get_children()
 	
 	var active_levels: int = MenuGlobal.level_amount
@@ -42,7 +46,8 @@ func create_level_select() -> void:
 	var super_break: bool = false
 	
 	for page in level_select_pages:
-		page.level_select_button_activated.connect(_on_level_select_button_activated)
+		if reset:
+			page.level_select_button_activated.connect(_on_level_select_button_activated)
 		
 		for container in page.get_button_containers():
 			if super_break: break
@@ -76,6 +81,7 @@ func _on_quit_button_down() -> void:
 
 
 func _on_play_button_down() -> void:
+	data_reset.visible = false
 	start_menu.visible = false
 	level_select_menu.visible = true
 	level_select_pages[menu_index].visible = true
@@ -109,3 +115,22 @@ func _on_right_menu_scroll_button_down():
 	left_menu_scroll.visible = true
 	if menu_index == level_select_pages.size() - 1:
 		right_menu_scroll.visible = false
+
+
+# These two signals relate to resetting save data
+func _on_yes_button_up():
+	MenuGlobal.reset_progress()
+	create_level_select(false)
+	reset_confirmation.visible = false
+	start_menu.visible = true
+	data_reset.visible = true
+
+
+func _on_no_button_up():
+	reset_confirmation.visible = false
+	start_menu.visible = true
+
+
+func _on_reset_save_button_up():
+	start_menu.visible = false
+	reset_confirmation.visible = true
