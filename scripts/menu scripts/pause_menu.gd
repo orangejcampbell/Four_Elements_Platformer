@@ -29,3 +29,7 @@ func _on_level_select_pressed():
 
 func _on_quit_pressed():
 	get_tree().quit()
+
+
+func _on_restart_button_pressed():
+	get_tree().reload_current_scene()
