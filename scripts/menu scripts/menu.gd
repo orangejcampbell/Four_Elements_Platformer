@@ -55,13 +55,30 @@ func create_level_select(reset: bool = true) -> void:
 			
 			for button in container.get_children():
 				button.visible = true
-				button.text = MenuGlobal.level_menu_data.levels[button_index].level_name
+				var button_text: String = MenuGlobal.level_menu_data.levels[button_index].level_name
+				_set_button_text(button, button_text)
 				button.set_disabled(!MenuGlobal.level_menu_data.levels[button_index].unlocked)
 				
 				button_index += 1
 				if button_index > active_levels - 1:
 					super_break = true
 					break
+
+
+# Automatic text resizing does not exist in Godot so I had to make it from scratch
+func _set_button_text(button: Button, text: String) -> void:
+	var font_size: int = button.get_theme_font_size("font_size")
+	var font: FontFile = FontFile.new()
+	var text_size: Vector2 = font.get_multiline_string_size(text, button.alignment, button.size[0] - 64, font_size)
+	
+	while text_size[0] > button.size[0] - 64 or text_size[1] > button.size[1] - 16:
+		font_size -= 1
+		text_size = font.get_multiline_string_size(text, button.alignment, button.size[0] - 64, font_size)
+	
+	button.remove_theme_font_size_override("font_size")
+	button.add_theme_font_size_override("font_size", font_size)
+	
+	button.text = text
 
 
 func _on_level_select_button_activated(button_number: int) -> void:
