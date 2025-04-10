@@ -37,6 +37,7 @@ func level_beat() -> void:
 
 func get_next_level_path() -> String:
 	curr_level += 1
+	@warning_ignore("integer_division")
 	curr_menu_index = curr_level / 6
 	return level_menu_data.levels[curr_level].level_path
 
