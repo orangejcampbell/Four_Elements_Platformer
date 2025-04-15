@@ -1,22 +1,25 @@
-[gd_resource type="Resource" load_steps=11 format=3 uid="uid://dr2bnsxxosveg"]
+[gd_resource type="Resource" load_steps=19 format=3 uid="uid://dr2bnsxxosveg"]
 
 [ext_resource type="Script" uid="uid://b6cp7poqpeh2r" path="res://scripts/input_mappings.gd" id="1_guy0i"]
 [ext_resource type="Script" uid="uid://c8127rko3au28" path="res://scripts/player_input_mapings.gd" id="2_3ci6j"]
 
-[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_guy0i"]
-pressed = true
+[sub_resource type="InputEventKey" id="InputEventKey_6tei6"]
+device = -1
+physical_keycode = 4194320
 
-[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_3ci6j"]
-axis_value = -1.0
+[sub_resource type="InputEventKey" id="InputEventKey_coori"]
+device = -1
+physical_keycode = 4194319
 
-[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_c2esd"]
-axis_value = 1.0
+[sub_resource type="InputEventKey" id="InputEventKey_chnmr"]
+device = -1
+physical_keycode = 4194321
 
 [sub_resource type="Resource" id="Resource_guy0i"]
 script = ExtResource("1_guy0i")
-leftButtons = SubResource("InputEventJoypadMotion_3ci6j")
-rightButtons = SubResource("InputEventJoypadMotion_c2esd")
-jumpButtons = SubResource("InputEventJoypadButton_guy0i")
+leftButtons = SubResource("InputEventKey_coori")
+rightButtons = SubResource("InputEventKey_chnmr")
+jumpButtons = SubResource("InputEventKey_6tei6")
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
 [sub_resource type="InputEventKey" id="InputEventKey_guy0i"]
@@ -41,6 +44,50 @@ rightButtons = SubResource("InputEventKey_c2esd")
 jumpButtons = SubResource("InputEventKey_guy0i")
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
+[sub_resource type="InputEventKey" id="InputEventKey_afgsp"]
+device = -1
+physical_keycode = 84
+unicode = 116
+
+[sub_resource type="InputEventKey" id="InputEventKey_21yyf"]
+device = -1
+physical_keycode = 70
+unicode = 102
+
+[sub_resource type="InputEventKey" id="InputEventKey_vof5o"]
+device = -1
+physical_keycode = 72
+unicode = 104
+
+[sub_resource type="Resource" id="Resource_2gd10"]
+script = ExtResource("1_guy0i")
+leftButtons = SubResource("InputEventKey_21yyf")
+rightButtons = SubResource("InputEventKey_vof5o")
+jumpButtons = SubResource("InputEventKey_afgsp")
+metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
+
+[sub_resource type="InputEventKey" id="InputEventKey_7ytwf"]
+device = -1
+physical_keycode = 73
+unicode = 105
+
+[sub_resource type="InputEventKey" id="InputEventKey_qwido"]
+device = -1
+physical_keycode = 74
+unicode = 106
+
+[sub_resource type="InputEventKey" id="InputEventKey_nyxk8"]
+device = -1
+physical_keycode = 76
+unicode = 108
+
+[sub_resource type="Resource" id="Resource_8goon"]
+script = ExtResource("1_guy0i")
+leftButtons = SubResource("InputEventKey_qwido")
+rightButtons = SubResource("InputEventKey_nyxk8")
+jumpButtons = SubResource("InputEventKey_7ytwf")
+metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
+
 [resource]
 script = ExtResource("2_3ci6j")
-inputMappings = Array[ExtResource("1_guy0i")]([SubResource("Resource_guy0i"), SubResource("Resource_6tei6"), SubResource("Resource_guy0i"), SubResource("Resource_6tei6")])
+inputMappings = Array[ExtResource("1_guy0i")]([SubResource("Resource_guy0i"), SubResource("Resource_6tei6"), SubResource("Resource_2gd10"), SubResource("Resource_8goon")])
