@@ -86,7 +86,7 @@ tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAA
 tile_set = ExtResource("7_f6egh")
 
 [node name="Moving Platform" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAAhAP//AAAAAAAAAAAiAP//AAAAAAAAAAAhAP7/AAAAAAIAAAAiAP7/AAAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAAhAP//AAABAAAAAAAiAP//AAAAAAEAAAAhAP7/AAAAAAIAAAAiAP7/AAAAAAIAAAA=")
 tile_set = ExtResource("7_f6egh")
 use_kinematic_bodies = true
 

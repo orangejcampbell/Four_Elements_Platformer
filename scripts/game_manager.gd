@@ -15,6 +15,7 @@ const LIVES_PER_PLAYER := 5
 @onready var camera_left_borders := [camera_left_edge_coord]
 @onready var camera_right_borders := [camera_right_edge_coord]
 @onready var canvas_transform := get_viewport().get_canvas_transform()
+var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
 var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiate()
 var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
 var number_of_players: int
@@ -24,7 +25,6 @@ var defaultCameraZoom := 240.0
 var reload := false
 var goal_reached := 0
 var lives: int
-
 
 func _ready() -> void:
 	self.add_child(pause_menu)
@@ -41,6 +41,10 @@ func _ready() -> void:
 	for node in triggers_array:
 		if node is Trigger:
 			node.activate(0)
+	for n in range(inputMappings.inputMappings.size()):
+		InputMap.action_add_event("p" + str(n + 1) + " left", inputMappings.inputMappings[n].leftButtons)
+		InputMap.action_add_event("p" + str(n + 1) + " right", inputMappings.inputMappings[n].rightButtons)
+		InputMap.action_add_event("p" + str(n + 1) + " jump", inputMappings.inputMappings[n].jumpButtons)
 
 func die() -> bool:
 	if lives:
