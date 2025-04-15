@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=9 format=3 uid="uid://bsnkp2un43men"]
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
@@ -11,10 +11,17 @@ font_size = 70
 [sub_resource type="LabelSettings" id="LabelSettings_con2f"]
 font_size = 70
 
+[sub_resource type="LabelSettings" id="LabelSettings_4ytvr"]
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_mhnvy"]
+font_size = 70
+
 [node name="Menu" type="CanvasLayer"]
 script = ExtResource("1_yqeox")
 
 [node name="Start Menu" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -238,6 +245,102 @@ theme_override_font_sizes/font_size = 60
 text = "No
 "
 
+[node name="Control Select" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Player 1 Button" type="Button" parent="Control Select"]
+layout_mode = 0
+offset_left = 233.0
+offset_top = 396.0
+offset_right = 428.0
+offset_bottom = 523.0
+text = "p1 image here"
+
+[node name="Label" type="Label" parent="Control Select/Player 1 Button"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 130.0
+offset_right = 193.0
+offset_bottom = 199.0
+text = "p1 label"
+label_settings = SubResource("LabelSettings_4ytvr")
+
+[node name="Player 2 Button" type="Button" parent="Control Select"]
+offset_left = 662.0
+offset_top = 456.0
+offset_right = 857.0
+offset_bottom = 583.0
+text = "p2 image here"
+
+[node name="Label" type="Label" parent="Control Select/Player 2 Button"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 130.0
+offset_right = 193.0
+offset_bottom = 199.0
+text = "p1 label"
+label_settings = SubResource("LabelSettings_4ytvr")
+
+[node name="Player 3 Button" type="Button" parent="Control Select"]
+offset_left = 1092.0
+offset_top = 455.0
+offset_right = 1287.0
+offset_bottom = 582.0
+text = "p3 image here"
+
+[node name="Label" type="Label" parent="Control Select/Player 3 Button"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 130.0
+offset_right = 193.0
+offset_bottom = 199.0
+text = "p1 label"
+label_settings = SubResource("LabelSettings_4ytvr")
+
+[node name="Player 4 Button" type="Button" parent="Control Select"]
+offset_left = 1440.0
+offset_top = 428.0
+offset_right = 1635.0
+offset_bottom = 555.0
+text = "p4 image here"
+
+[node name="Label" type="Label" parent="Control Select/Player 4 Button"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 130.0
+offset_right = 193.0
+offset_bottom = 199.0
+text = "p1 label"
+label_settings = SubResource("LabelSettings_4ytvr")
+
+[node name="Confirm" type="Button" parent="Control Select"]
+layout_mode = 0
+offset_left = 1297.0
+offset_top = 765.0
+offset_right = 1563.0
+offset_bottom = 978.0
+text = "Confirm"
+
+[node name="Back" type="Button" parent="Control Select"]
+layout_mode = 0
+offset_left = 506.0
+offset_top = 788.0
+offset_right = 698.0
+offset_bottom = 939.0
+text = "Back"
+
+[node name="Select Characters" type="Label" parent="Control Select"]
+layout_mode = 0
+offset_left = 631.0
+offset_top = 90.0
+offset_right = 1290.0
+offset_bottom = 186.0
+text = "Character Selection"
+label_settings = SubResource("LabelSettings_mhnvy")
+
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
 [connection signal="button_up" from="Start Menu/Reset Save" to="." method="_on_reset_save_button_up"]
@@ -246,3 +349,9 @@ text = "No
 [connection signal="button_down" from="Level Select/Right Menu Scroll" to="." method="_on_right_menu_scroll_button_down"]
 [connection signal="button_up" from="Reset Confirmation/Yes" to="." method="_on_yes_button_up"]
 [connection signal="button_up" from="Reset Confirmation/No" to="." method="_on_no_button_up"]
+[connection signal="button_down" from="Control Select/Player 1 Button" to="." method="_on_player_1_button_down"]
+[connection signal="button_down" from="Control Select/Player 2 Button" to="." method="_on_player_2_button_down"]
+[connection signal="button_down" from="Control Select/Player 3 Button" to="." method="_on_player_3_button_down"]
+[connection signal="button_down" from="Control Select/Player 4 Button" to="." method="_on_player_4_button_down"]
+[connection signal="button_down" from="Control Select/Confirm" to="." method="_on_confirm_button_down"]
+[connection signal="button_down" from="Control Select/Back" to="." method="_on_back_button_down_2"]

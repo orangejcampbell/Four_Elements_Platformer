@@ -6,6 +6,10 @@ extends CanvasLayer
 @onready var right_menu_scroll: Button = $"Level Select/Right Menu Scroll"
 @onready var reset_confirmation: Control = $"Reset Confirmation"
 @onready var data_reset = $"Start Menu/Data Reset"
+@onready var controls_select_menu := $"Control Select"
+@onready var controls_select_menu_labels := [$"Control Select/Player 1 Button/Label", $"Control Select/Player 2 Button/Label", $"Control Select/Player 3 Button/Label", $"Control Select/Player 4 Button/Label"]
+
+var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
 
 var level_select_pages: Array[Node] = []
 var menu_index: int = 0
@@ -36,6 +40,7 @@ func _ready():
 	else:
 		start_menu.visible = true
 		level_select_menu.visible = false
+		controls_select_menu.visible = false
 
 
 func create_level_select(reset: bool = true) -> void:
@@ -100,8 +105,12 @@ func _on_quit_button_down() -> void:
 func _on_play_button_down() -> void:
 	data_reset.visible = false
 	start_menu.visible = false
-	level_select_menu.visible = true
-	level_select_pages[menu_index].visible = true
+	controls_select_menu.visible = true
+	#level_select_menu.visible = true
+	#level_select_pages[menu_index].visible = true
+	
+	for n in range(4):
+		controls_select_menu_labels[n].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[n]].controlSetupName)
 
 
 func _on_back_button_down() -> void:
@@ -151,3 +160,37 @@ func _on_no_button_up():
 func _on_reset_save_button_up():
 	start_menu.visible = false
 	reset_confirmation.visible = true
+
+
+func _on_player_1_button_down() -> void:
+	set_controls(0)
+
+
+func _on_player_2_button_down() -> void:
+	set_controls(1)
+
+
+func _on_player_3_button_down() -> void:
+	set_controls(2)
+
+
+func _on_player_4_button_down() -> void:
+	set_controls(3)
+
+
+func set_controls(playerNumber: int) -> void:
+	inputMappings.playerInputMappings[playerNumber] += 1
+	if inputMappings.playerInputMappings[playerNumber] >= inputMappings.inputMappings.size():
+		inputMappings.playerInputMappings[playerNumber] = 0
+	controls_select_menu_labels[playerNumber].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[playerNumber]].controlSetupName)
+
+
+func _on_confirm_button_down() -> void:
+	controls_select_menu.visible = false
+	level_select_menu.visible = true
+	level_select_pages[menu_index].visible = true
+
+
+func _on_back_button_down_2() -> void:
+	controls_select_menu.visible = false
+	start_menu.visible = true
