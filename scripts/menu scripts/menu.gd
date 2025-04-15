@@ -4,13 +4,17 @@ extends CanvasLayer
 @onready var level_select_menu: Control = $"Level Select"
 @onready var left_menu_scroll: Button = $"Level Select/Left Menu Scroll"
 @onready var right_menu_scroll: Button = $"Level Select/Right Menu Scroll"
+@onready var reset_confirmation: Control = $"Reset Confirmation"
+@onready var data_reset = $"Start Menu/Data Reset"
 
-# const LEVEL_BUTTONS = preload("res://scenes/level_buttons.tscn")
 var level_select_pages: Array[Node] = []
 var menu_index: int = 0
 
 
 func _ready():
+	reset_confirmation.visible = false
+	data_reset.visible = false
+	
 	create_level_select()
 	
 	left_menu_scroll.visible = false
@@ -34,7 +38,7 @@ func _ready():
 		level_select_menu.visible = false
 
 
-func create_level_select() -> void:
+func create_level_select(reset: bool = true) -> void:
 	level_select_pages = level_select_menu.get_node("Button Pages").get_children()
 	
 	var active_levels: int = MenuGlobal.level_amount
@@ -42,7 +46,8 @@ func create_level_select() -> void:
 	var super_break: bool = false
 	
 	for page in level_select_pages:
-		page.level_select_button_activated.connect(_on_level_select_button_activated)
+		if reset:
+			page.level_select_button_activated.connect(_on_level_select_button_activated)
 		
 		for container in page.get_button_containers():
 			if super_break: break
@@ -50,13 +55,30 @@ func create_level_select() -> void:
 			
 			for button in container.get_children():
 				button.visible = true
-				button.text = MenuGlobal.level_menu_data.levels[button_index].level_name
+				var button_text: String = MenuGlobal.level_menu_data.levels[button_index].level_name
+				_set_button_text(button, button_text)
 				button.set_disabled(!MenuGlobal.level_menu_data.levels[button_index].unlocked)
 				
 				button_index += 1
 				if button_index > active_levels - 1:
 					super_break = true
 					break
+
+
+# Automatic text resizing does not exist in Godot so I had to make it from scratch
+func _set_button_text(button: Button, text: String) -> void:
+	var font_size: int = button.get_theme_font_size("font_size")
+	var font: FontFile = FontFile.new()
+	var text_size: Vector2 = font.get_multiline_string_size(text, button.alignment, button.size[0] - 64, font_size)
+	
+	while text_size[0] > button.size[0] - 64 or text_size[1] > button.size[1] - 16:
+		font_size -= 1
+		text_size = font.get_multiline_string_size(text, button.alignment, button.size[0] - 64, font_size)
+	
+	button.remove_theme_font_size_override("font_size")
+	button.add_theme_font_size_override("font_size", font_size)
+	
+	button.text = text
 
 
 func _on_level_select_button_activated(button_number: int) -> void:
@@ -76,6 +98,7 @@ func _on_quit_button_down() -> void:
 
 
 func _on_play_button_down() -> void:
+	data_reset.visible = false
 	start_menu.visible = false
 	level_select_menu.visible = true
 	level_select_pages[menu_index].visible = true
@@ -109,3 +132,22 @@ func _on_right_menu_scroll_button_down():
 	left_menu_scroll.visible = true
 	if menu_index == level_select_pages.size() - 1:
 		right_menu_scroll.visible = false
+
+
+# These two signals relate to resetting save data
+func _on_yes_button_up():
+	MenuGlobal.reset_progress()
+	create_level_select(false)
+	reset_confirmation.visible = false
+	start_menu.visible = true
+	data_reset.visible = true
+
+
+func _on_no_button_up():
+	reset_confirmation.visible = false
+	start_menu.visible = true
+
+
+func _on_reset_save_button_up():
+	start_menu.visible = false
+	reset_confirmation.visible = true

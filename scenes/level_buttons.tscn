@@ -40,6 +40,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 60
+autowrap_mode = 2
+clip_text = true
 
 [node name="Button 2" type="Button" parent="VBoxContainer/Top Buttons"]
 visible = false
@@ -47,6 +49,8 @@ custom_minimum_size = Vector2(384, 192)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 60
+autowrap_mode = 2
+clip_text = true
 
 [node name="Button 3" type="Button" parent="VBoxContainer/Top Buttons"]
 visible = false
@@ -54,6 +58,8 @@ custom_minimum_size = Vector2(384, 192)
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 60
+autowrap_mode = 2
+clip_text = true
 
 [node name="Bottom Buttons" type="HBoxContainer" parent="VBoxContainer"]
 visible = false
@@ -68,6 +74,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 60
+autowrap_mode = 2
+clip_text = true
 
 [node name="Button 5" type="Button" parent="VBoxContainer/Bottom Buttons"]
 visible = false
@@ -76,6 +84,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 60
+autowrap_mode = 2
+clip_text = true
 
 [node name="Button 6" type="Button" parent="VBoxContainer/Bottom Buttons"]
 visible = false
@@ -84,6 +94,8 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 60
+autowrap_mode = 2
+clip_text = true
 
 [connection signal="button_down" from="VBoxContainer/Top Buttons/Button 1" to="." method="_on_button_1_button_down"]
 [connection signal="button_down" from="VBoxContainer/Top Buttons/Button 2" to="." method="_on_button_2_button_down"]

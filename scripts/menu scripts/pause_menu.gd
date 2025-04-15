@@ -1,12 +1,17 @@
 extends CanvasLayer
 
+@onready var conf: ConfirmationModal = $ConfirmationModal
+@onready var background_fade: ColorRect = $"Background Fade"
+
+
 func _ready():
+	set_process_unhandled_key_input(true)
 	get_tree().paused = false
 	self.hide()
 
 
-func _process(_delta):
-	if Input.is_action_just_pressed("Escape"):
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Escape"):
 		if get_tree().paused == false:
 			get_tree().paused = true
 			self.show()
@@ -15,17 +20,59 @@ func _process(_delta):
 			self.hide()
 
 
+func _prompt_modal(header: String, message: String, confirm_text: String = "Yes", cancel_text: String = "No") -> bool:
+	set_process_unhandled_key_input(false)
+	background_fade.hide()
+	
+	conf.customize(header, message, confirm_text, cancel_text)
+
+	var is_confirmed: bool = await conf.prompt(false)
+	
+	set_process_unhandled_key_input(true)
+	background_fade.show()
+	
+	return is_confirmed
+
+
 func _on_continue_pressed():
 	get_tree().paused = false
 	self.hide()
 
 
 func _on_level_select_pressed():
-	get_tree().paused = false
-	MenuGlobal.from_pause_menu = true
-	self.hide()
-	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	var is_confirmed: bool = await _prompt_modal(
+		"Are you certain?",
+		"Any progress made in the level will be lost.",
+		"Return to Level Select",
+		"Back"
+	)
+	
+	if is_confirmed:
+		get_tree().paused = false
+		MenuGlobal.from_pause_menu = true
+		self.hide()
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 
 func _on_quit_pressed():
-	get_tree().quit()
+	var is_confirmed: bool = await _prompt_modal(
+		"Are you certain?",
+		"This will close the game.\nAny progress made in the level will not be saved.",
+		"Quit Game",
+		"Back"
+	)
+	
+	if is_confirmed:
+		get_tree().quit()
+
+
+func _on_restart_button_pressed():
+	var is_confirmed: bool = await _prompt_modal(
+		"Are you certain?",
+		"Any progress made in the level will be lost.",
+		"Restart",
+		"Back"
+	)
+	
+	if is_confirmed:
+		get_tree().reload_current_scene()
