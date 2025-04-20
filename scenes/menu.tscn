@@ -21,7 +21,6 @@ font_size = 70
 script = ExtResource("1_yqeox")
 
 [node name="Start Menu" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -246,6 +245,7 @@ text = "No
 "
 
 [node name="Control Select" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -269,6 +269,7 @@ text = "p1 label"
 label_settings = SubResource("LabelSettings_4ytvr")
 
 [node name="Player 2 Button" type="Button" parent="Control Select"]
+layout_mode = 0
 offset_left = 662.0
 offset_top = 456.0
 offset_right = 857.0
@@ -281,10 +282,11 @@ offset_left = 3.0
 offset_top = 130.0
 offset_right = 193.0
 offset_bottom = 199.0
-text = "p1 label"
+text = "p2 label"
 label_settings = SubResource("LabelSettings_4ytvr")
 
 [node name="Player 3 Button" type="Button" parent="Control Select"]
+layout_mode = 0
 offset_left = 1092.0
 offset_top = 455.0
 offset_right = 1287.0
@@ -297,10 +299,11 @@ offset_left = 3.0
 offset_top = 130.0
 offset_right = 193.0
 offset_bottom = 199.0
-text = "p1 label"
+text = "p3 label"
 label_settings = SubResource("LabelSettings_4ytvr")
 
 [node name="Player 4 Button" type="Button" parent="Control Select"]
+layout_mode = 0
 offset_left = 1440.0
 offset_top = 428.0
 offset_right = 1635.0
@@ -313,7 +316,7 @@ offset_left = 3.0
 offset_top = 130.0
 offset_right = 193.0
 offset_bottom = 199.0
-text = "p1 label"
+text = "p4 label"
 label_settings = SubResource("LabelSettings_4ytvr")
 
 [node name="Confirm" type="Button" parent="Control Select"]

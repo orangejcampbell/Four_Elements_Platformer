@@ -8,6 +8,7 @@ extends CanvasLayer
 @onready var data_reset = $"Start Menu/Data Reset"
 @onready var controls_select_menu := $"Control Select"
 @onready var controls_select_menu_labels := [$"Control Select/Player 1 Button/Label", $"Control Select/Player 2 Button/Label", $"Control Select/Player 3 Button/Label", $"Control Select/Player 4 Button/Label"]
+var control_set := -1
 
 var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
 
@@ -18,6 +19,7 @@ var menu_index: int = 0
 func _ready():
 	reset_confirmation.visible = false
 	data_reset.visible = false
+	controls_select_menu.visible = false
 	
 	create_level_select()
 	
@@ -90,6 +92,24 @@ func _on_level_select_button_activated(button_number: int) -> void:
 	MenuGlobal.curr_menu_index = menu_index
 	MenuGlobal.curr_level = 6 * menu_index + button_number
 	var level_path: String = MenuGlobal.level_menu_data.levels[MenuGlobal.curr_level].level_path
+	
+	for n in range(inputMappings.playerInputMappings.size()):
+		var i := inputMappings.inputMappings[inputMappings.playerInputMappings[n]]
+		InputMap.action_erase_events("p" + str(n + 1) + " left")
+		InputMap.action_erase_events("p" + str(n + 1) + " right")
+		InputMap.action_erase_events("p" + str(n + 1) + " jump")
+		InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButtons)
+		InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButtons)
+		InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButtons)
+		if i.leftButton2 != null:
+			InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButton2)
+		if i.rightButton2 != null:
+			InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButton2)
+		if i.jumpButton2 != null:
+			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton2)
+		if i.jumpButton3 != null:
+			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
+	
 	get_tree().change_scene_to_file(level_path)
 
 
@@ -179,10 +199,71 @@ func _on_player_4_button_down() -> void:
 
 
 func set_controls(playerNumber: int) -> void:
-	inputMappings.playerInputMappings[playerNumber] += 1
-	if inputMappings.playerInputMappings[playerNumber] >= inputMappings.inputMappings.size():
-		inputMappings.playerInputMappings[playerNumber] = 0
-	controls_select_menu_labels[playerNumber].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[playerNumber]].controlSetupName)
+	if control_set == playerNumber:
+		controls_select_menu_labels[playerNumber].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[playerNumber]].controlSetupName)
+		control_set = -1
+	else:
+		if control_set != -1:
+			controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
+		controls_select_menu_labels[playerNumber].set_text("Press start/jump")
+		control_set = playerNumber
+
+
+func _input(event: InputEvent) -> void:
+	if control_set == -1:
+		return
+	if event.is_action_pressed("Escape"):
+		controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
+		control_set = -1
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey:
+		if not event.is_pressed():
+			return
+		match event.get_keycode():
+			KEY_W:
+				inputMappings.playerInputMappings[control_set] = 0
+			KEY_E:
+				inputMappings.playerInputMappings[control_set] = 1
+			KEY_R:
+				inputMappings.playerInputMappings[control_set] = 2
+			KEY_T:
+				inputMappings.playerInputMappings[control_set] = 3
+			KEY_Y:
+				inputMappings.playerInputMappings[control_set] = 4
+			KEY_U:
+				inputMappings.playerInputMappings[control_set] = 5
+			KEY_I:
+				inputMappings.playerInputMappings[control_set] = 6
+			KEY_O:
+				inputMappings.playerInputMappings[control_set] = 7
+			KEY_P:
+				inputMappings.playerInputMappings[control_set] = 8
+			KEY_UP:
+				inputMappings.playerInputMappings[control_set] = 9
+			KEY_Z, KEY_X, KEY_C:
+				inputMappings.playerInputMappings[control_set] = 10
+			KEY_SPACE:
+				inputMappings.playerInputMappings[control_set] = 11
+			_:
+				return
+	elif event is InputEventJoypadButton:
+		if not event.is_pressed():
+			return
+		var index: JoyButton = event.get_button_index()
+		if not (index == JOY_BUTTON_A or index == JOY_BUTTON_B or index == JOY_BUTTON_START):
+			return
+		match event.get_device():
+			0, 1, 2, 3:
+				inputMappings.playerInputMappings[control_set] = 12 + event.get_device()
+			_:
+				return
+	else:
+		return
+	
+	controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
+	control_set = -1
+	get_viewport().set_input_as_handled()
 
 
 func _on_confirm_button_down() -> void:

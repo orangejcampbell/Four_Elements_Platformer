@@ -41,19 +41,6 @@ func _ready() -> void:
 	for node in triggers_array:
 		if node is Trigger:
 			node.activate(0)
-	for n in range(inputMappings.playerInputMappings.size()):
-		var i := inputMappings.inputMappings[inputMappings.playerInputMappings[n]]
-		InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButtons)
-		InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButtons)
-		InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButtons)
-		if i.leftButton2 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButton2)
-		if i.rightButton2 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButton2)
-		if i.jumpButton2 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton2)
-		if i.jumpButton3 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
 
 func die() -> bool:
 	if lives:
