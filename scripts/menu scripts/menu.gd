@@ -254,7 +254,7 @@ func _input(event: InputEvent) -> void:
 		if not (index == JOY_BUTTON_A or index == JOY_BUTTON_B or index == JOY_BUTTON_START):
 			return
 		match event.get_device():
-			0, 1, 2, 3:
+			0, 1, 2, 3, 4, 5, 6, 7:
 				inputMappings.playerInputMappings[control_set] = 12 + event.get_device()
 			_:
 				return
