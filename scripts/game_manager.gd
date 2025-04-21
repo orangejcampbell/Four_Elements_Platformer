@@ -55,7 +55,6 @@ func player_reached_goal() -> void:
 	goal_reached += 1
 	if goal_reached == number_of_players:
 		print("Yay! Everyone reached the goal!")
-		# TODO: Unlock next level:
 		self.remove_child(pause_menu)
 		MenuGlobal.level_beat()
 		# NOTE - following pauses game:

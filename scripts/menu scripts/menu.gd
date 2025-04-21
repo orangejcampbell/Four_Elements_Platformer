@@ -82,6 +82,10 @@ func _set_button_text(button: Button, text: String) -> void:
 		font_size -= 1
 		text_size = font.get_multiline_string_size(text, button.alignment, button.size[0] - 64, font_size)
 	
+	if font_size <= 0:
+		button.text = text
+		return
+	
 	button.remove_theme_font_size_override("font_size")
 	button.add_theme_font_size_override("font_size", font_size)
 	
