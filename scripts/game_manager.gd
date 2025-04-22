@@ -91,6 +91,14 @@ func updateScreen(firstFrame := false) -> void:
 			min_vector.y = v1.y
 		if (v2.y > max_vector.y):
 			max_vector.y = v2.y
+	if min_vector.y < camera_edges[0]:
+		min_vector.y = camera_edges[0]
+	if max_vector.y > camera_edges[1]:
+		max_vector.y = camera_edges[1]
+	if min_vector.x < camera_edges[2]:
+		min_vector.x = camera_edges[2]
+	if max_vector.x > camera_edges[3]:
+		max_vector.x = camera_edges[3]
 	
 	var center := (min_vector + max_vector) / 2
 	var vectorZoom := Vector2(max_vector.x - min_vector.x, max_vector.y - min_vector.y)

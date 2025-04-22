@@ -1,11 +1,14 @@
 extends Area2D
 
-@onready var gamemanager = %"GameManager"
-@onready var sprite = $"Sprite2D"
+@onready var gamemanager := %"GameManager"
+@onready var sprite := $"Sprite2D"
+@onready var hitbox := $"CollisionShape2D"
 @export var player_number := 0
 
 func _ready() -> void:
 	sprite.frame = player_number - 1
+	if player_number == 1:
+		hitbox.apply_scale(Vector2(2, 2))
 
 
 

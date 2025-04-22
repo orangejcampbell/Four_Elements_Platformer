@@ -5,8 +5,3 @@
 [node name="Timer Trigger" type="Node"]
 script = ExtResource("1_vtq86")
 metadata/_custom_type_script = "uid://l1ef4ionj1d2"
-
-[node name="Timer" type="Timer" parent="."]
-one_shot = true
-
-[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
