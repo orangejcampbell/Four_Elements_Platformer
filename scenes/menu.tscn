@@ -1,9 +1,13 @@
-[gd_scene load_steps=9 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=17 format=3 uid="uid://bsnkp2un43men"]
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
 [ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/menu scripts/texture_rect.gd" id="3_con2f"]
 [ext_resource type="PackedScene" uid="uid://bygubls7knis6" path="res://scenes/level_buttons.tscn" id="4_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://0mf0ckk3xh4i" path="res://assets/sprites/player_1.png" id="5_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="6_13sgg"]
+[ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="7_i6lef"]
+[ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="8_70i5f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
 font_size = 70
@@ -11,8 +15,27 @@ font_size = 70
 [sub_resource type="LabelSettings" id="LabelSettings_con2f"]
 font_size = 70
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g3eks"]
+atlas = ExtResource("5_4ytvr")
+region = Rect2(3, 0, 17, 20)
+
 [sub_resource type="LabelSettings" id="LabelSettings_4ytvr"]
 font_size = 50
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj5lg"]
+atlas = ExtResource("6_13sgg")
+region = Rect2(4, 4, 8, 9)
+margin = Rect2(4, 5, 8, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ufwb2"]
+atlas = ExtResource("7_i6lef")
+region = Rect2(3, 4, 10, 10)
+margin = Rect2(4, 5, 8, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cdou"]
+atlas = ExtResource("8_70i5f")
+region = Rect2(3, 3, 10, 10)
+margin = Rect2(4, 5, 8, 10)
 
 [sub_resource type="LabelSettings" id="LabelSettings_mhnvy"]
 font_size = 70
@@ -247,100 +270,170 @@ text = "No
 [node name="Control Select" type="Control" parent="."]
 visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Player 1 Button" type="Button" parent="Control Select"]
-layout_mode = 0
-offset_left = 233.0
-offset_top = 396.0
-offset_right = 428.0
-offset_bottom = 523.0
-text = "p1 image here"
+[node name="MarginContainer" type="MarginContainer" parent="Control Select"]
+custom_minimum_size = Vector2(1664, 192)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -832.0
+offset_top = -220.0
+offset_right = 832.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="Control Select/Player 1 Button"]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 130.0
-offset_right = 193.0
-offset_bottom = 199.0
+[node name="HBoxContainer" type="HBoxContainer" parent="Control Select/MarginContainer"]
+custom_minimum_size = Vector2(1280, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Player 1 Button" type="Button" parent="Control Select/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("AtlasTexture_g3eks")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Label" type="Label" parent="Control Select/MarginContainer/HBoxContainer/Player 1 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -148.5
+offset_top = 2.0
+offset_right = 148.5
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "p1 label"
 label_settings = SubResource("LabelSettings_4ytvr")
+horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="Player 2 Button" type="Button" parent="Control Select"]
-layout_mode = 0
-offset_left = 662.0
-offset_top = 456.0
-offset_right = 857.0
-offset_bottom = 583.0
-text = "p2 image here"
+[node name="Player 2 Button" type="Button" parent="Control Select/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("AtlasTexture_mj5lg")
+icon_alignment = 1
+expand_icon = true
 
-[node name="Label" type="Label" parent="Control Select/Player 2 Button"]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 130.0
-offset_right = 193.0
-offset_bottom = 199.0
+[node name="Label" type="Label" parent="Control Select/MarginContainer/HBoxContainer/Player 2 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -148.0
+offset_right = 149.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "p2 label"
 label_settings = SubResource("LabelSettings_4ytvr")
+horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="Player 3 Button" type="Button" parent="Control Select"]
-layout_mode = 0
-offset_left = 1092.0
-offset_top = 455.0
-offset_right = 1287.0
-offset_bottom = 582.0
-text = "p3 image here"
+[node name="Player 3 Button" type="Button" parent="Control Select/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("AtlasTexture_ufwb2")
+icon_alignment = 1
+expand_icon = true
 
-[node name="Label" type="Label" parent="Control Select/Player 3 Button"]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 130.0
-offset_right = 193.0
-offset_bottom = 199.0
+[node name="Label" type="Label" parent="Control Select/MarginContainer/HBoxContainer/Player 3 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.5
+offset_right = 148.5
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "p3 label"
 label_settings = SubResource("LabelSettings_4ytvr")
+horizontal_alignment = 1
+autowrap_mode = 2
 
-[node name="Player 4 Button" type="Button" parent="Control Select"]
-layout_mode = 0
-offset_left = 1440.0
-offset_top = 428.0
-offset_right = 1635.0
-offset_bottom = 555.0
-text = "p4 image here"
+[node name="Player 4 Button" type="Button" parent="Control Select/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+icon = SubResource("AtlasTexture_6cdou")
+icon_alignment = 1
+expand_icon = true
 
-[node name="Label" type="Label" parent="Control Select/Player 4 Button"]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 130.0
-offset_right = 193.0
-offset_bottom = 199.0
+[node name="Label" type="Label" parent="Control Select/MarginContainer/HBoxContainer/Player 4 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -147.0
+offset_right = 149.0
+offset_bottom = 248.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "p4 label"
 label_settings = SubResource("LabelSettings_4ytvr")
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="Confirm" type="Button" parent="Control Select"]
-layout_mode = 0
-offset_left = 1297.0
-offset_top = 765.0
-offset_right = 1563.0
-offset_bottom = 978.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -576.0
+offset_top = -312.0
+offset_right = -256.0
+offset_bottom = -120.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 60
 text = "Confirm"
 
 [node name="Back" type="Button" parent="Control Select"]
-layout_mode = 0
-offset_left = 506.0
-offset_top = 788.0
-offset_right = 698.0
-offset_bottom = 939.0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 256.0
+offset_top = -312.0
+offset_right = 576.0
+offset_bottom = -121.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 60
 text = "Back"
 
 [node name="Select Characters" type="Label" parent="Control Select"]
-layout_mode = 0
-offset_left = 631.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -329.5
 offset_top = 90.0
-offset_right = 1290.0
+offset_right = 329.5
 offset_bottom = 186.0
+grow_horizontal = 2
 text = "Character Selection"
 label_settings = SubResource("LabelSettings_mhnvy")
 
@@ -352,9 +445,9 @@ label_settings = SubResource("LabelSettings_mhnvy")
 [connection signal="button_down" from="Level Select/Right Menu Scroll" to="." method="_on_right_menu_scroll_button_down"]
 [connection signal="button_up" from="Reset Confirmation/Yes" to="." method="_on_yes_button_up"]
 [connection signal="button_up" from="Reset Confirmation/No" to="." method="_on_no_button_up"]
-[connection signal="button_down" from="Control Select/Player 1 Button" to="." method="_on_player_1_button_down"]
-[connection signal="button_down" from="Control Select/Player 2 Button" to="." method="_on_player_2_button_down"]
-[connection signal="button_down" from="Control Select/Player 3 Button" to="." method="_on_player_3_button_down"]
-[connection signal="button_down" from="Control Select/Player 4 Button" to="." method="_on_player_4_button_down"]
+[connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_player_1_button_down"]
+[connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_player_2_button_down"]
+[connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_player_3_button_down"]
+[connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_player_4_button_down"]
 [connection signal="button_down" from="Control Select/Confirm" to="." method="_on_confirm_button_down"]
 [connection signal="button_down" from="Control Select/Back" to="." method="_on_back_button_down_2"]

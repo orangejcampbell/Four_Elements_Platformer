@@ -7,7 +7,8 @@ extends CanvasLayer
 @onready var reset_confirmation: Control = $"Reset Confirmation"
 @onready var data_reset = $"Start Menu/Data Reset"
 @onready var controls_select_menu := $"Control Select"
-@onready var controls_select_menu_labels := [$"Control Select/Player 1 Button/Label", $"Control Select/Player 2 Button/Label", $"Control Select/Player 3 Button/Label", $"Control Select/Player 4 Button/Label"]
+@onready var controls_select_menu_labels := [$"Control Select/MarginContainer/HBoxContainer/Player 1 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 2 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 3 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 4 Button/Label"]
+
 var control_set := -1
 
 var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
