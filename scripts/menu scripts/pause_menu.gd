@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var conf: ConfirmationModal = $ConfirmationModal
 @onready var background_fade: ColorRect = $"Background Fade"
+@onready var transition := $Transition
 
 
 func _ready():
@@ -48,9 +49,12 @@ func _on_level_select_pressed():
 	)
 	
 	if is_confirmed:
-		get_tree().paused = false
-		MenuGlobal.from_pause_menu = true
 		self.hide()
+		
+		await transition.transition(0)
+		
+		MenuGlobal.from_pause_menu = true
+		get_tree().paused = false
 		get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 
@@ -75,4 +79,6 @@ func _on_restart_button_pressed():
 	)
 	
 	if is_confirmed:
+		self.hide()
+		await transition.transition(0)
 		get_tree().reload_current_scene()

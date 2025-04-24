@@ -5,9 +5,10 @@ extends CanvasLayer
 @onready var left_menu_scroll: Button = $"Level Select/Left Menu Scroll"
 @onready var right_menu_scroll: Button = $"Level Select/Right Menu Scroll"
 @onready var reset_confirmation: Control = $"Reset Confirmation"
-@onready var data_reset = $"Start Menu/Data Reset"
+@onready var data_reset := $"Start Menu/Data Reset"
 @onready var controls_select_menu := $"Control Select"
 @onready var controls_select_menu_labels := [$"Control Select/MarginContainer/HBoxContainer/Player 1 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 2 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 3 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 4 Button/Label"]
+@onready var transition := $Transition
 
 var control_set := -1
 
@@ -40,6 +41,7 @@ func _ready():
 		if right_menu_scroll.visible and menu_index == level_select_pages.size() - 1:
 			right_menu_scroll.visible = false
 		MenuGlobal.from_pause_menu = false
+		transition.transition(1)
 	else:
 		start_menu.visible = true
 		level_select_menu.visible = false
@@ -114,6 +116,9 @@ func _on_level_select_button_activated(button_number: int) -> void:
 			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton2)
 		if i.jumpButton3 != null:
 			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
+	
+	
+	await transition.transition()
 	
 	get_tree().change_scene_to_file(level_path)
 

@@ -18,6 +18,7 @@ const LIVES_PER_PLAYER := 5
 var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
 var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiate()
 var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
+var transition := preload("res://scenes/transition.tscn").instantiate()
 var number_of_players: int
 var camera_points: Array[Node2D]
 var cameraZoom: float
@@ -29,6 +30,7 @@ var lives: int
 func _ready() -> void:
 	self.add_child(pause_menu)
 	self.add_child(beat_level_menu)
+	self.add_child(transition)
 	var players_array := players_node.get_children()
 	var goals_array := goals_node.get_children()
 	var triggers_array := get_children()
@@ -41,6 +43,10 @@ func _ready() -> void:
 	for node in triggers_array:
 		if node is Trigger:
 			node.activate(0)
+	
+	pause_menu.set_process_unhandled_key_input(false)
+	await transition.transition(1)
+	pause_menu.set_process_unhandled_key_input(true)
 
 func die() -> bool:
 	if lives:

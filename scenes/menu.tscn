@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=18 format=3 uid="uid://bsnkp2un43men"]
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="6_13sgg"]
 [ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="7_i6lef"]
 [ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="8_70i5f"]
+[ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="9_i6lef"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_vjb58"]
 font_size = 70
@@ -436,6 +437,9 @@ offset_bottom = 186.0
 grow_horizontal = 2
 text = "Character Selection"
 label_settings = SubResource("LabelSettings_mhnvy")
+
+[node name="Transition" parent="." instance=ExtResource("9_i6lef")]
+process_mode = 3
 
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
