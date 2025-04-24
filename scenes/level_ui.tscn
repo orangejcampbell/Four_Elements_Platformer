@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://w57q4sujop45"]
+
+[ext_resource type="Texture2D" uid="uid://bvt1sy4tkww24" path="res://assets/sprites/heart.png" id="1_exbfu"]
+[ext_resource type="Script" uid="uid://d0117f1nmg76x" path="res://scripts/menu scripts/level_ui.gd" id="1_qvfhj"]
+[ext_resource type="SpriteFrames" uid="uid://b4se472ue7voc" path="res://assets/the_funne.gif" id="3_lodbe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvfhj"]
+bg_color = Color(0.6, 0.6, 0.6, 0.788235)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="LevelUI" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_qvfhj")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+offset_left = 56.0
+offset_top = 56.0
+offset_right = 240.0
+offset_bottom = 152.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qvfhj")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_exbfu")
+expand_mode = 3
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 46
+text = ": 0"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="GGMenu" type="Panel" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GGMenu"]
+position = Vector2(960, 568)
+scale = Vector2(2.38333, 2.38333)
+sprite_frames = ExtResource("3_lodbe")
+animation = &"gif"
+autoplay = "gif"

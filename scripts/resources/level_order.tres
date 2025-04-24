@@ -38,20 +38,20 @@ unlocked = true
 level_path = "uid://cupykcomj8f7v"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
-[sub_resource type="Resource" id="Resource_umixp"]
-script = ExtResource("1_w2ol4")
-level_name = "Baby Level"
-unlocked = true
-level_path = "uid://cjva6jgpgkmgj"
-metadata/_custom_type_script = "uid://btamrdnwipq4k"
-
 [sub_resource type="Resource" id="Resource_nq7ab"]
 script = ExtResource("1_w2ol4")
 level_name = "Quick Level"
-unlocked = false
+unlocked = true
 level_path = "uid://ccs8waigp5vis"
+metadata/_custom_type_script = "uid://btamrdnwipq4k"
+
+[sub_resource type="Resource" id="Resource_umixp"]
+script = ExtResource("1_w2ol4")
+level_name = "Baby Level"
+unlocked = false
+level_path = "uid://cjva6jgpgkmgj"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [resource]
 script = ExtResource("2_g7u68")
-levels = Array[ExtResource("1_w2ol4")]([SubResource("Resource_awqi4"), SubResource("Resource_w2ol4"), SubResource("Resource_g7u68"), SubResource("Resource_tk7fu"), SubResource("Resource_oeyt7"), SubResource("Resource_umixp"), SubResource("Resource_nq7ab")])
+levels = Array[ExtResource("1_w2ol4")]([SubResource("Resource_awqi4"), SubResource("Resource_w2ol4"), SubResource("Resource_g7u68"), SubResource("Resource_tk7fu"), SubResource("Resource_oeyt7"), SubResource("Resource_nq7ab"), SubResource("Resource_umixp")])

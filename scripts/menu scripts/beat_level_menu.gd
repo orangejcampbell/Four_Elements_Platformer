@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var next_level_button = $"BackgroundFade/MarginContainer/BoxContainer/Next Level Button"
+@onready var transition := $Transition
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -15,17 +16,22 @@ func _ready():
 
 
 func _on_level_select_button_pressed():
+	self.hide()
+	await transition.transition()
 	get_tree().paused = false
 	MenuGlobal.from_pause_menu = true
-	self.hide()
 	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 
 func _on_retry_level_button_pressed():
+	self.hide()
+	await transition.transition()
 	get_tree().reload_current_scene()
 
 
 func _on_next_level_button_pressed():
+	self.hide()
+	await transition.transition()
 	var level_path: String = MenuGlobal.get_next_level_path()
 	get_tree().change_scene_to_file(level_path)
 

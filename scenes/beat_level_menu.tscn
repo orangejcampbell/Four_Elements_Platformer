@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://dqqnxfcmv2tll"]
+[gd_scene load_steps=5 format=3 uid="uid://dqqnxfcmv2tll"]
 
 [ext_resource type="Script" uid="uid://bprv2uv88wurt" path="res://scripts/menu scripts/beat_level_menu.gd" id="1_fq2cs"]
 [ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/resources/pause_menu.tres" id="2_y7ngc"]
+[ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="3_pdwqd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_y7ngc"]
 font_size = 60
@@ -127,6 +128,8 @@ text = "Next Level"
 label_settings = SubResource("LabelSettings_y7ngc")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Transition" parent="." instance=ExtResource("3_pdwqd")]
 
 [connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_button_pressed"]
 [connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Retry Level Button" to="." method="_on_retry_level_button_pressed"]

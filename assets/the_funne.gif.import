@@ -1,0 +1,15 @@
+[remap]
+
+importer="import_gif_to_sprite_frames"
+type="SpriteFrames"
+uid="uid://b4se472ue7voc"
+path="res://.godot/imported/the_funne.gif-1b1b4919ad315d8e72d57a92eac08951.tres"
+
+[deps]
+
+source_file="res://assets/the_funne.gif"
+dest_files=["res://.godot/imported/the_funne.gif-1b1b4919ad315d8e72d57a92eac08951.tres"]
+
+[params]
+
+frames_per_second=30

@@ -35,16 +35,16 @@ func _process(_delta):
 
 
 ## 0 for out transition, 1 for in transition
-func transition(type: int = 0) -> bool:
+func transition(type: int = 0, duration: float = 1.0) -> bool:
 	self.show()
 	transition_type = type
 	set_transition_type()
 	if not playing:
 		match type:
 			0:
-				animation_player.play_backwards("transition")
+				animation_player.play("transition", -1, -duration, true)
 			1:
-				animation_player.play("transition")
+				animation_player.play("transition", -1, duration)
 	
 		playing = true
 		

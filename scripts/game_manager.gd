@@ -19,6 +19,7 @@ var inputMappings := preload("res://scripts/resources/player_input_mappings.tres
 var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiate()
 var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
 var transition := preload("res://scenes/transition.tscn").instantiate()
+var level_ui := preload("res://scenes/level_ui.tscn").instantiate()
 var number_of_players: int
 var camera_points: Array[Node2D]
 var cameraZoom: float
@@ -28,6 +29,7 @@ var goal_reached := 0
 var lives: int
 
 func _ready() -> void:
+	self.add_child(level_ui)
 	self.add_child(pause_menu)
 	self.add_child(beat_level_menu)
 	self.add_child(transition)
@@ -36,6 +38,7 @@ func _ready() -> void:
 	var triggers_array := get_children()
 	number_of_players = goals_array.size()
 	lives = players_array.size() * LIVES_PER_PLAYER
+	level_ui.update_lives(lives)
 	camera_points.resize(number_of_players)
 	for n in range(number_of_players):
 		camera_points[n] = players_array[n]
@@ -51,9 +54,11 @@ func _ready() -> void:
 func die() -> bool:
 	if lives:
 		lives -= 1
+		level_ui.update_lives(lives)
 		print("Oh no, someone died! Lives left: ", lives)
 		return true
 	print("Oh no, someone died! Game over.")
+	level_ui.reveal_gg_screen()
 	reload = true
 	return false
 
@@ -73,7 +78,12 @@ func player_left_goal() -> void:
 func _process(_delta: float) -> void:
 	updateScreen()
 	if reload:
-		get_tree().reload_current_scene()
+		reload = false
+		get_tree().paused = true
+		pause_menu.set_process_unhandled_key_input(false)
+		await transition.transition(0, 0.5)
+		get_tree().paused = false
+		get_tree().call_deferred("reload_current_scene")
 
 func updateScreen(firstFrame := false) -> void:
 	var min_vector := Vector2(camera_points[0].get_global_position())

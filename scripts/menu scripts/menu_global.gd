@@ -21,6 +21,7 @@ var level_amount: int = 0
 # NOTE: fez - Yea me screwing around with making the buttons pretty made the game
 # chug a bit, so either this is inherently inefficient or I did something really wrong.
 const PAUSE_MENU = preload("res://scripts/resources/pause_menu.tres")
+const FUNNY = preload("res://assets/the_funne.gif")
 
 
 func _ready() -> void:

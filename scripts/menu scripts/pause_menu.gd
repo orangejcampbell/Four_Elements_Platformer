@@ -50,7 +50,7 @@ func _on_level_select_pressed():
 	
 	if is_confirmed:
 		self.hide()
-		
+		set_process_unhandled_key_input(false)
 		await transition.transition(0)
 		
 		MenuGlobal.from_pause_menu = true
@@ -80,5 +80,6 @@ func _on_restart_button_pressed():
 	
 	if is_confirmed:
 		self.hide()
+		set_process_unhandled_key_input(false)
 		await transition.transition(0)
 		get_tree().reload_current_scene()
