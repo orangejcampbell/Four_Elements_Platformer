@@ -53,6 +53,7 @@ frame_progress = 0.677519
 
 [node name="CollisionShape2D" parent="." index="1"]
 scale = Vector2(2, 2)
+one_way_collision = true
 
 [node name="DeathCollisionArea" parent="." index="2"]
 collision_mask = 32

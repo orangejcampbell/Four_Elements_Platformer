@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=4 uid="uid://6ue2bkbgqm6v"]
+[gd_scene load_steps=18 format=4 uid="uid://6ue2bkbgqm6v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j2425"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_l37oo"]
@@ -12,6 +12,17 @@
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="8_qsp8v"]
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="9_nt80m"]
 [ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="12_brxtv"]
+[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_r88tb"]
+[ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="13_1yj8c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ndlae"]
+size = Vector2(96, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v8d84"]
+size = Vector2(120, 112)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r88tb"]
+size = Vector2(176, 184)
 
 [node name="Level 2" type="Node2D"]
 
@@ -113,6 +124,64 @@ target = NodePath("../../Left Side Gate")
 offset = Vector2(40, 0)
 moveTime = 3.0
 target = NodePath("../../Right Side Gate")
+
+[node name="Left Side Camera" type="Node" parent="."]
+
+[node name="Area Trigger" parent="Left Side Camera" instance=ExtResource("12_r88tb")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left Side Camera/Area Trigger"]
+position = Vector2(128, -124)
+shape = SubResource("RectangleShape2D_ndlae")
+
+[node name="Redirect Trigger" parent="Left Side Camera/Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("9_nt80m")]
+target = NodePath("../../Logic Gate Trigger")
+
+[node name="Redirect Trigger2" parent="Left Side Camera/Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("9_nt80m")]
+target = NodePath("../../Logic Gate Trigger")
+in_num = 1
+out_num = 1
+
+[node name="Area Trigger2" parent="Left Side Camera" instance=ExtResource("12_r88tb")]
+player_number = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Left Side Camera/Area Trigger2"]
+position = Vector2(196, -192)
+shape = SubResource("RectangleShape2D_v8d84")
+
+[node name="Redirect Trigger" parent="Left Side Camera/Area Trigger2" node_paths=PackedStringArray("target") instance=ExtResource("9_nt80m")]
+target = NodePath("../../Logic Gate Trigger")
+out_num = 2
+
+[node name="Redirect Trigger2" parent="Left Side Camera/Area Trigger2" node_paths=PackedStringArray("target") instance=ExtResource("9_nt80m")]
+target = NodePath("../../Logic Gate Trigger")
+in_num = 1
+out_num = 3
+
+[node name="Logic Gate Trigger" parent="Left Side Camera" instance=ExtResource("7_3p04p")]
+logic_operator = 1
+
+[node name="Camera Include Trigger" parent="Left Side Camera/Logic Gate Trigger" instance=ExtResource("13_1yj8c")]
+
+[node name="Node2D" type="Node2D" parent="Left Side Camera/Logic Gate Trigger/Camera Include Trigger"]
+position = Vector2(64, -72)
+
+[node name="Node2D2" type="Node2D" parent="Left Side Camera/Logic Gate Trigger/Camera Include Trigger"]
+position = Vector2(256, -248)
+
+[node name="Right Side Camera" parent="." instance=ExtResource("12_r88tb")]
+player_number = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Right Side Camera"]
+position = Vector2(440, -164)
+shape = SubResource("RectangleShape2D_r88tb")
+
+[node name="Camera Include Trigger" parent="Right Side Camera" instance=ExtResource("13_1yj8c")]
+
+[node name="Node2D" type="Node2D" parent="Right Side Camera/Camera Include Trigger"]
+position = Vector2(352, -72)
+
+[node name="Node2D2" type="Node2D" parent="Right Side Camera/Camera Include Trigger"]
+position = Vector2(528, -256)
 
 [node name="Cloud Pickup" parent="." instance=ExtResource("12_brxtv")]
 position = Vector2(488, -168)

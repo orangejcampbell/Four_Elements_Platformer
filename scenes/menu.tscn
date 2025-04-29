@@ -439,7 +439,6 @@ text = "Character Selection"
 label_settings = SubResource("LabelSettings_mhnvy")
 
 [node name="Transition" parent="." instance=ExtResource("9_i6lef")]
-process_mode = 3
 
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_button_down"]
 [connection signal="button_down" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_button_down"]
