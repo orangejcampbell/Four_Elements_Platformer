@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="2_70i5f"]
-[ext_resource type="Texture2D" uid="uid://dwly4s8nlq27y" path="res://assets/sprites/cloud1.png" id="2_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://dwly4s8nlq27y" path="res://assets/sprites/Menu_cloud1.png" id="2_mj5lg"]
 [ext_resource type="Script" uid="uid://ds3xduhkb0y8p" path="res://scripts/menu scripts/clouds.gd" id="2_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
 [ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/menu scripts/texture_rect.gd" id="3_con2f"]
-[ext_resource type="Texture2D" uid="uid://blktn0cp532bh" path="res://assets/sprites/cloud2.png" id="4_6cdou"]
+[ext_resource type="Texture2D" uid="uid://blktn0cp532bh" path="res://assets/sprites/menu_cloud2.png" id="4_6cdou"]
 [ext_resource type="PackedScene" uid="uid://bygubls7knis6" path="res://scenes/level_buttons.tscn" id="4_mhnvy"]
 [ext_resource type="Texture2D" uid="uid://0mf0ckk3xh4i" path="res://assets/sprites/player_1.png" id="5_4ytvr"]
 [ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="6_13sgg"]
