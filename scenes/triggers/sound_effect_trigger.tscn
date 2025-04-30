@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bbdyrf1q2s33r"]
 
 [ext_resource type="PackedScene" uid="uid://da12emfprtf33" path="res://scenes/triggers/trigger.tscn" id="1_vk32n"]
-[ext_resource type="Script" uid="uid://dgwql6o47plfa" path="res://sound_effect_trigger.gd" id="2_7dx0x"]
+[ext_resource type="Script" uid="uid://dgwql6o47plfa" path="res://scripts/triggers/sound_effect_trigger.gd" id="2_7dx0x"]
 
 [node name="Sound Effect Trigger" instance=ExtResource("1_vk32n")]
 script = ExtResource("2_7dx0x")
