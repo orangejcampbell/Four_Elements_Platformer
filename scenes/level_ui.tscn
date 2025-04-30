@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://w57q4sujop45"]
+[gd_scene load_steps=6 format=3 uid="uid://w57q4sujop45"]
 
 [ext_resource type="Texture2D" uid="uid://bvt1sy4tkww24" path="res://assets/sprites/heart.png" id="1_exbfu"]
 [ext_resource type="Script" uid="uid://d0117f1nmg76x" path="res://scripts/menu scripts/level_ui.gd" id="1_qvfhj"]
 [ext_resource type="SpriteFrames" uid="uid://b4se472ue7voc" path="res://assets/the_funne.gif" id="3_lodbe"]
+[ext_resource type="AudioStream" uid="uid://cr2kqrahueani" path="res://assets/sounds/gam ovr.wav" id="4_0tasm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvfhj"]
 bg_color = Color(0.6, 0.6, 0.6, 0.788235)
@@ -65,3 +66,6 @@ scale = Vector2(2.38333, 2.38333)
 sprite_frames = ExtResource("3_lodbe")
 animation = &"gif"
 autoplay = "gif"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_0tasm")
