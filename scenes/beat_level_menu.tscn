@@ -123,6 +123,7 @@ text = "Next Level"
 autowrap_mode = 2
 
 [node name="Transition" parent="." instance=ExtResource("3_pdwqd")]
+layer = 2
 
 [connection signal="pressed" from="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_button_pressed"]
 [connection signal="pressed" from="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Retry Level Button" to="." method="_on_retry_level_button_pressed"]

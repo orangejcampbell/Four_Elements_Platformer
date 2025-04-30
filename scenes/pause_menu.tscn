@@ -112,6 +112,7 @@ size_flags_vertical = 3
 text = "Quit"
 
 [node name="Transition" parent="." instance=ExtResource("4_5d2l8")]
+layer = 2
 
 [connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Restart Button" to="." method="_on_restart_button_pressed"]
