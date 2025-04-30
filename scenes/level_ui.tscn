@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://w57q4sujop45"]
+[gd_scene load_steps=7 format=3 uid="uid://w57q4sujop45"]
 
 [ext_resource type="Texture2D" uid="uid://bvt1sy4tkww24" path="res://assets/sprites/heart.png" id="1_exbfu"]
 [ext_resource type="Script" uid="uid://d0117f1nmg76x" path="res://scripts/menu scripts/level_ui.gd" id="1_qvfhj"]
