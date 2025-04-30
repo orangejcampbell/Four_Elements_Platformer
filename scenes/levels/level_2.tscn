@@ -61,19 +61,19 @@ tile_set = ExtResource("6_qpwj6")
 unique_name_in_owner = true
 
 [node name="Goal" parent="Goals" instance=ExtResource("7_ibugp")]
-position = Vector2(268, -188)
+position = Vector2(272, -189)
 player_number = 1
 
 [node name="Goal2" parent="Goals" instance=ExtResource("7_ibugp")]
-position = Vector2(340, -188)
+position = Vector2(336, -189)
 player_number = 2
 
 [node name="Goal3" parent="Goals" instance=ExtResource("7_ibugp")]
-position = Vector2(332, -236)
+position = Vector2(332, -237)
 player_number = 3
 
 [node name="Goal4" parent="Goals" instance=ExtResource("7_ibugp")]
-position = Vector2(276, -236)
+position = Vector2(276, -237)
 player_number = 4
 
 [node name="Pressure Plates" type="Node" parent="."]
