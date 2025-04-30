@@ -1,8 +1,7 @@
-[gd_scene load_steps=19 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=18 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
 [ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="2_sghpj"]
-[ext_resource type="PackedScene" uid="uid://kfa6t4ne05rq" path="res://scenes/triggers/camera_edge_trigger.tscn" id="2_wxhui"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="3_wxhui"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="4_sghpj"]
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="5_wxhui"]
@@ -175,9 +174,6 @@ position = Vector2(-96, 24)
 
 [node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
 position = Vector2(-96, -48)
-
-[node name="Camera Edge Trigger" parent="Area Trigger" instance=ExtResource("2_wxhui")]
-borderCoord = -56.0
 
 [node name="Cloud Pickup" parent="." instance=ExtResource("15_7jghb")]
 position = Vector2(-45, 5)

@@ -1,11 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://cwrqrn8hxvaip"]
 
 [ext_resource type="Script" uid="uid://24rhh625ln05" path="res://scripts/game objects/cloud_pickup.gd" id="1_hubfu"]
+[ext_resource type="Texture2D" uid="uid://dsku0yqri2spk" path="res://assets/sprites/cloud_power.png" id="2_ick8v"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vn2km"]
-size = Vector2(4, 4)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_hubfu"]
 size = Vector2(4, 4)
 
 [node name="Cloud Pickup" type="StaticBody2D"]
@@ -18,4 +16,4 @@ shape = SubResource("RectangleShape2D_vn2km")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1.19209e-07, -1.19209e-07)
-texture = SubResource("PlaceholderTexture2D_hubfu")
+texture = ExtResource("2_ick8v")
