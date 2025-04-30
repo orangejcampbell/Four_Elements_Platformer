@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=4 uid="uid://celryg74o4amu"]
+[gd_scene load_steps=16 format=4 uid="uid://celryg74o4amu"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_fkk1g"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="2_pimnq"]
@@ -10,7 +10,15 @@
 [ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_n6eey"]
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="6_qi5uv"]
 [ext_resource type="TileSet" uid="uid://djcg8r1jwc36m" path="res://scripts/resources/base_tilemap.tres" id="7_f6egh"]
+[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="11_f6egh"]
 [ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="11_n6eey"]
+[ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="12_t4txi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_apo5x"]
+size = Vector2(216, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_josfm"]
+size = Vector2(232, 240)
 
 [node name="Level 3" type="Node2D"]
 
@@ -66,19 +74,19 @@ player_number = 4
 unique_name_in_owner = true
 
 [node name="Goal" parent="Goals" instance=ExtResource("6_qi5uv")]
-position = Vector2(456, -12)
+position = Vector2(456, -13)
 player_number = 1
 
 [node name="Goal2" parent="Goals" instance=ExtResource("6_qi5uv")]
-position = Vector2(476, -12)
+position = Vector2(476, -13)
 player_number = 2
 
 [node name="Goal3" parent="Goals" instance=ExtResource("6_qi5uv")]
-position = Vector2(492, -12)
+position = Vector2(492, -13)
 player_number = 3
 
 [node name="Goal4" parent="Goals" instance=ExtResource("6_qi5uv")]
-position = Vector2(508, -12)
+position = Vector2(508, -13)
 player_number = 4
 
 [node name="LevelTilemap" type="TileMapLayer" parent="."]
@@ -89,6 +97,34 @@ tile_set = ExtResource("7_f6egh")
 tile_map_data = PackedByteArray("AAAhAP//AAABAAAAAAAiAP//AAAAAAEAAAAhAP7/AAAAAAIAAAAiAP7/AAAAAAIAAAA=")
 tile_set = ExtResource("7_f6egh")
 use_kinematic_bodies = true
+
+[node name="Area Trigger" parent="." instance=ExtResource("11_f6egh")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger"]
+position = Vector2(108, -40)
+shape = SubResource("RectangleShape2D_apo5x")
+
+[node name="Camera Include Trigger" parent="Area Trigger" instance=ExtResource("12_t4txi")]
+
+[node name="Node2D" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
+position = Vector2(-16, -96)
+
+[node name="Node2D2" type="Node2D" parent="Area Trigger/Camera Include Trigger"]
+position = Vector2(256, 16)
+
+[node name="Area Trigger2" parent="." instance=ExtResource("11_f6egh")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger2"]
+position = Vector2(340, -64)
+shape = SubResource("RectangleShape2D_josfm")
+
+[node name="Camera Include Trigger" parent="Area Trigger2" instance=ExtResource("12_t4txi")]
+
+[node name="Node2D" type="Node2D" parent="Area Trigger2/Camera Include Trigger"]
+position = Vector2(208, -200)
+
+[node name="Node2D2" type="Node2D" parent="Area Trigger2/Camera Include Trigger"]
+position = Vector2(472, 72)
 
 [node name="Cloud Pickup" parent="." instance=ExtResource("11_n6eey")]
 position = Vector2(288, -88)

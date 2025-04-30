@@ -114,19 +114,19 @@ player_number = 4
 unique_name_in_owner = true
 
 [node name="Goal" parent="Goals" instance=ExtResource("8_pnd8y")]
-position = Vector2(44, -140)
+position = Vector2(44, -141)
 player_number = 1
 
 [node name="Goal2" parent="Goals" instance=ExtResource("8_pnd8y")]
-position = Vector2(68, -156)
+position = Vector2(68, -157)
 player_number = 2
 
 [node name="Goal3" parent="Goals" instance=ExtResource("8_pnd8y")]
-position = Vector2(92, -140)
+position = Vector2(92, -141)
 player_number = 3
 
 [node name="Goal4" parent="Goals" instance=ExtResource("8_pnd8y")]
-position = Vector2(124, -148)
+position = Vector2(124, -149)
 player_number = 4
 
 [node name="Pressure Plate" parent="." instance=ExtResource("9_0mkso")]

@@ -6,9 +6,17 @@ extends Area2D
 @export var player_number := 0
 
 func _ready() -> void:
-	sprite.frame = player_number - 1
-	if player_number == 1:
-		hitbox.apply_scale(Vector2(2, 2))
+	match player_number:
+		1:
+			sprite.texture = load("res://assets/sprites/dirt_door.png")
+			hitbox.apply_scale(Vector2(2, 2))
+			position.y -= 5
+		2:
+			sprite.texture = load("res://assets/sprites/doors.png")
+		3:
+			sprite.texture = load("res://assets/sprites/water_door.png")
+		4:
+			sprite.texture = load("res://assets/sprites/fire_door.png")
 
 
 
