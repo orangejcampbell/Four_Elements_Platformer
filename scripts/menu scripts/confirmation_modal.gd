@@ -34,6 +34,7 @@ func prompt(pause: bool = false) -> bool:
 		get_tree().paused = true
 	show()
 	is_open = true
+	cancel_button.call_deferred("grab_focus")
 	set_process_unhandled_key_input(true)
 	var is_confirmed = await confirmed
 	

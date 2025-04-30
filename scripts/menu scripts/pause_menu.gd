@@ -1,8 +1,11 @@
 extends CanvasLayer
 
-@onready var conf: ConfirmationModal = $ConfirmationModal
-@onready var background_fade: ColorRect = $"Background Fade"
+@onready var conf: ConfirmationModal = $PauseControl/ConfirmationModal
+@onready var background_fade: ColorRect = $"PauseControl/Background Fade"
 @onready var transition := $Transition
+
+# Focus Variables
+@onready var continue_button := $"PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button"
 
 
 func _ready():
@@ -16,6 +19,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if get_tree().paused == false:
 			get_tree().paused = true
 			self.show()
+			continue_button.call_deferred("grab_focus")
 		else:
 			get_tree().paused = false
 			self.hide()
@@ -56,6 +60,8 @@ func _on_level_select_pressed():
 		MenuGlobal.from_pause_menu = true
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	else:
+		continue_button.call_deferred("grab_focus")
 
 
 func _on_quit_pressed():
@@ -68,6 +74,8 @@ func _on_quit_pressed():
 	
 	if is_confirmed:
 		get_tree().quit()
+	else:
+		continue_button.call_deferred("grab_focus")
 
 
 func _on_restart_button_pressed():
@@ -83,3 +91,5 @@ func _on_restart_button_pressed():
 		set_process_unhandled_key_input(false)
 		await transition.transition(0)
 		get_tree().reload_current_scene()
+	else:
+		continue_button.call_deferred("grab_focus")

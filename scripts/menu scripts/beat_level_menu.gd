@@ -1,6 +1,7 @@
 extends CanvasLayer
 
-@onready var next_level_button = $"BackgroundFade/MarginContainer/BoxContainer/Next Level Button"
+@onready var next_level_button := $"BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Next Level Button"
+@onready var retry_level_button := $"BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Retry Level Button"
 @onready var transition := $Transition
 
 # Called when the node enters the scene tree for the first time.
@@ -39,3 +40,7 @@ func _on_next_level_button_pressed():
 func reveal():
 	get_tree().paused = true
 	self.show()
+	if next_level_button.visible:
+		next_level_button.call_deferred("grab_focus")
+	else:
+		retry_level_button.call_deferred("grab_focus")

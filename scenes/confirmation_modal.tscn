@@ -1,10 +1,26 @@
-[gd_scene load_steps=4 format=3 uid="uid://cs65oorkof5xs"]
+[gd_scene load_steps=7 format=3 uid="uid://cs65oorkof5xs"]
 
 [ext_resource type="Script" uid="uid://cb28o6cnhx8td" path="res://scripts/menu scripts/confirmation_modal.gd" id="1_d4565"]
-[ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/resources/pause_menu.tres" id="2_7psp3"]
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="1_hhsb3"]
+[ext_resource type="Texture2D" uid="uid://bytx54rau4uka" path="res://assets/sprites/panel_border.png" id="3_hhsb3"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7psp3"]
-content_margin_bottom = 10.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_re6ql"]
+texture = ExtResource("3_hhsb3")
+texture_margin_left = 6.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 9.0
+modulate_color = Color(1, 0.7, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hhsb3"]
+bg_color = Color(0.75, 0.525, 0, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hhsb3"]
+content_margin_bottom = 3.0
 
 [node name="ConfirmationModal" type="Control"]
 process_mode = 3
@@ -14,6 +30,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_hhsb3")
 script = ExtResource("1_d4565")
 
 [node name="BG" type="ColorRect" parent="."]
@@ -26,66 +43,95 @@ grow_vertical = 2
 color = Color(0.168627, 0.168627, 0.168627, 0.568627)
 
 [node name="Modal" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(256, 128)
+z_index = 1
+custom_minimum_size = Vector2(32, 16)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -64.0
-offset_top = -47.0
-offset_right = 64.0
-offset_bottom = 47.0
+offset_left = -480.0
+offset_top = -188.0
+offset_right = -360.0
+offset_bottom = -133.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_7psp3")
+scale = Vector2(8, 8)
+theme_override_styles/panel = SubResource("StyleBoxTexture_re6ql")
+
+[node name="Panel" type="Panel" parent="Modal"]
+z_index = -1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hhsb3")
 
 [node name="MarginContainer" type="MarginContainer" parent="Modal"]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Modal/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 8
+size_flags_horizontal = 4
+theme_override_constants/separation = 4
+alignment = 1
 
 [node name="HeaderLabel" type="Label" parent="Modal/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
 layout_mode = 2
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 72
-text = "Are you sure?"
+size_flags_horizontal = 4
+theme_override_constants/line_spacing = 3
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 4
+theme_override_constants/shadow_outline_size = 4
+theme_override_font_sizes/font_size = 8
+text = "Are you Certain?"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 uppercase = true
 
 [node name="MessageLabel" type="Label" parent="Modal/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 0)
 layout_mode = 2
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxEmpty_7psp3")
+theme_override_constants/line_spacing = 2
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 0
+theme_override_font_sizes/font_size = 4
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hhsb3")
 text = "Message Body here"
 horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Modal/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 3
+size_flags_vertical = 8
+theme_override_constants/separation = 1
+
+[node name="CancelButton" type="Button" parent="Modal/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"SmallButton"
+text = "Cancel"
 
 [node name="ConfirmButton" type="Button" parent="Modal/MarginContainer/VBoxContainer/HBoxContainer"]
 unique_name_in_owner = true
 process_mode = 3
+custom_minimum_size = Vector2(0, 15)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_type_variation = &"SmallButton"
 text = "Confirm"
-
-[node name="CancelButton" type="Button" parent="Modal/MarginContainer/VBoxContainer/HBoxContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-text = "Cancel"
