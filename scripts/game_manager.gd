@@ -75,8 +75,8 @@ func player_reached_goal() -> void:
 func player_left_goal() -> void:
 	goal_reached -= 1
 
-func _process(_delta: float) -> void:
-	updateScreen()
+func _process(delta: float) -> void:
+	updateScreen(delta)
 	if reload:
 		reload = false
 		get_tree().paused = true
@@ -85,7 +85,7 @@ func _process(_delta: float) -> void:
 		get_tree().paused = false
 		get_tree().call_deferred("reload_current_scene")
 
-func updateScreen(firstFrame := false) -> void:
+func updateScreen(delta := 0.0) -> void:
 	var min_vector := Vector2(camera_points[0].get_global_position())
 	var max_vector := Vector2(min_vector)
 	if camera_points[0] is Player:
@@ -170,14 +170,14 @@ func updateScreen(firstFrame := false) -> void:
 	
 	cameraZoom = screenSize.x / vectorZoom.x
 	
-	if firstFrame:
+	if not delta or delta > 0.5:
 		canvas_transform[0] = Vector2(cameraZoom, 0)
 		canvas_transform[1] = Vector2(0, cameraZoom)
 		canvas_transform[2] = -center * cameraZoom + screenSize / 2
 	else:
-		canvas_transform[0] = canvas_transform[0] * 0.9 + Vector2(cameraZoom, 0) * 0.1
-		canvas_transform[1] = canvas_transform[1] * 0.9 + Vector2(0, cameraZoom) * 0.1
-		canvas_transform[2] = canvas_transform[2] * 0.9 + (-center * cameraZoom + screenSize / 2) * 0.1
+		canvas_transform[0] = canvas_transform[0] * (1 - delta * 2) + Vector2(cameraZoom, 0) * delta * 2
+		canvas_transform[1] = canvas_transform[1] * (1 - delta * 2) + Vector2(0, cameraZoom) * delta * 2
+		canvas_transform[2] = canvas_transform[2] * (1 - delta * 2) + (-center * cameraZoom + screenSize / 2) * delta * 2
 	get_viewport().set_canvas_transform(canvas_transform)
 
 func camera_include(point: Node2D, include := true) -> void:
