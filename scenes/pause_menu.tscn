@@ -1,188 +1,120 @@
-[gd_scene load_steps=8 format=3 uid="uid://c3hfm6a0glur8"]
+[gd_scene load_steps=5 format=3 uid="uid://c3hfm6a0glur8"]
 
 [ext_resource type="Script" uid="uid://4q3vcfywdt0k" path="res://scripts/menu scripts/pause_menu.gd" id="1_n87rw"]
-[ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/resources/pause_menu.tres" id="2_myx47"]
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="3_7l7mv"]
 [ext_resource type="PackedScene" uid="uid://cs65oorkof5xs" path="res://scenes/confirmation_modal.tscn" id="3_kukqi"]
 [ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="4_5d2l8"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n87rw"]
-bg_color = Color(0.861782, 0.40161, 0.228624, 1)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(0.98902, 0.627395, 0.508468, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="LabelSettings" id="LabelSettings_kukqi"]
-font_size = 80
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_myx47"]
-font_size = 60
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
 
 [node name="Pause Menu" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_n87rw")
 
-[node name="ConfirmationModal" parent="." instance=ExtResource("3_kukqi")]
+[node name="PauseControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_7l7mv")
 
-[node name="Background Fade" type="ColorRect" parent="."]
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="ConfirmationModal" parent="PauseControl" instance=ExtResource("3_kukqi")]
+visible = false
+layout_mode = 1
+
+[node name="Background Fade" type="ColorRect" parent="PauseControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 color = Color(0.168627, 0.168627, 0.168627, 0.568627)
 
-[node name="Pause Panel" type="Panel" parent="Background Fade"]
+[node name="TitlePanel" type="PanelContainer" parent="PauseControl/Background Fade"]
+z_index = 1
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -224.0
-offset_top = 128.0
-offset_right = 224.0
+offset_left = -216.0
+offset_top = 72.0
+offset_right = 216.0
 offset_bottom = 256.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_n87rw")
 
-[node name="Pause Text" type="Label" parent="Background Fade/Pause Panel"]
+[node name="TitleBackground" type="Panel" parent="PauseControl/Background Fade/TitlePanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="Pause Text" type="Label" parent="PauseControl/Background Fade/TitlePanel"]
+layout_mode = 2
+text = "Paused"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonPanel" type="PanelContainer" parent="PauseControl/Background Fade"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -368.0
+offset_top = 280.0
+offset_right = 368.0
+offset_bottom = 1008.0
+grow_horizontal = 2
+
+[node name="ButtonBackground" type="Panel" parent="PauseControl/Background Fade/ButtonPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PauseControl/Background Fade"]
+z_index = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -140.5
-offset_top = -55.0
-offset_right = 140.5
-offset_bottom = 55.0
+offset_left = -328.0
+offset_top = -220.0
+offset_right = -246.0
+offset_bottom = -141.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Paused"
-label_settings = SubResource("LabelSettings_kukqi")
-horizontal_alignment = 1
-vertical_alignment = 1
+scale = Vector2(8, 8)
 
-[node name="MarginContainer" type="MarginContainer" parent="Background Fade"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -192.0
-offset_top = -674.0
-offset_right = 192.0
-offset_bottom = -130.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="BoxContainer" type="BoxContainer" parent="Background Fade/MarginContainer"]
+[node name="BoxContainer" type="BoxContainer" parent="PauseControl/Background Fade/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_constants/separation = 1
 alignment = 1
 vertical = true
 
-[node name="Continue Button" type="Button" parent="Background Fade/MarginContainer/BoxContainer"]
+[node name="Continue Button" type="Button" parent="PauseControl/Background Fade/MarginContainer/BoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_myx47")
-
-[node name="Continue" type="Label" parent="Background Fade/MarginContainer/BoxContainer/Continue Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -55.0
-offset_right = 176.0
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
 text = "Continue"
-label_settings = SubResource("LabelSettings_myx47")
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Restart Button" type="Button" parent="Background Fade/MarginContainer/BoxContainer"]
+[node name="Restart Button" type="Button" parent="PauseControl/Background Fade/MarginContainer/BoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_myx47")
-
-[node name="Restart" type="Label" parent="Background Fade/MarginContainer/BoxContainer/Restart Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -55.0
-offset_right = 176.0
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
 text = "Restart"
-label_settings = SubResource("LabelSettings_myx47")
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Level Select Button" type="Button" parent="Background Fade/MarginContainer/BoxContainer"]
+[node name="Level Select Button" type="Button" parent="PauseControl/Background Fade/MarginContainer/BoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_myx47")
-
-[node name="Level Select" type="Label" parent="Background Fade/MarginContainer/BoxContainer/Level Select Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -171.5
-offset_top = -54.5
-offset_right = 167.5
-offset_bottom = 55.5
-grow_horizontal = 2
-grow_vertical = 2
 text = "Level Select"
-label_settings = SubResource("LabelSettings_myx47")
-horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="Quit Button" type="Button" parent="Background Fade/MarginContainer/BoxContainer"]
+[node name="Quit Button" type="Button" parent="PauseControl/Background Fade/MarginContainer/BoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_myx47")
-
-[node name="Quit" type="Label" parent="Background Fade/MarginContainer/BoxContainer/Quit Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.5
-offset_top = -55.0
-offset_right = 140.5
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
 text = "Quit"
-label_settings = SubResource("LabelSettings_myx47")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Transition" parent="." instance=ExtResource("4_5d2l8")]
+layer = 2
 
-[connection signal="pressed" from="Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="Background Fade/MarginContainer/BoxContainer/Restart Button" to="." method="_on_restart_button_pressed"]
-[connection signal="pressed" from="Background Fade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Background Fade/MarginContainer/BoxContainer/Quit Button" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Restart Button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_pressed"]
+[connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Quit Button" to="." method="_on_quit_pressed"]

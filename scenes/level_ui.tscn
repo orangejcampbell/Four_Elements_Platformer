@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://w57q4sujop45"]
+[gd_scene load_steps=7 format=3 uid="uid://w57q4sujop45"]
 
 [ext_resource type="Texture2D" uid="uid://bvt1sy4tkww24" path="res://assets/sprites/heart.png" id="1_exbfu"]
 [ext_resource type="Script" uid="uid://d0117f1nmg76x" path="res://scripts/menu scripts/level_ui.gd" id="1_qvfhj"]
+[ext_resource type="FontFile" uid="uid://ccw5symdbdy8o" path="res://assets/Fonts/dogicapixel.ttf" id="3_0tasm"]
 [ext_resource type="SpriteFrames" uid="uid://b4se472ue7voc" path="res://assets/the_funne.gif" id="3_lodbe"]
 [ext_resource type="AudioStream" uid="uid://cr2kqrahueani" path="res://assets/sounds/gam ovr.wav" id="4_0tasm"]
 
@@ -11,10 +12,6 @@ border_width_left = 8
 border_width_top = 8
 border_width_right = 8
 border_width_bottom = 8
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
 
 [node name="LevelUI" type="CanvasLayer"]
 process_mode = 3
@@ -36,7 +33,7 @@ theme_override_constants/margin_bottom = 8
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 5
 
 [node name="TextureRect" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer"]
 layout_mode = 2
@@ -48,15 +45,19 @@ stretch_mode = 4
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 46
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("3_0tasm")
+theme_override_font_sizes/font_size = 32
 text = ": 0"
 horizontal_alignment = 1
-clip_text = true
+vertical_alignment = 1
 
 [node name="GGMenu" type="Panel" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 

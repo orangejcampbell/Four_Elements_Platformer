@@ -1,136 +1,130 @@
-[gd_scene load_steps=5 format=3 uid="uid://dqqnxfcmv2tll"]
+[gd_scene load_steps=7 format=3 uid="uid://dqqnxfcmv2tll"]
 
 [ext_resource type="Script" uid="uid://bprv2uv88wurt" path="res://scripts/menu scripts/beat_level_menu.gd" id="1_fq2cs"]
-[ext_resource type="Theme" uid="uid://bqnhx2vm1njgr" path="res://scripts/resources/pause_menu.tres" id="2_y7ngc"]
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="2_pdwqd"]
+[ext_resource type="Texture2D" uid="uid://bytx54rau4uka" path="res://assets/sprites/panel_border.png" id="3_ia6yu"]
 [ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="3_pdwqd"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_y7ngc"]
-font_size = 60
-outline_size = 10
-outline_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5p56s"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 7.0
+texture = ExtResource("3_ia6yu")
+texture_margin_left = 6.0
+texture_margin_top = 7.0
+texture_margin_right = 6.0
+texture_margin_bottom = 9.0
+modulate_color = Color(0.427451, 0.482353, 0.498039, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qtpv"]
+bg_color = Color(0.216033, 0.543066, 0.829483, 1)
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [node name="BeatLevelMenu" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_fq2cs")
 
-[node name="BackgroundFade" type="Panel" parent="."]
+[node name="BackgroundFade" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("2_pdwqd")
+color = Color(0.168627, 0.168627, 0.168627, 0.568627)
 
-[node name="Panel" type="PanelContainer" parent="BackgroundFade"]
+[node name="TextPanel" type="PanelContainer" parent="BackgroundFade"]
+z_index = 1
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -509.0
-offset_top = 256.0
-offset_right = 509.0
-offset_bottom = 366.0
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = -340.0
+offset_right = 424.0
+offset_bottom = -156.0
 grow_horizontal = 2
-theme = ExtResource("2_y7ngc")
+grow_vertical = 2
 
-[node name="Label" type="Label" parent="BackgroundFade/Panel"]
+[node name="TextBackground" type="Panel" parent="BackgroundFade/TextPanel"]
+z_index = -1
 layout_mode = 2
-theme_override_constants/outline_size = 10
-theme_override_font_sizes/font_size = 80
-text = "yo you beat the level yay!!!"
 
-[node name="MarginContainer" type="MarginContainer" parent="BackgroundFade"]
+[node name="Label" type="Label" parent="BackgroundFade/TextPanel"]
+layout_mode = 2
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="Buttons" type="Control" parent="BackgroundFade"]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -704.0
-offset_top = -440.0
-offset_right = 704.0
-offset_bottom = -312.0
+offset_right = -1680.0
+offset_bottom = -945.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+scale = Vector2(8, 8)
 
-[node name="BoxContainer" type="BoxContainer" parent="BackgroundFade/MarginContainer"]
+[node name="ButtonPanel" type="PanelContainer" parent="BackgroundFade/Buttons"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.0
+offset_top = -0.5
+offset_right = 27.0
+offset_bottom = 40.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_5p56s")
+
+[node name="ButtonBackground" type="Panel" parent="BackgroundFade/Buttons/ButtonPanel"]
+z_index = -1
 layout_mode = 2
-theme_override_constants/separation = 18
+theme_override_styles/panel = SubResource("StyleBoxFlat_6qtpv")
+
+[node name="MarginContainer" type="MarginContainer" parent="BackgroundFade/Buttons/ButtonPanel"]
+z_index = 1
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="BackgroundFade/Buttons/ButtonPanel/MarginContainer"]
+layout_mode = 2
 alignment = 1
 
-[node name="Level Select Button" type="Button" parent="BackgroundFade/MarginContainer/BoxContainer"]
-custom_minimum_size = Vector2(457, 128)
+[node name="Level Select Button" type="Button" parent="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(45, 29)
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_y7ngc")
-
-[node name="Level Select" type="Label" parent="BackgroundFade/MarginContainer/BoxContainer/Level Select Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -171.5
-offset_top = -54.5
-offset_right = 167.5
-offset_bottom = 55.5
-grow_horizontal = 2
-grow_vertical = 2
 text = "Level Select"
-label_settings = SubResource("LabelSettings_y7ngc")
-horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="Retry Level Button" type="Button" parent="BackgroundFade/MarginContainer/BoxContainer"]
-custom_minimum_size = Vector2(457, 128)
+[node name="Retry Level Button" type="Button" parent="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(44, 0)
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_y7ngc")
-
-[node name="Retry" type="Label" parent="BackgroundFade/MarginContainer/BoxContainer/Retry Level Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -140.5
-offset_top = -55.0
-offset_right = 140.5
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
 text = "Retry Level"
-label_settings = SubResource("LabelSettings_y7ngc")
-horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="Next Level Button" type="Button" parent="BackgroundFade/MarginContainer/BoxContainer"]
-custom_minimum_size = Vector2(457, 128)
+[node name="Next Level Button" type="Button" parent="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer"]
+custom_minimum_size = Vector2(45, 0)
 layout_mode = 2
 size_flags_vertical = 3
-theme = ExtResource("2_y7ngc")
-
-[node name="Next Level" type="Label" parent="BackgroundFade/MarginContainer/BoxContainer/Next Level Button"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -55.0
-offset_right = 176.0
-offset_bottom = 55.0
-grow_horizontal = 2
-grow_vertical = 2
 text = "Next Level"
-label_settings = SubResource("LabelSettings_y7ngc")
-horizontal_alignment = 1
-vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="Transition" parent="." instance=ExtResource("3_pdwqd")]
+layer = 2
 
-[connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_button_pressed"]
-[connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Retry Level Button" to="." method="_on_retry_level_button_pressed"]
-[connection signal="pressed" from="BackgroundFade/MarginContainer/BoxContainer/Next Level Button" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_button_pressed"]
+[connection signal="pressed" from="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Retry Level Button" to="." method="_on_retry_level_button_pressed"]
+[connection signal="pressed" from="BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Next Level Button" to="." method="_on_next_level_button_pressed"]
