@@ -131,9 +131,21 @@ theme_type_variation = &"SmallButton"
 autowrap_mode = 2
 clip_text = true
 
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/Top Buttons/Button 1" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Top Buttons/Button 1" to="." method="_on_mouse_hover" binds= [0, 0]]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Top Buttons/Button 1" to="." method="_on_button_pressed" flags=6 binds= [0]]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/Top Buttons/Button 2" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Top Buttons/Button 2" to="." method="_on_mouse_hover" binds= [0, 1]]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Top Buttons/Button 2" to="." method="_on_button_pressed" flags=6 binds= [1]]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/Top Buttons/Button 3" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Top Buttons/Button 3" to="." method="_on_mouse_hover" binds= [0, 2]]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Top Buttons/Button 3" to="." method="_on_button_pressed" flags=6 binds= [2]]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 4" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 4" to="." method="_on_mouse_hover" binds= [1, 0]]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 4" to="." method="_on_button_pressed" flags=6 binds= [3]]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 5" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 5" to="." method="_on_mouse_hover" binds= [1, 1]]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 5" to="." method="_on_button_pressed" flags=6 binds= [4]]
+[connection signal="focus_entered" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 6" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 6" to="." method="_on_mouse_hover" binds= [1, 2]]
 [connection signal="pressed" from="PanelContainer/VBoxContainer/Bottom Buttons/Button 6" to="." method="_on_button_pressed" flags=6 binds= [5]]

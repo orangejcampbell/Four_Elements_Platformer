@@ -52,6 +52,7 @@ func _ready() -> void:
 	pause_menu.set_process_unhandled_key_input(true)
 
 func die() -> bool:
+	SoundPlayer.play_death()
 	if lives:
 		lives -= 1
 		level_ui.update_lives(lives)

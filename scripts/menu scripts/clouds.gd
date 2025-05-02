@@ -14,7 +14,7 @@ func _ready():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
+func _physics_process(delta):
 	var i: int = 0
 	for cloud in clouds:
 		cloud.position.x += cloud_speeds[i] * 60 * delta 

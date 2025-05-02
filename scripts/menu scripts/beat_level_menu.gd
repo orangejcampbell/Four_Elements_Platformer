@@ -4,6 +4,8 @@ extends CanvasLayer
 @onready var retry_level_button := $"BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Retry Level Button"
 @onready var transition := $Transition
 
+var focus_block: bool = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	self.hide()
@@ -18,6 +20,7 @@ func _ready():
 
 func _on_level_select_button_pressed():
 	self.hide()
+	SoundPlayer.play_select()
 	await transition.transition()
 	get_tree().paused = false
 	MenuGlobal.from_pause_menu = true
@@ -26,21 +29,37 @@ func _on_level_select_button_pressed():
 
 func _on_retry_level_button_pressed():
 	self.hide()
+	SoundPlayer.play_select()
 	await transition.transition()
 	get_tree().reload_current_scene()
 
 
 func _on_next_level_button_pressed():
 	self.hide()
+	SoundPlayer.play_select()
 	await transition.transition()
 	var level_path: String = MenuGlobal.get_next_level_path()
 	get_tree().change_scene_to_file(level_path)
 
 
 func reveal():
+	SoundPlayer.play_win()
 	get_tree().paused = true
 	self.show()
+	focus_block = true
 	if next_level_button.visible:
 		next_level_button.call_deferred("grab_focus")
 	else:
 		retry_level_button.call_deferred("grab_focus")
+
+
+func _on_button_focused() -> void:
+	if focus_block:
+		focus_block = false
+		return
+	
+	SoundPlayer.play_focus()
+
+
+func _on_mouse_hover() -> void:
+	SoundPlayer.play_focus()

@@ -7,11 +7,18 @@ extends CanvasLayer
 # Focus Variables
 @onready var continue_button := $"PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button"
 
+var focus_block: bool = false
 
 func _ready():
 	set_process_unhandled_key_input(true)
 	get_tree().paused = false
 	self.hide()
+	
+	conf.cancel_button.focus_entered.connect(_on_button_focused)
+	conf.cancel_button.mouse_entered.connect(_on_mouse_hover)
+	conf.confirm_button.focus_entered.connect(_on_button_focused)
+	conf.confirm_button.mouse_entered.connect(_on_mouse_hover)
+	
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -19,6 +26,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		if get_tree().paused == false:
 			get_tree().paused = true
 			self.show()
+			focus_block = true
 			continue_button.call_deferred("grab_focus")
 		else:
 			get_tree().paused = false
@@ -31,15 +39,21 @@ func _prompt_modal(header: String, message: String, confirm_text: String = "Yes"
 	
 	conf.customize(header, message, confirm_text, cancel_text)
 
+	SoundPlayer.play_select()
+	focus_block = true
+
 	var is_confirmed: bool = await conf.prompt(false)
 	
 	set_process_unhandled_key_input(true)
 	background_fade.show()
 	
+	SoundPlayer.play_select()
+	
 	return is_confirmed
 
 
 func _on_continue_pressed():
+	SoundPlayer.play_select()
 	get_tree().paused = false
 	self.hide()
 
@@ -93,3 +107,15 @@ func _on_restart_button_pressed():
 		get_tree().reload_current_scene()
 	else:
 		continue_button.call_deferred("grab_focus")
+
+
+func _on_button_focused() -> void:
+	if focus_block:
+		focus_block = false
+		return
+	
+	SoundPlayer.play_focus()
+
+
+func _on_mouse_hover() -> void:
+	SoundPlayer.play_focus()
