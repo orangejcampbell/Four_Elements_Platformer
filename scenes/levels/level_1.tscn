@@ -14,7 +14,7 @@
 size = Vector2(248, 208)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dga24"]
-size = Vector2(176, 208)
+size = Vector2(164, 208)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qxy0u"]
 size = Vector2(112, 128)
@@ -90,7 +90,7 @@ position = Vector2(296, -240)
 position = Vector2(50, -218)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Merging Corridors"]
-position = Vector2(262, 98)
+position = Vector2(256, 98)
 shape = SubResource("RectangleShape2D_dga24")
 
 [node name="Camera Include Trigger" parent="Camera/Merging Corridors" instance=ExtResource("9_qxy0u")]
