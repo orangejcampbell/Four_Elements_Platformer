@@ -132,11 +132,6 @@ offset = Vector2(-40, 0)
 moveTime = 3.0
 target = NodePath("../../Left Side Gate")
 
-[node name="Sound Trigger" parent="Movement Gate/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("8_qsp8v")]
-offset = Vector2(-40, 0)
-moveTime = 3.0
-target = NodePath("")
-
 [node name="Right Trigger" parent="Movement Gate/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("8_qsp8v")]
 offset = Vector2(40, 0)
 moveTime = 3.0
