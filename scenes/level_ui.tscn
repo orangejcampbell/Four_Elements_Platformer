@@ -70,3 +70,5 @@ autoplay = "gif"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_0tasm")
+volume_db = -4.5
+bus = &"GameSFX"

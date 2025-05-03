@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://keo2tdj0r5op"]
+
+[ext_resource type="Script" uid="uid://x4gj3gnt10hb" path="res://scripts/triggers/movement_trigger.gd" id="1_e0mwg"]
+
+[node name="MovementTrigger" type="Node"]
+script = ExtResource("1_e0mwg")

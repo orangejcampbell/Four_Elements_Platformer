@@ -24,9 +24,13 @@ var inputMappings := preload("res://scripts/resources/player_input_mappings.tres
 var level_select_pages: Array[Node] = []
 var menu_index: int = 0
 
+# Blocks sfx from playing if set to true
+var focus_block: bool = false
+
 #NOTE: Use the grab_focus() method to make controllers and keyboards work
 #func _ready():
 	#play.grab_focus()
+
 
 
 func _ready():
@@ -59,12 +63,14 @@ func _ready():
 		start_menu.visible = true
 		level_select_menu.visible = false
 		controls_select_menu.visible = false
+		focus_block = true
 		play.call_deferred("grab_focus")
 
 
 func grab_level_select_focus() -> void:
 	var button_containers = level_select_pages[menu_index].get_button_containers()
 	button_containers[0].get_children()[0].call_deferred("grab_focus")
+	focus_block = true
 
 
 func create_level_select(reset: bool = true) -> void:
@@ -77,6 +83,12 @@ func create_level_select(reset: bool = true) -> void:
 	for page in level_select_pages:
 		if reset:
 			page.level_select_button_activated.connect(_on_level_select_button_activated)
+			page.button_focused.connect(_on_focus_changed)
+			page.mouse_hover.connect(_on_mouse_hover)
+		
+		left_menu_scroll.focus_neighbor_right = page.button_1.get_path()
+		page.button_1.focus_neighbor_left = left_menu_scroll.get_path()
+		page.button_4.focus_neighbor_left = left_menu_scroll.get_path()
 		
 		for container in page.get_button_containers():
 			if super_break: break
@@ -155,6 +167,8 @@ func _on_level_select_button_activated(button_number: int) -> void:
 		if i.jumpButton3 != null:
 			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
 	
+	SoundPlayer.play_select()
+	
 	await transition.transition()
 	
 	get_tree().change_scene_to_file(level_path)
@@ -162,11 +176,12 @@ func _on_level_select_button_activated(button_number: int) -> void:
 
 func _process(_delta) -> void:
 	if Input.is_action_just_pressed("Escape"):
-		get_tree().quit()
+		get_tree().call_deferred("quit")
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	SoundPlayer.play_select()
+	get_tree().call_deferred("quit")
 
 
 func _on_play_pressed() -> void:
@@ -179,6 +194,8 @@ func _on_play_pressed() -> void:
 	for n in range(4):
 		controls_select_menu_labels[n].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[n]].controlSetupName)
 	
+	focus_block = true
+	SoundPlayer.play_select()
 	player_1_button.call_deferred("grab_focus")
 
 
@@ -186,13 +203,15 @@ func _on_back_pressed():
 	start_menu.visible = true
 	level_select_menu.visible = false
 	level_select_pages[menu_index].visible = false
-	left_menu_scroll.visible = false
+	set_left_scroll_button_visibility(false)
 	if MenuGlobal.level_amount <= 6:
-		right_menu_scroll.visible = false
+		set_right_scroll_button_visibility(false)
 	else:
-		right_menu_scroll.visible = true
+		set_right_scroll_button_visibility(true)
 	menu_index = 0
 	
+	focus_block = true
+	SoundPlayer.play_select()
 	play.call_deferred("grab_focus")
 
 
@@ -201,9 +220,11 @@ func _on_left_menu_scroll_pressed():
 	menu_index -= 1
 	level_select_pages[menu_index].visible = true
 	set_right_scroll_button_visibility(true)
+	focus_block = true
 	right_menu_scroll.call_deferred("grab_focus")
 	if menu_index == 0:
 		set_left_scroll_button_visibility(false)
+	SoundPlayer.play_select()
 
 
 func _on_right_menu_scroll_pressed():
@@ -211,9 +232,11 @@ func _on_right_menu_scroll_pressed():
 	menu_index += 1
 	level_select_pages[menu_index].visible = true
 	set_left_scroll_button_visibility(true)
+	focus_block = true
 	left_menu_scroll.call_deferred("grab_focus")
 	if menu_index == level_select_pages.size() - 1:
 		set_right_scroll_button_visibility(false)
+	SoundPlayer.play_select()
 
 
 # These two signals relate to resetting save data
@@ -224,36 +247,46 @@ func _on_yes_pressed():
 	start_menu.visible = true
 	data_reset.visible = true
 	
+	focus_block = true
 	play.call_deferred("grab_focus")
+	SoundPlayer.play_select()
 
 
 func _on_no_pressed():
 	reset_confirmation.visible = false
 	start_menu.visible = true
 	
+	focus_block = true
 	play.call_deferred("grab_focus")
+	SoundPlayer.play_select()
 
 
 func _on_reset_save_pressed():
 	start_menu.visible = false
 	reset_confirmation.visible = true
 	
+	focus_block = true
 	no_reset.call_deferred("grab_focus")
+	SoundPlayer.play_select()
 
 
 func _on_player_1_button_down() -> void:
+	SoundPlayer.play_select()
 	set_controls(0)
 
 
 func _on_player_2_button_down() -> void:
+	SoundPlayer.play_select()
 	set_controls(1)
 
 
 func _on_player_3_button_down() -> void:
+	SoundPlayer.play_select()
 	set_controls(2)
 
 
 func _on_player_4_button_down() -> void:
+	SoundPlayer.play_select()
 	set_controls(3)
 
 
@@ -329,6 +362,8 @@ func _on_back_2_pressed():
 	controls_select_menu.visible = false
 	start_menu.visible = true
 	
+	focus_block = true
+	SoundPlayer.play_select()
 	play.call_deferred("grab_focus")
 
 
@@ -337,4 +372,19 @@ func _on_confirm_pressed():
 	level_select_menu.visible = true
 	level_select_pages[menu_index].visible = true
 	
+	SoundPlayer.play_select()
 	grab_level_select_focus()
+
+
+func _on_focus_changed() -> void:
+	if focus_block:
+		focus_block = false
+		return
+	
+	SoundPlayer.play_focus()
+
+
+func _on_mouse_hover() -> void:
+	if focus_block:
+		return
+	SoundPlayer.play_focus()

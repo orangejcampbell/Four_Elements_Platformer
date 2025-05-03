@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://fnnm1d5c4ftm"]
+
+[ext_resource type="Script" uid="uid://cntu1ltr6aery" path="res://scripts/sound_player.gd" id="1_tp7o4"]
+[ext_resource type="AudioStream" uid="uid://b8ncplx03h5uf" path="res://assets/sounds/menu_focus.mp3" id="2_2pgf2"]
+[ext_resource type="AudioStream" uid="uid://dlld73to0p6sn" path="res://assets/sounds/menu_select.mp3" id="3_i6ml5"]
+[ext_resource type="AudioStream" uid="uid://boaup8dj5kjgp" path="res://assets/sounds/punch_sfx.wav" id="4_2pgf2"]
+[ext_resource type="AudioStream" uid="uid://svjqyvilapvx" path="res://assets/sounds/win_sfx.mp3" id="5_i6ml5"]
+
+[node name="SoundPlayer" type="Node"]
+process_mode = 3
+script = ExtResource("1_tp7o4")
+
+[node name="FocusSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_2pgf2")
+pitch_scale = 2.0
+bus = &"MenuSFX"
+
+[node name="SelectSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_i6ml5")
+pitch_scale = 2.0
+bus = &"MenuSFX"
+
+[node name="DeathSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_2pgf2")
+pitch_scale = 2.2
+bus = &"GameSFX"
+
+[node name="WinSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_i6ml5")
+volume_db = -2.2
+bus = &"MenuSFX"

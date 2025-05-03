@@ -114,7 +114,15 @@ text = "Quit"
 [node name="Transition" parent="." instance=ExtResource("4_5d2l8")]
 layer = 2
 
+[connection signal="focus_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_continue_pressed"]
+[connection signal="focus_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Restart Button" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Restart Button" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Restart Button" to="." method="_on_restart_button_pressed"]
+[connection signal="focus_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Level Select Button" to="." method="_on_level_select_pressed"]
+[connection signal="focus_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Quit Button" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Quit Button" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Quit Button" to="." method="_on_quit_pressed"]

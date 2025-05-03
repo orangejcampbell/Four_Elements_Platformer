@@ -195,6 +195,7 @@ offset_bottom = -287.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(8, 8)
+focus_neighbor_left = NodePath("../MarginContainer/BoxContainer/Play")
 theme = ExtResource("2_70i5f")
 theme_type_variation = &"SmallButton"
 text = "Reset Save Data"
@@ -396,41 +397,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Yes" type="Button" parent="Reset Confirmation"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = 64.0
-offset_top = 68.0
-offset_right = 128.0
-offset_bottom = 88.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(8, 8)
-text = "Yes"
-
-[node name="No" type="Button" parent="Reset Confirmation"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -576.0
-offset_top = 68.0
-offset_right = -512.0
-offset_bottom = 88.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(8, 8)
-text = "No
-"
-
 [node name="PanelContainer" type="PanelContainer" parent="Reset Confirmation"]
 layout_mode = 1
 anchors_preset = 8
@@ -448,6 +414,41 @@ grow_vertical = 2
 [node name="Panel" type="Panel" parent="Reset Confirmation/PanelContainer"]
 z_index = -1
 layout_mode = 2
+
+[node name="Yes" type="Button" parent="Reset Confirmation"]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 64.0
+offset_top = 68.0
+offset_right = 128.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+text = "Yes"
+
+[node name="No" type="Button" parent="Reset Confirmation"]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 68.0
+offset_right = -512.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+text = "No
+"
 
 [node name="Control Select" type="Control" parent="."]
 visible = false
@@ -655,18 +656,45 @@ text = "Character Selection"
 
 [node name="Transition" parent="." instance=ExtResource("9_i6lef")]
 
+[connection signal="focus_entered" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="focus_entered" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="focus_entered" from="Start Menu/Reset Save" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Start Menu/Reset Save" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Start Menu/Reset Save" to="." method="_on_reset_save_pressed"]
+[connection signal="focus_entered" from="Level Select/Back" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Level Select/Back" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Level Select/Back" to="." method="_on_back_pressed"]
+[connection signal="focus_entered" from="Level Select/Left Menu Scroll" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Level Select/Left Menu Scroll" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Level Select/Left Menu Scroll" to="." method="_on_left_menu_scroll_pressed"]
+[connection signal="focus_entered" from="Level Select/Right Menu Scroll" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Level Select/Right Menu Scroll" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Level Select/Right Menu Scroll" to="." method="_on_right_menu_scroll_pressed"]
+[connection signal="focus_entered" from="Reset Confirmation/Yes" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Reset Confirmation/Yes" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Reset Confirmation/Yes" to="." method="_on_yes_pressed"]
+[connection signal="focus_entered" from="Reset Confirmation/No" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Reset Confirmation/No" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Reset Confirmation/No" to="." method="_on_no_pressed"]
 [connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_player_1_button_down"]
+[connection signal="focus_entered" from="Control Select/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Control Select/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_mouse_hover"]
 [connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_player_2_button_down"]
+[connection signal="focus_entered" from="Control Select/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Control Select/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_mouse_hover"]
 [connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_player_3_button_down"]
+[connection signal="focus_entered" from="Control Select/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Control Select/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_mouse_hover"]
 [connection signal="button_down" from="Control Select/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_player_4_button_down"]
-[connection signal="button_up" from="Control Select/Confirm" to="." method="_on_confirm_button_up"]
+[connection signal="focus_entered" from="Control Select/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Control Select/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_mouse_hover"]
+[connection signal="focus_entered" from="Control Select/Confirm" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Control Select/Confirm" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Control Select/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="focus_entered" from="Control Select/Back" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Control Select/Back" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Control Select/Back" to="." method="_on_back_2_pressed"]
