@@ -2,6 +2,8 @@ class_name Player2
 extends Player
 
 @onready var sprite_frames: AnimatedSprite2D = $"AnimatedSprite2D"
+@onready var sfx1 := $"DoubleJumpSfx"
+@onready var sfx2 := $"CloudPowerupSfx"
 var doubleJump := 1
 var maxClouds := 1
 var cloudsTouching := 0
@@ -20,6 +22,7 @@ func handleJump() -> void:
 		var cloud = preload("res://scenes/game objects/cloud.tscn").instantiate()
 		cloud.position = position + Vector2(0, 5)
 		get_parent().add_child(cloud)
+		sfx1.play()
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body is Cloud or body is Player1:
@@ -28,6 +31,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		doubleJump += 1
 		maxClouds += 1
 		body.queue_free()
+		sfx2.play()
 	else:
 		super._on_area_2d_body_entered(body)
 

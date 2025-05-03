@@ -109,8 +109,8 @@ object = NodePath("../Movement Gate/Right Side Gate")
 
 [node name="Sound Effect Trigger" parent="MovementTrigger" instance=ExtResource("12_ndlae")]
 sound_effect = ExtResource("13_v8d84")
-sound_offset = 0.09
-end_of_sound = 0.1
+sound_offset = 0.1
+end_of_sound = 4.0
 looping = true
 
 [node name="Movement Gate" type="Node" parent="."]
