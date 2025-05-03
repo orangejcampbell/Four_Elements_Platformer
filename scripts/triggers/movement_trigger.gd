@@ -19,7 +19,7 @@ func _ready():
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta):
+func _physics_process(_delta):
 	var current_position: Vector2 = object.position
 	if current_position == prev_position:
 		if moving:
