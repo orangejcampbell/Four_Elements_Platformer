@@ -1,11 +1,9 @@
 [gd_scene load_steps=4 format=3 uid="uid://bwat2evo6x156"]
 
 [ext_resource type="Script" uid="uid://dx8guvlsjyg0w" path="res://scripts/game objects/torch.gd" id="1_3qcqv"]
+[ext_resource type="Texture2D" uid="uid://ds58d2votd0ht" path="res://assets/sprites/torch.png" id="2_hpp2f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0ri"]
-size = Vector2(8, 8)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_3qcqv"]
 size = Vector2(8, 8)
 
 [node name="Torch" type="Area2D"]
@@ -17,6 +15,7 @@ script = ExtResource("1_3qcqv")
 shape = SubResource("RectangleShape2D_mn0ri")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = SubResource("PlaceholderTexture2D_3qcqv")
+texture = ExtResource("2_hpp2f")
+hframes = 2
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
