@@ -13,7 +13,6 @@ config_version=5
 config/name="Four Elements Platformer"
 run/main_scene="uid://bsnkp2un43men"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-boot_splash/image="uid://b0glvv5m6o0i6"
 config/icon="uid://c16rdheumxesk"
 
 [autoload]

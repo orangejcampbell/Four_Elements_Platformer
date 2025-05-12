@@ -17,18 +17,18 @@ unlocked = false
 level_path = "uid://ru0ely4m0cm8"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
-[sub_resource type="Resource" id="Resource_g7u68"]
-script = ExtResource("1_w2ol4")
-level_name = "Watergate"
-unlocked = false
-level_path = "uid://6ue2bkbgqm6v"
-metadata/_custom_type_script = "uid://btamrdnwipq4k"
-
 [sub_resource type="Resource" id="Resource_tk7fu"]
 script = ExtResource("1_w2ol4")
 level_name = "One path"
 unlocked = false
 level_path = "uid://celryg74o4amu"
+metadata/_custom_type_script = "uid://btamrdnwipq4k"
+
+[sub_resource type="Resource" id="Resource_g7u68"]
+script = ExtResource("1_w2ol4")
+level_name = "Watergate"
+unlocked = false
+level_path = "uid://6ue2bkbgqm6v"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [sub_resource type="Resource" id="Resource_wtu2b"]
@@ -61,4 +61,4 @@ metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [resource]
 script = ExtResource("2_g7u68")
-levels = Array[ExtResource("1_w2ol4")]([SubResource("Resource_awqi4"), SubResource("Resource_w2ol4"), SubResource("Resource_g7u68"), SubResource("Resource_tk7fu"), SubResource("Resource_wtu2b"), SubResource("Resource_oeyt7"), SubResource("Resource_umixp"), SubResource("Resource_nq7ab")])
+levels = Array[ExtResource("1_w2ol4")]([SubResource("Resource_awqi4"), SubResource("Resource_w2ol4"), SubResource("Resource_tk7fu"), SubResource("Resource_g7u68"), SubResource("Resource_wtu2b"), SubResource("Resource_oeyt7"), SubResource("Resource_umixp"), SubResource("Resource_nq7ab")])

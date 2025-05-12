@@ -39,19 +39,19 @@ player_number = 4
 unique_name_in_owner = true
 
 [node name="Goal" parent="Goals" instance=ExtResource("6_x1is1")]
-position = Vector2(96, -80)
+position = Vector2(88, -77)
 player_number = 1
 
 [node name="Goal2" parent="Goals" instance=ExtResource("6_x1is1")]
-position = Vector2(200, -80)
+position = Vector2(196, -77)
 player_number = 2
 
 [node name="Goal3" parent="Goals" instance=ExtResource("6_x1is1")]
-position = Vector2(96, -16)
+position = Vector2(92, -13)
 player_number = 3
 
 [node name="Goal4" parent="Goals" instance=ExtResource("6_x1is1")]
-position = Vector2(200, -16)
+position = Vector2(196, -13)
 player_number = 4
 
 [node name="LevelTilemap" type="TileMapLayer" parent="."]
