@@ -33,8 +33,8 @@ target = NodePath("../../../Gates")
 
 [node name="Sound Effect Trigger" parent="GameManager/Timer Trigger" instance=ExtResource("4_vhkxn")]
 sound_effect = ExtResource("5_1q7iv")
-sound_offset = 0.09
-end_of_sound = 0.1
+sound_offset = 0.1
+end_of_sound = 4.1
 
 [node name="Camera Include Trigger" parent="GameManager" instance=ExtResource("6_1q7iv")]
 

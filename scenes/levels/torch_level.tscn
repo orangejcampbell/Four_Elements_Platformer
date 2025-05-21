@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://bhimnrh6d6i66"]
+[gd_scene load_steps=17 format=4 uid="uid://bhimnrh6d6i66"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j1lob"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="1_jpoor"]
@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="3_kr76e"]
 [ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="4_viimk"]
 [ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_dxet7"]
-[ext_resource type="PackedScene" uid="uid://keo2tdj0r5op" path="res://scenes/triggers/movement_trigger.tscn" id="6_ds6w1"]
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="6_kr76e"]
 [ext_resource type="TileSet" uid="uid://2c264wyall1y" path="res://scripts/resources/tileset_new.tres" id="7_dcmyp"]
 [ext_resource type="PackedScene" uid="uid://bbdyrf1q2s33r" path="res://scenes/triggers/sound_effect_trigger.tscn" id="7_isn6u"]
@@ -105,34 +104,13 @@ offset = Vector2(0, 16)
 moveTime = 2.0
 target = NodePath("../../../PressureGates/BottomGate")
 
-[node name="Sounds" type="Node" parent="Logic"]
+[node name="Logic Gate Trigger" parent="Logic/Pressure Plate/Move Trigger2" instance=ExtResource("1_jpoor")]
+logic_operator = 1
 
-[node name="MovementTrigger" parent="Logic/Sounds" node_paths=PackedStringArray("object") instance=ExtResource("6_ds6w1")]
-object = NodePath("../../../CenterGates/CenterGate1")
-
-[node name="Redirect Trigger" parent="Logic/Sounds/MovementTrigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
-target = NodePath("../../Sound Effect Trigger")
-
-[node name="Redirect Trigger2" parent="Logic/Sounds/MovementTrigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
-target = NodePath("../../Sound Effect Trigger")
-in_num = 1
-out_num = 1
-
-[node name="MovementTrigger2" parent="Logic/Sounds" node_paths=PackedStringArray("object") instance=ExtResource("6_ds6w1")]
-object = NodePath("../../../PressureGates/TopGate")
-
-[node name="Redirect Trigger" parent="Logic/Sounds/MovementTrigger2" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
-target = NodePath("../../Sound Effect Trigger")
-
-[node name="Redirect Trigger2" parent="Logic/Sounds/MovementTrigger2" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
-target = NodePath("../../Sound Effect Trigger")
-in_num = 1
-out_num = 1
-
-[node name="Sound Effect Trigger" parent="Logic/Sounds" instance=ExtResource("7_isn6u")]
+[node name="Sound Effect Trigger" parent="Logic/Pressure Plate/Move Trigger2/Logic Gate Trigger" instance=ExtResource("7_isn6u")]
 sound_effect = ExtResource("8_q3hx3")
-sound_offset = 0.09
-end_of_sound = 0.1
+sound_offset = 0.1
+end_of_sound = 4.0
 looping = true
 
 [node name="GameManager" type="Node" parent="."]
@@ -162,6 +140,15 @@ target = NodePath("../../CenterGates/CenterGate3")
 offset = Vector2(0, 64)
 moveTime = 4.0
 target = NodePath("../../CenterGates/CenterGate4")
+
+[node name="Logic Gate Trigger" parent="GameManager/Move Trigger4" instance=ExtResource("1_jpoor")]
+logic_operator = 1
+
+[node name="Sound Effect Trigger" parent="GameManager/Move Trigger4/Logic Gate Trigger" instance=ExtResource("7_isn6u")]
+sound_effect = ExtResource("8_q3hx3")
+sound_offset = 0.1
+end_of_sound = 4.0
+looping = true
 
 [node name="Camera Include Trigger" parent="GameManager" instance=ExtResource("10_q3hx3")]
 

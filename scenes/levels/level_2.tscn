@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://6ue2bkbgqm6v"]
+[gd_scene load_steps=20 format=4 uid="uid://6ue2bkbgqm6v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j2425"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_l37oo"]
@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/game objects/pressure_plate.tscn" id="8_8qukl"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="8_qsp8v"]
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="9_nt80m"]
-[ext_resource type="PackedScene" uid="uid://keo2tdj0r5op" path="res://scenes/triggers/movement_trigger.tscn" id="10_v8d84"]
 [ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="12_brxtv"]
 [ext_resource type="PackedScene" uid="uid://bbdyrf1q2s33r" path="res://scenes/triggers/sound_effect_trigger.tscn" id="12_ndlae"]
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_r88tb"]
@@ -104,15 +103,6 @@ target = NodePath("../../../Movement Gate/Logic Gate Trigger")
 in_num = 1
 out_num = 3
 
-[node name="MovementTrigger" parent="." node_paths=PackedStringArray("object") instance=ExtResource("10_v8d84")]
-object = NodePath("../Movement Gate/Right Side Gate")
-
-[node name="Sound Effect Trigger" parent="MovementTrigger" instance=ExtResource("12_ndlae")]
-sound_effect = ExtResource("13_v8d84")
-sound_offset = 0.1
-end_of_sound = 4.0
-looping = true
-
 [node name="Movement Gate" type="Node" parent="."]
 
 [node name="Right Side Gate" type="TileMapLayer" parent="Movement Gate"]
@@ -131,6 +121,15 @@ tile_set = ExtResource("6_r88tb")
 offset = Vector2(-40, 0)
 moveTime = 3.0
 target = NodePath("../../Left Side Gate")
+
+[node name="Logic Gate Trigger2" parent="Movement Gate/Logic Gate Trigger/Left Trigger" instance=ExtResource("7_3p04p")]
+logic_operator = 1
+
+[node name="Sound Effect Trigger" parent="Movement Gate/Logic Gate Trigger/Left Trigger/Logic Gate Trigger2" instance=ExtResource("12_ndlae")]
+sound_effect = ExtResource("13_v8d84")
+sound_offset = 0.1
+end_of_sound = 4.0
+looping = true
 
 [node name="Right Trigger" parent="Movement Gate/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("8_qsp8v")]
 offset = Vector2(40, 0)
