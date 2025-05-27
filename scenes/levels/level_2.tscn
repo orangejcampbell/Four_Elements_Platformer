@@ -41,10 +41,12 @@ unique_name_in_owner = true
 
 [node name="Player 1" parent="Players" instance=ExtResource("2_l37oo")]
 position = Vector2(260, -94)
+collision_mask = 65
 player_number = 1
 
 [node name="Player 2" parent="Players" instance=ExtResource("3_qpwj6")]
 position = Vector2(340, -91)
+collision_mask = 65
 player_number = 2
 
 [node name="Player 3" parent="Players" instance=ExtResource("4_ibugp")]

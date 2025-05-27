@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://cupykcomj8f7v"]
+[gd_scene load_steps=19 format=4 uid="uid://cupykcomj8f7v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_q0k0a"]
 [ext_resource type="Texture2D" uid="uid://c7dfaaeqi4g7t" path="res://assets/sprites/tileset_test.png" id="2_sghpj"]
@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_tc41t"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="13_pnd8y"]
 [ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="15_7jghb"]
+[ext_resource type="PackedScene" uid="uid://c2cvfgrjbb7j" path="res://scenes/game objects/checkpoint.tscn" id="15_tc41t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wxhui"]
 texture = ExtResource("2_sghpj")
@@ -95,10 +96,12 @@ unique_name_in_owner = true
 
 [node name="Player 1" parent="Players" instance=ExtResource("4_sghpj")]
 position = Vector2(-10, 6)
+collision_mask = 65
 player_number = 1
 
 [node name="Player 2" parent="Players" instance=ExtResource("5_wxhui")]
 position = Vector2(16, 0)
+collision_mask = 65
 player_number = 2
 
 [node name="Player 3" parent="Players" instance=ExtResource("6_7jghb")]
@@ -177,3 +180,11 @@ position = Vector2(-96, -48)
 
 [node name="Cloud Pickup" parent="." instance=ExtResource("15_7jghb")]
 position = Vector2(-45, 5)
+
+[node name="Checkpoint" parent="." instance=ExtResource("15_tc41t")]
+position = Vector2(-12, 12)
+player_num = 4
+
+[node name="Checkpoint2" parent="." instance=ExtResource("15_tc41t")]
+position = Vector2(-72, 20)
+player_num = 4
