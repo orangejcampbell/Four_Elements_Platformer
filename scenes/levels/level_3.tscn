@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://celryg74o4amu"]
+[gd_scene load_steps=17 format=4 uid="uid://celryg74o4amu"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_fkk1g"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="2_pimnq"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="11_f6egh"]
 [ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="11_n6eey"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="12_t4txi"]
+[ext_resource type="PackedScene" uid="uid://c2cvfgrjbb7j" path="res://scenes/game objects/checkpoint.tscn" id="14_t4txi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_apo5x"]
 size = Vector2(216, 80)
@@ -130,3 +131,19 @@ position = Vector2(472, 72)
 
 [node name="Cloud Pickup" parent="." instance=ExtResource("11_n6eey")]
 position = Vector2(288, -88)
+
+[node name="Checkpoint" parent="." instance=ExtResource("14_t4txi")]
+position = Vector2(204, -12)
+player_num = 1
+
+[node name="Checkpoint2" parent="." instance=ExtResource("14_t4txi")]
+position = Vector2(212, -12)
+player_num = 2
+
+[node name="Checkpoint3" parent="." instance=ExtResource("14_t4txi")]
+position = Vector2(220, -12)
+player_num = 3
+
+[node name="Checkpoint4" parent="." instance=ExtResource("14_t4txi")]
+position = Vector2(228, -12)
+player_num = 4
