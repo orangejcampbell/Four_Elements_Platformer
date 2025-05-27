@@ -21,8 +21,8 @@ func _ready():
 	
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("Escape"):
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("Escape"):
 		if get_tree().paused == false:
 			get_tree().paused = true
 			self.show()

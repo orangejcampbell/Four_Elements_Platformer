@@ -176,7 +176,11 @@ func _on_level_select_button_activated(button_number: int) -> void:
 
 func _process(_delta) -> void:
 	if Input.is_action_just_pressed("Escape"):
-		get_tree().call_deferred("quit")
+		if control_set == -1:
+			get_tree().call_deferred("quit")
+		else:
+			controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
+			control_set = -1
 
 
 func _on_quit_pressed() -> void:
@@ -304,11 +308,6 @@ func set_controls(playerNumber: int) -> void:
 func _input(event: InputEvent) -> void:
 	if control_set == -1:
 		return
-	if event.is_action_pressed("Escape"):
-		controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
-		control_set = -1
-		get_viewport().set_input_as_handled()
-		return
 	if event is InputEventKey:
 		if not event.is_pressed():
 			return
@@ -343,7 +342,7 @@ func _input(event: InputEvent) -> void:
 		if not event.is_pressed():
 			return
 		var index: JoyButton = event.get_button_index()
-		if not (index == JOY_BUTTON_A or index == JOY_BUTTON_B or index == JOY_BUTTON_START):
+		if not (index == JOY_BUTTON_A or index == JOY_BUTTON_B):
 			return
 		match event.get_device():
 			0, 1, 2, 3, 4, 5, 6, 7:

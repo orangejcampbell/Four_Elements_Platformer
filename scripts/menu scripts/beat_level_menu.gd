@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var next_level_button := $"BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Next Level Button"
 @onready var retry_level_button := $"BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Retry Level Button"
 @onready var transition := $Transition
+@onready var timer := $"Timer"
 
 var focus_block: bool = false
 
@@ -47,10 +48,8 @@ func reveal():
 	get_tree().paused = true
 	self.show()
 	focus_block = true
-	if next_level_button.visible:
-		next_level_button.call_deferred("grab_focus")
-	else:
-		retry_level_button.call_deferred("grab_focus")
+	timer.start()
+	
 
 
 func _on_button_focused() -> void:
@@ -63,3 +62,10 @@ func _on_button_focused() -> void:
 
 func _on_mouse_hover() -> void:
 	SoundPlayer.play_focus()
+
+
+func _on_timer_timeout() -> void:
+	if next_level_button.visible:
+		next_level_button.call_deferred("grab_focus")
+	else:
+		retry_level_button.call_deferred("grab_focus")

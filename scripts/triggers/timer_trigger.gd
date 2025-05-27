@@ -20,5 +20,5 @@ func _process(delta: float) -> void:
 				trigger.activate(0)
 
 func activate(num: int) -> void:
-	if timeLeft == 0:
+	if trigger_num == num and timeLeft == 0:
 		timeLeft = time
