@@ -41,7 +41,7 @@ animations = [{
 }]
 
 [node name="Player 1" instance=ExtResource("1_y2o8k")]
-collision_layer = 7
+collision_layer = 263
 script = ExtResource("2_mrrst")
 
 [node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." index="0"]

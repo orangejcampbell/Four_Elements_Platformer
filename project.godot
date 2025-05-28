@@ -156,6 +156,7 @@ Escape={
 2d_physics/layer_6="Lava"
 2d_physics/layer_7="Buttons and switches"
 2d_physics/layer_8="Cloud pickups"
+2d_physics/layer_9="Checkpoints"
 
 [physics]
 

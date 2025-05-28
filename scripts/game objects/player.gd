@@ -12,6 +12,7 @@ const JUMP_HEIGHT := 24.0
 
 var jumping := false
 var deltaHeight := 0.0
+var checkpoint: Checkpoint = null
 
 func _physics_process(delta: float) -> void:
 	handleJump()
@@ -51,4 +52,12 @@ func action(a: String) -> String:
 
 func _on_area_2d_body_entered(_body: Node2D) -> void:
 	if gamemanager.die():
-		set_global_position(starting_pos)
+		if checkpoint == null:
+			set_global_position(starting_pos)
+		else:
+			set_global_position(checkpoint.get_global_position())
+
+func set_checkpoint(cp: Checkpoint) -> void:
+	if checkpoint != null:
+		checkpoint.deactivate()
+	checkpoint = cp
