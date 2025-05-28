@@ -10,7 +10,7 @@ extends CanvasLayer
 var focus_block: bool = false
 
 func _ready():
-	set_process_unhandled_key_input(true)
+	set_process_unhandled_input(true)
 	get_tree().paused = false
 	self.hide()
 	
@@ -21,8 +21,8 @@ func _ready():
 	
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("Escape"):
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Escape"):
 		if get_tree().paused == false:
 			get_tree().paused = true
 			self.show()
@@ -34,7 +34,7 @@ func _process(_delta: float) -> void:
 
 
 func _prompt_modal(header: String, message: String, confirm_text: String = "Yes", cancel_text: String = "No") -> bool:
-	set_process_unhandled_key_input(false)
+	set_process_unhandled_input(false)
 	background_fade.hide()
 	
 	conf.customize(header, message, confirm_text, cancel_text)
@@ -44,7 +44,7 @@ func _prompt_modal(header: String, message: String, confirm_text: String = "Yes"
 
 	var is_confirmed: bool = await conf.prompt(false)
 	
-	set_process_unhandled_key_input(true)
+	set_process_unhandled_input(true)
 	background_fade.show()
 	
 	SoundPlayer.play_select()
@@ -68,7 +68,7 @@ func _on_level_select_pressed():
 	
 	if is_confirmed:
 		self.hide()
-		set_process_unhandled_key_input(false)
+		set_process_unhandled_input(false)
 		await transition.transition(0)
 		
 		MenuGlobal.from_pause_menu = true
@@ -102,7 +102,7 @@ func _on_restart_button_pressed():
 	
 	if is_confirmed:
 		self.hide()
-		set_process_unhandled_key_input(false)
+		set_process_unhandled_input(false)
 		await transition.transition(0)
 		get_tree().reload_current_scene()
 	else:

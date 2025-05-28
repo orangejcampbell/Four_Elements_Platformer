@@ -52,6 +52,11 @@ func transition(type: int = 0, duration: float = 1.0) -> bool:
 	
 	await animation_player.animation_finished
 	
+	if type == 1:
+		transition_progress = 1.05
+	
+	update_transition()
+	
 	playing = false
 	
 	animation_player.play("RESET")

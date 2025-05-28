@@ -27,11 +27,12 @@ var menu_index: int = 0
 # Blocks sfx from playing if set to true
 var focus_block: bool = false
 
+# Prevents double scrolling for level select portion of menu:
+var scroll_lock: bool = false
+
 #NOTE: Use the grab_focus() method to make controllers and keyboards work
 #func _ready():
 	#play.grab_focus()
-
-
 
 func _ready():
 	reset_confirmation.visible = false
@@ -171,7 +172,7 @@ func _on_level_select_button_activated(button_number: int) -> void:
 	
 	await transition.transition()
 	
-	get_tree().change_scene_to_file(level_path)
+	get_tree().call_deferred("change_scene_to_file", level_path)
 
 
 func _process(_delta) -> void:
@@ -181,6 +182,7 @@ func _process(_delta) -> void:
 		else:
 			controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
 			control_set = -1
+	scroll_lock = false
 
 
 func _on_quit_pressed() -> void:
@@ -220,27 +222,31 @@ func _on_back_pressed():
 
 
 func _on_left_menu_scroll_pressed():
-	level_select_pages[menu_index].visible = false
-	menu_index -= 1
-	level_select_pages[menu_index].visible = true
-	set_right_scroll_button_visibility(true)
-	focus_block = true
-	right_menu_scroll.call_deferred("grab_focus")
-	if menu_index == 0:
-		set_left_scroll_button_visibility(false)
-	SoundPlayer.play_select()
+	if not scroll_lock:
+		scroll_lock = true
+		level_select_pages[menu_index].visible = false
+		menu_index -= 1
+		level_select_pages[menu_index].visible = true
+		set_right_scroll_button_visibility(true)
+		focus_block = true
+		right_menu_scroll.call_deferred("grab_focus")
+		if menu_index == 0:
+			set_left_scroll_button_visibility(false)
+		SoundPlayer.play_select()
 
 
 func _on_right_menu_scroll_pressed():
-	level_select_pages[menu_index].visible = false
-	menu_index += 1
-	level_select_pages[menu_index].visible = true
-	set_left_scroll_button_visibility(true)
-	focus_block = true
-	left_menu_scroll.call_deferred("grab_focus")
-	if menu_index == level_select_pages.size() - 1:
-		set_right_scroll_button_visibility(false)
-	SoundPlayer.play_select()
+	if not scroll_lock:
+		scroll_lock = true
+		level_select_pages[menu_index].visible = false
+		menu_index += 1
+		level_select_pages[menu_index].visible = true
+		set_left_scroll_button_visibility(true)
+		focus_block = true
+		left_menu_scroll.call_deferred("grab_focus")
+		if menu_index == level_select_pages.size() - 1:
+			set_right_scroll_button_visibility(false)
+		SoundPlayer.play_select()
 
 
 # These two signals relate to resetting save data

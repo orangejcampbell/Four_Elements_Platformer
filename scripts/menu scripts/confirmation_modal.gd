@@ -14,7 +14,7 @@ var _should_unpause: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	set_process_unhandled_key_input(false)
+	set_process_unhandled_input(false)
 	if confirm_button:
 		confirm_button.pressed.connect(_on_confirm_button_pressed)
 	if cancel_button:
@@ -22,7 +22,7 @@ func _ready() -> void:
 	hide()
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Escape"):
 		cancel()
 
@@ -35,7 +35,7 @@ func prompt(pause: bool = false) -> bool:
 	show()
 	is_open = true
 	cancel_button.call_deferred("grab_focus")
-	set_process_unhandled_key_input(true)
+	set_process_unhandled_input(true)
 	var is_confirmed = await confirmed
 	
 	return is_confirmed
@@ -65,7 +65,7 @@ func cancel() -> void:
 
 
 func _close_modal(is_confirmed: bool) -> void:
-	set_process_unhandled_key_input(false)
+	set_process_unhandled_input(false)
 	confirmed.emit(is_confirmed)
 	set_deferred("is_open", false)  # To avoid timing issues at the same moment as pressing the escape key
 	hide()
