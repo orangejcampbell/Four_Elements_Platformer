@@ -2,6 +2,7 @@ extends Node
 
 # NOTE: user:// refers to %APPDATA%/roaming/Godot/app_userdata/4 elements platformer on Windows
 var save_path: String = "user://save_file.json"
+var sound_path: String = "user://sound_file.json"
 
 ## Used by the main menu to indicate if the player entered the main menu from the pause menu.
 var from_pause_menu: bool = false
@@ -17,6 +18,11 @@ var level_menu_data: LevelOrder
 ## The amount of levels in the game
 var level_amount: int = 0
 
+# Options related stuff:
+var master_sound_volume := 1.0
+var sfx_sound_volume := 1.0
+var music_volume := 1.0
+
 # This makes levels load faster but makes the game take a while to load
 const FUNNY = preload("res://assets/the_funne.gif")
 
@@ -25,12 +31,21 @@ func _ready() -> void:
 	level_menu_data = duplicate_level_data()
 	level_amount = level_menu_data.levels.size()
 	load_progress()
+	load_sound_options()
 
 
 func level_beat() -> void:
 	if curr_level == level_amount - 1: return
 	level_menu_data.levels[curr_level + 1].unlocked = true
 	save_progress()
+
+
+func update_volume(master_val: float, sfx_val: float, music_val: float) -> void:
+	master_sound_volume = master_val
+	sfx_sound_volume = sfx_val
+	music_volume = music_val
+	
+	save_sound_options()
 
 
 func get_next_level_path() -> String:
@@ -92,4 +107,46 @@ func duplicate_level_data() -> LevelOrder:
 	new_data.levels = level_array
 	
 	return new_data
+
+
+func save_sound_options():
+	var sound_data := {
+		"Master": master_sound_volume,
+		"SFX": sfx_sound_volume,
+		"Music": music_volume
+	}
+
+	var sound_file = FileAccess.open(sound_path, FileAccess.WRITE)
+	sound_file.store_line(JSON.stringify(sound_data))
+	sound_file.close()
+
+
+func load_sound_options():
+	if not FileAccess.file_exists(sound_path):
+		print("No sound file available.")
+		return
 	
+	var sound_data = FileAccess.open(sound_path, FileAccess.READ)
+	var json = JSON.new()
+	
+	var json_string: String = sound_data.get_line()
+	sound_data.close()
+	
+	var parse_result = json.parse(json_string)
+	if not parse_result == OK:
+		print("Failed to load sound data.")
+		return
+	
+	var volume_data: Dictionary = json.data
+	
+	master_sound_volume = volume_data["Master"]
+	sfx_sound_volume = volume_data["SFX"]
+	music_volume = volume_data["Music"]
+	
+	update_bus_volume()
+
+
+func update_bus_volume():
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(master_sound_volume))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(music_volume))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(sfx_sound_volume))

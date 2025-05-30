@@ -18,7 +18,6 @@ func _ready():
 	conf.cancel_button.mouse_entered.connect(_on_mouse_hover)
 	conf.confirm_button.focus_entered.connect(_on_button_focused)
 	conf.confirm_button.mouse_entered.connect(_on_mouse_hover)
-	
 
 
 func _unhandled_input(event: InputEvent) -> void:

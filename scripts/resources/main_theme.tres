@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=22 format=3 uid="uid://b1bia3dmufn17"]
+[gd_resource type="Theme" load_steps=28 format=3 uid="uid://b1bia3dmufn17"]
 
 [ext_resource type="Texture2D" uid="uid://0emk2w42rm63" path="res://assets/sprites/border_container.png" id="1_jook5"]
 [ext_resource type="FontFile" uid="uid://ccw5symdbdy8o" path="res://assets/Fonts/dogicapixel.ttf" id="1_wlrgx"]
@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://ca7cewwejyqfv" path="res://assets/sprites/button_sprite.png" id="4_h2xxc"]
 [ext_resource type="Texture2D" uid="uid://nmlsovx5dduh" path="res://assets/sprites/button_sprite_focus_2.png" id="5_h2xxc"]
 [ext_resource type="Texture2D" uid="uid://ksjjdg5ie4e1" path="res://assets/sprites/panel_border_upscaled.png" id="6_bl27j"]
+[ext_resource type="Texture2D" uid="uid://dro8a0so4ggh7" path="res://assets/sprites/slider.png" id="7_coovq"]
+[ext_resource type="Texture2D" uid="uid://crbl3olrudpce" path="res://assets/sprites/grabber.png" id="7_uhkj2"]
+[ext_resource type="Texture2D" uid="uid://cjjo7rs8rip81" path="res://assets/sprites/grabber_highlight.png" id="8_bnhyi"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h2xxc"]
 texture = ExtResource("1_jook5")
@@ -82,6 +85,27 @@ texture_margin_right = 3.0
 texture_margin_bottom = 6.0
 modulate_color = Color(0.712011, 0.468194, 0.228433, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wwslt"]
+bg_color = Color(0.712011, 0.468194, 0.228433, 1)
+corner_detail = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2b3yh"]
+bg_color = Color(0.93, 0.6138, 0.2976, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2b3yh"]
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("7_coovq")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+expand_margin_left = 8.0
+expand_margin_top = 8.0
+expand_margin_right = 8.0
+expand_margin_bottom = 8.0
+modulate_color = Color(0.427451, 0.482353, 0.498039, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70i5f"]
 bg_color = Color(0.216033, 0.543066, 0.829483, 1)
 expand_margin_left = 24.0
@@ -150,6 +174,11 @@ Button/styles/focus = SubResource("StyleBoxTexture_4hi1t")
 Button/styles/hover = SubResource("StyleBoxTexture_ypgbu")
 Button/styles/normal = SubResource("StyleBoxTexture_uiup6")
 Button/styles/pressed = SubResource("StyleBoxTexture_mlrhc")
+HSlider/icons/grabber = ExtResource("7_uhkj2")
+HSlider/icons/grabber_highlight = ExtResource("8_bnhyi")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_wwslt")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_2b3yh")
+HSlider/styles/slider = SubResource("StyleBoxTexture_2b3yh")
 Label/colors/font_shadow_color = Color(0, 0, 0, 0.262745)
 Label/constants/line_spacing = 32
 Label/constants/outline_size = 32

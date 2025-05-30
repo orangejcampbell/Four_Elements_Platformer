@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=20 format=3 uid="uid://bsnkp2un43men"]
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="2_70i5f"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="6_13sgg"]
 [ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="7_i6lef"]
 [ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="8_70i5f"]
+[ext_resource type="PackedScene" uid="uid://cb1sqxjbd3x12" path="res://scenes/volume_sliders.tscn" id="8_i42df"]
 [ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="9_i6lef"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cdou"]
@@ -51,6 +52,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.4794, 0.863233, 0.94, 1)
+metadata/_edit_lock_ = true
 
 [node name="Clouds" type="Node2D" parent="."]
 z_index = -1
@@ -226,6 +228,19 @@ text = "Save data has been reset successfully"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="VolumeSliders" parent="Start Menu" node_paths=PackedStringArray("nav_top_neighbor", "nav_bottom_neighbor") instance=ExtResource("8_i42df")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 88.0
+offset_top = -392.0
+offset_right = 536.0
+offset_bottom = -56.0
+grow_vertical = 0
+nav_top_neighbor = NodePath("../MarginContainer/BoxContainer/Play")
+nav_bottom_neighbor = NodePath("../MarginContainer/BoxContainer/Play")
 
 [node name="Level Select" type="Control" parent="."]
 visible = false
