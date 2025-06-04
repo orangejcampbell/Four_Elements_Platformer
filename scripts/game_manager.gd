@@ -16,6 +16,7 @@ const LIVES_PER_PLAYER := 5
 @onready var camera_right_borders := [camera_right_edge_coord]
 @onready var canvas_transform := get_viewport().get_canvas_transform()
 var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
+var currentPlayer := 0
 var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiate()
 var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
 var transition := preload("res://scenes/transition.tscn").instantiate()
@@ -78,6 +79,20 @@ func player_left_goal() -> void:
 
 func _process(delta: float) -> void:
 	updateScreen(delta)
+	
+	if Input.is_action_just_pressed("p1 hot swap"):
+		hotSwap(currentPlayer, 0)
+		currentPlayer = 0
+	if Input.is_action_just_pressed("p2 hot swap"):
+		hotSwap(currentPlayer, 1)
+		currentPlayer = 1
+	if Input.is_action_just_pressed("p3 hot swap"):
+		hotSwap(currentPlayer, 2)
+		currentPlayer = 2
+	if Input.is_action_just_pressed("p4 hot swap"):
+		hotSwap(currentPlayer, 3)
+		currentPlayer = 3
+	
 	if reload:
 		reload = false
 		get_tree().paused = true
@@ -85,6 +100,21 @@ func _process(delta: float) -> void:
 		await transition.transition(0, 0.5)
 		get_tree().paused = false
 		get_tree().call_deferred("reload_current_scene")
+
+func hotSwap(player1: int, player2: int) -> void:
+	for p in players_node.get_children():
+		if p is Player and p.player_number == player1 + 1:
+			p.notify_hot_swap()
+	for a in [" left", " right", " jump"]:
+		var action1 = "p" + str(player1 + 1) + a
+		var action2 = "p" + str(player2 + 1) + a
+		var t := InputMap.action_get_events(action1)
+		InputMap.action_erase_events(action1)
+		for b in InputMap.action_get_events(action2):
+			InputMap.action_add_event(action1, b)
+		InputMap.action_erase_events(action2)
+		for b in t:
+			InputMap.action_add_event(action2, b)
 
 func updateScreen(delta := 0.0) -> void:
 	var min_vector := Vector2(camera_points[0].get_global_position())

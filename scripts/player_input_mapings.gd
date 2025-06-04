@@ -1,8 +1,14 @@
 extends Resource
 
-@export var inputMappings: Array[InputMappings]
-@export var playerInputMappings: Array[int]
+enum modes{MULTIPLAYER, KEYBOARD, CONTROLLER, MOBILE}
 
-func _init(im: Array[InputMappings] = [], pim: Array[int] = []) -> void:
+@export var inputMappings: Array[InputMappings]
+@export var hotSwapMappings: Array[HotSwapMappings]
+@export var playerInputMappings: Array[int]
+@export var controlMode: modes
+
+func _init(im: Array[InputMappings] = [], hsm: Array[HotSwapMappings] = [], pim: Array[int] = [], cm := modes.MULTIPLAYER) -> void:
 	inputMappings = im
+	hotSwapMappings = hsm
 	playerInputMappings = pim
+	controlMode = cm

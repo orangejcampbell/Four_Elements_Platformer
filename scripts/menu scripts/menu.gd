@@ -146,27 +146,63 @@ func set_right_scroll_button_visibility(p_show: bool) -> void:
 		right_panel.hide()
 
 
+func set_input_mappings() -> void:
+	for n in range(inputMappings.playerInputMappings.size()):
+		InputMap.action_erase_events("p" + str(n + 1) + " left")
+		InputMap.action_erase_events("p" + str(n + 1) + " right")
+		InputMap.action_erase_events("p" + str(n + 1) + " jump")
+		InputMap.action_erase_events("p" + str(n + 1) + " hot swap")
+	
+	match inputMappings.controlMode:
+		inputMappings.modes.MULTIPLAYER:
+			for n in range(inputMappings.playerInputMappings.size()):
+				var i := inputMappings.inputMappings[inputMappings.playerInputMappings[n]]
+				InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButtons)
+				InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButtons)
+				InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButtons)
+				if i.leftButton2 != null:
+					InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButton2)
+				if i.rightButton2 != null:
+					InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButton2)
+				if i.jumpButton2 != null:
+					InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton2)
+				if i.jumpButton3 != null:
+					InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
+		inputMappings.modes.KEYBOARD:
+			var i := inputMappings.inputMappings[inputMappings.playerInputMappings[0]]
+			var h := inputMappings.hotSwapMappings[inputMappings.playerInputMappings[0]]
+			InputMap.action_add_event("p1 left", i.leftButtons)
+			InputMap.action_add_event("p1 right", i.rightButtons)
+			InputMap.action_add_event("p1 jump", i.jumpButtons)
+			if i.leftButton2 != null:
+				InputMap.action_add_event("p1 left", i.leftButton2)
+			if i.rightButton2 != null:
+				InputMap.action_add_event("p1 right", i.rightButton2)
+			if i.jumpButton2 != null:
+				InputMap.action_add_event("p1 jump", i.jumpButton2)
+			if i.jumpButton3 != null:
+				InputMap.action_add_event("p1 jump", i.jumpButton3)
+			InputMap.action_add_event("p1 hot swap", h.first1)
+			InputMap.action_add_event("p2 hot swap", h.second1)
+			InputMap.action_add_event("p3 hot swap", h.third1)
+			InputMap.action_add_event("p4 hot swap", h.fourth1)
+			if h.first2 != null:
+				InputMap.action_add_event("p1 hot swap", h.first2)
+			if h.second2 != null:
+				InputMap.action_add_event("p2 hot swap", h.second2)
+			if h.third2 != null:
+				InputMap.action_add_event("p3 hot swap", h.third2)
+			if h.fourth2 != null:
+				InputMap.action_add_event("p4 hot swap", h.fourth2)
+
+
+
 func _on_level_select_button_activated(button_number: int) -> void:
 	MenuGlobal.curr_menu_index = menu_index
 	MenuGlobal.curr_level = 6 * menu_index + button_number
 	var level_path: String = MenuGlobal.level_menu_data.levels[MenuGlobal.curr_level].level_path
 	
-	for n in range(inputMappings.playerInputMappings.size()):
-		var i := inputMappings.inputMappings[inputMappings.playerInputMappings[n]]
-		InputMap.action_erase_events("p" + str(n + 1) + " left")
-		InputMap.action_erase_events("p" + str(n + 1) + " right")
-		InputMap.action_erase_events("p" + str(n + 1) + " jump")
-		InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButtons)
-		InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButtons)
-		InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButtons)
-		if i.leftButton2 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " left", i.leftButton2)
-		if i.rightButton2 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " right", i.rightButton2)
-		if i.jumpButton2 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton2)
-		if i.jumpButton3 != null:
-			InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
+	set_input_mappings()
 	
 	SoundPlayer.play_select()
 	
@@ -393,3 +429,10 @@ func _on_mouse_hover() -> void:
 	if focus_block:
 		return
 	SoundPlayer.play_focus()
+
+
+func _on_test_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		inputMappings.controlMode = inputMappings.modes.KEYBOARD
+	else:
+		inputMappings.controlMode = inputMappings.modes.MULTIPLAYER

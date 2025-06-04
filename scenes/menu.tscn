@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
 [ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="2_70i5f"]
-[ext_resource type="Texture2D" uid="uid://dwly4s8nlq27y" path="res://assets/sprites/menu_cloud1.png" id="2_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://dwly4s8nlq27y" path="res://assets/sprites/Menu_cloud1.png" id="2_mj5lg"]
 [ext_resource type="Script" uid="uid://ds3xduhkb0y8p" path="res://scripts/menu scripts/clouds.gd" id="2_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
 [ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/menu scripts/texture_rect.gd" id="3_con2f"]
@@ -80,6 +80,7 @@ position = Vector2(50, 106)
 texture = ExtResource("4_6cdou")
 
 [node name="Start Menu" type="Control" parent="."]
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -466,7 +467,6 @@ text = "No
 "
 
 [node name="Control Select" type="Control" parent="."]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -657,6 +657,13 @@ grow_vertical = 0
 scale = Vector2(8, 8)
 text = "Back"
 
+[node name="TestButton" type="CheckButton" parent="Control Select"]
+layout_mode = 0
+offset_left = 834.0
+offset_top = 856.0
+offset_right = 1066.0
+offset_bottom = 971.0
+
 [node name="Select Characters" type="Label" parent="Control Select"]
 layout_mode = 1
 anchors_preset = 5
@@ -713,3 +720,4 @@ text = "Character Selection"
 [connection signal="focus_entered" from="Control Select/Back" to="." method="_on_focus_changed"]
 [connection signal="mouse_entered" from="Control Select/Back" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Control Select/Back" to="." method="_on_back_2_pressed"]
+[connection signal="toggled" from="Control Select/TestButton" to="." method="_on_test_button_toggled"]

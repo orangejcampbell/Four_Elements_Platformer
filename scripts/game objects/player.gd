@@ -61,3 +61,8 @@ func set_checkpoint(cp: Checkpoint) -> void:
 	if checkpoint != null:
 		checkpoint.deactivate()
 	checkpoint = cp
+
+func notify_hot_swap() -> void:
+	Input.action_release(action("left"))
+	Input.action_release(action("right"))
+	Input.action_release(action("jump"))
