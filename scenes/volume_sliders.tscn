@@ -43,7 +43,7 @@ theme_override_constants/separation = 39
 [node name="Master" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer/HintText"]
 layout_mode = 2
 theme_override_constants/outline_size = 11
-theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_outline_size = 0
 theme_override_font_sizes/font_size = 22
 text = "Master"
 horizontal_alignment = 2
@@ -51,7 +51,7 @@ horizontal_alignment = 2
 [node name="Music" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer/HintText"]
 layout_mode = 2
 theme_override_constants/outline_size = 11
-theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_outline_size = 0
 theme_override_font_sizes/font_size = 22
 text = "Music"
 horizontal_alignment = 2
@@ -59,7 +59,7 @@ horizontal_alignment = 2
 [node name="SFX" type="Label" parent="PanelContainer/VBoxContainer2/HBoxContainer/HintText"]
 layout_mode = 2
 theme_override_constants/outline_size = 11
-theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_outline_size = 0
 theme_override_font_sizes/font_size = 22
 text = "SFX"
 horizontal_alignment = 2

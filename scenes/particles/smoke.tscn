@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bnmqeilmb35iq"]
+
+[ext_resource type="Texture2D" uid="uid://b0pmcnwmkmay1" path="res://assets/sprites/smoke_particle.png" id="1_w7gg4"]
+[ext_resource type="Script" uid="uid://bgvvp50c6j5d2" path="res://scripts/one_shot_particles.gd" id="2_brruq"]
+
+[sub_resource type="Curve" id="Curve_hshdc"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.597122, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.77635, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_hshdc"]
+curve = SubResource("Curve_hshdc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hshdc"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -1, 0)
+direction = Vector3(0, -1, 0)
+spread = 160.0
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -8, 0)
+linear_accel_min = -5.0
+linear_accel_max = -2.23517e-06
+attractor_interaction_enabled = false
+color = Color(1, 1, 1, 0.627451)
+alpha_curve = SubResource("CurveTexture_hshdc")
+
+[node name="Smoke" type="GPUParticles2D"]
+z_index = 5
+emitting = false
+amount = 10
+texture = ExtResource("1_w7gg4")
+lifetime = 3.5
+one_shot = true
+explosiveness = 0.88
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_hshdc")
+script = ExtResource("2_brruq")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

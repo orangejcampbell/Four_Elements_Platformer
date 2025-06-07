@@ -22,11 +22,12 @@ size = Vector2(112, 128)
 
 [node name="Level 1" type="Node2D"]
 
-[node name="GameManager" type="Node" parent="."]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("tilemaps")]
 unique_name_in_owner = true
 script = ExtResource("1_ksju7")
 camera_top_edge_coord = -240.0
 camera_right_edge_coord = 520.0
+tilemaps = [NodePath("../Level Tilemap")]
 
 [node name="Players" type="Node" parent="."]
 unique_name_in_owner = true
@@ -95,6 +96,7 @@ position = Vector2(50, -218)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Merging Corridors"]
 position = Vector2(256, 98)
 shape = SubResource("RectangleShape2D_dga24")
+metadata/_edit_lock_ = true
 
 [node name="Camera Include Trigger" parent="Camera/Merging Corridors" instance=ExtResource("9_qxy0u")]
 

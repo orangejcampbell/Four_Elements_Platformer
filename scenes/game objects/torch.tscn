@@ -1,10 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://bwat2evo6x156"]
+[gd_scene load_steps=5 format=3 uid="uid://bwat2evo6x156"]
 
 [ext_resource type="Script" uid="uid://dx8guvlsjyg0w" path="res://scripts/game objects/torch.gd" id="1_3qcqv"]
 [ext_resource type="Texture2D" uid="uid://ds58d2votd0ht" path="res://assets/sprites/torch.png" id="2_hpp2f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0ri"]
 size = Vector2(8, 8)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hpp2f"]
+lifetime_randomness = 0.7
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -1, 0)
+emission_shape = 1
+emission_sphere_radius = 3.0
+direction = Vector3(0, -1, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 77, 0)
+color = Color(1, 0.55, 0.1, 1)
+collision_mode = 2
 
 [node name="Torch" type="Area2D"]
 collision_layer = 64
@@ -17,5 +30,13 @@ shape = SubResource("RectangleShape2D_mn0ri")
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_hpp2f")
 hframes = 2
+
+[node name="Embers" type="GPUParticles2D" parent="."]
+light_mask = 3
+z_index = -1
+amount = 5
+lifetime = 10.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_hpp2f")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

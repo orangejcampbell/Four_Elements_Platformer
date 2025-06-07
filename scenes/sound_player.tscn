@@ -28,7 +28,7 @@ bus = &"GameSFX"
 
 [node name="WinSFX" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_i6ml5")
-volume_db = -2.2
+volume_db = 5.0
 bus = &"Music"
 
 [node name="GameTheme" type="AudioStreamPlayer" parent="."]

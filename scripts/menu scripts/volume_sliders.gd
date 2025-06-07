@@ -23,17 +23,17 @@ func _ready():
 		sfx_volume.focus_neighbor_bottom = correct_path
 
 
-func _on_focused_exited() -> void: 
-	if volume_changed:
-		MenuGlobal.update_volume(master_volume.value, sfx_volume.value, music_volume.value)
-
-
 func _on_focused() -> void:
 	SoundPlayer.play_focus()
 
 
 func _on_mouse_hover() -> void:
 	SoundPlayer.play_focus()
+
+
+func _on_focused_exited() -> void: 
+	if volume_changed:
+		MenuGlobal.update_volume(master_volume.value, sfx_volume.value, music_volume.value)
 
 
 func _on_master_volume_value_changed(value: float) -> void:

@@ -6,6 +6,8 @@ const LIVES_PER_PLAYER := 5
 @export var camera_bottom_edge_coord: float
 @export var camera_left_edge_coord: float
 @export var camera_right_edge_coord: float
+## Provide tilemaps that you want water and fire particles to appear on
+@export var tilemaps: Array[TileMapLayer]
 @onready var players_node := %"Players"
 @onready var goals_node := %"Goals"
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
@@ -20,6 +22,9 @@ var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiat
 var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
 var transition := preload("res://scenes/transition.tscn").instantiate()
 var level_ui := preload("res://scenes/level_ui.tscn").instantiate()
+var water_drip_particles := preload("res://scenes/particles/water_drips.tscn")
+var fire_flare_particles := preload("res://scenes/particles/lit_particles.tscn")
+var smoke_flare_particles := preload("res://scenes/particles/smoke.tscn")
 var number_of_players: int
 var camera_points: Array[Node2D]
 var cameraZoom: float
@@ -47,9 +52,13 @@ func _ready() -> void:
 		if node is Trigger:
 			node.activate(0)
 	
-	pause_menu.set_process_unhandled_key_input(false)
+	if tilemaps:
+		place_tile_particles()
+	
+	pause_menu.set_process_unhandled_input(false)
 	await transition.transition(1)
-	pause_menu.set_process_unhandled_key_input(true)
+	pause_menu.set_process_unhandled_input(true)
+
 
 func die() -> bool:
 	SoundPlayer.play_death()
@@ -61,7 +70,30 @@ func die() -> bool:
 	print("Oh no, someone died! Game over.")
 	level_ui.reveal_gg_screen()
 	reload = true
+	pause_menu.set_process_unhandled_input(false)
 	return false
+
+
+# Function that places the water and (soon) fire particles onto the tilemaps provided
+func place_tile_particles():
+	for tile_layer in tilemaps:
+		# atlas_id are all the water tiles types in the tilemap atlas
+		for atlas_id in [Vector2i(9, 1), Vector2i(11, 1), Vector2i(9, 3), Vector2i(11, 3), Vector2i(13, 3)]:
+			for water_tile in tile_layer.get_used_cells_by_id(-1, atlas_id):
+				if validate_water_tile(water_tile, tile_layer):
+					var water_particle: GPUParticles2D = water_drip_particles.instantiate()
+					water_particle.preprocess = randf_range(0.0, 15.0)
+					tile_layer.add_child(water_particle)
+					water_particle.position = tile_layer.map_to_local(water_tile)
+
+
+# Checks if there is a gap under the water tile so that water particles are only place on these tiles.
+func validate_water_tile(tile_coord: Vector2i, layer: TileMapLayer) -> bool:
+	var bottom_neighbor := layer.get_neighbor_cell(tile_coord, TileSet.CELL_NEIGHBOR_BOTTOM_SIDE)
+	if layer.get_cell_atlas_coords(bottom_neighbor) == Vector2i(-1, -1):
+		return true
+	return false
+
 
 func player_reached_goal() -> void:
 	goal_reached += 1
@@ -81,10 +113,10 @@ func _process(delta: float) -> void:
 	if reload:
 		reload = false
 		get_tree().paused = true
-		pause_menu.set_process_unhandled_key_input(false)
 		await transition.transition(0, 0.5)
 		get_tree().paused = false
 		get_tree().call_deferred("reload_current_scene")
+
 
 func updateScreen(delta := 0.0) -> void:
 	var min_vector := Vector2(camera_points[0].get_global_position())
