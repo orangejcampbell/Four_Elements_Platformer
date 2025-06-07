@@ -16,7 +16,7 @@ func handleJump() -> void:
 	if cloudsTouching == 0 and is_on_floor():
 		doubleJump = maxClouds
 	super.handleJump()
-	if doubleJump and Input.is_action_just_pressed(action("jump")) and not is_on_floor():
+	if doubleJump and active and Input.is_action_just_pressed(action("jump")) and not is_on_floor():
 		velocity.y = calculateJumpVelocity()
 		doubleJump -= 1
 		var cloud = preload("res://scenes/game objects/cloud.tscn").instantiate()

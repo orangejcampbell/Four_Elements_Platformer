@@ -102,6 +102,7 @@ tile_set = ExtResource("10_f6egh")
 use_kinematic_bodies = true
 
 [node name="Area Trigger" parent="." instance=ExtResource("11_f6egh")]
+active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger"]
 position = Vector2(108, -40)
@@ -116,6 +117,7 @@ position = Vector2(-16, -96)
 position = Vector2(256, 16)
 
 [node name="Area Trigger2" parent="." instance=ExtResource("11_f6egh")]
+active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger2"]
 position = Vector2(340, -64)
