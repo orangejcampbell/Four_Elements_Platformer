@@ -1,7 +1,372 @@
-[gd_resource type="Resource" load_steps=108 format=3 uid="uid://dr2bnsxxosveg"]
+[gd_resource type="Resource" load_steps=174 format=3 uid="uid://dr2bnsxxosveg"]
 
+[ext_resource type="Script" uid="uid://bmblcnktnixxf" path="res://scripts/hot_swap_mappings.gd" id="1_3ci6j"]
 [ext_resource type="Script" uid="uid://b6cp7poqpeh2r" path="res://scripts/input_mappings.gd" id="1_guy0i"]
 [ext_resource type="Script" uid="uid://c8127rko3au28" path="res://scripts/player_input_mapings.gd" id="2_3ci6j"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_t8i1w"]
+device = -1
+key_label = 49
+unicode = 49
+
+[sub_resource type="InputEventKey" id="InputEventKey_cib3i"]
+device = -1
+key_label = 52
+unicode = 52
+
+[sub_resource type="InputEventKey" id="InputEventKey_8ac1e"]
+device = -1
+key_label = 50
+unicode = 50
+
+[sub_resource type="InputEventKey" id="InputEventKey_n5to0"]
+device = -1
+key_label = 51
+unicode = 51
+
+[sub_resource type="Resource" id="Resource_dukm3"]
+script = ExtResource("1_3ci6j")
+first1 = SubResource("InputEventKey_t8i1w")
+second1 = SubResource("InputEventKey_8ac1e")
+third1 = SubResource("InputEventKey_n5to0")
+fourth1 = SubResource("InputEventKey_cib3i")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventKey" id="InputEventKey_36qfa"]
+device = -1
+physical_keycode = 65
+unicode = 97
+
+[sub_resource type="InputEventKey" id="InputEventKey_jgnbc"]
+device = -1
+physical_keycode = 68
+unicode = 100
+
+[sub_resource type="InputEventKey" id="InputEventKey_53x2b"]
+device = -1
+physical_keycode = 83
+unicode = 115
+
+[sub_resource type="Resource" id="Resource_l2dhi"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventKey_jgnbc")
+third1 = SubResource("InputEventKey_53x2b")
+fourth1 = SubResource("InputEventKey_36qfa")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_qx3u1"]
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_0huhw"]
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_l011a"]
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_gn3aq"]
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_yy774"]
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_5h3ao"]
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_w1d8t"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_l011a")
+second2 = SubResource("InputEventJoypadMotion_gn3aq")
+third1 = SubResource("InputEventJoypadButton_yy774")
+third2 = SubResource("InputEventJoypadButton_5h3ao")
+fourth1 = SubResource("InputEventJoypadButton_qx3u1")
+fourth2 = SubResource("InputEventJoypadMotion_0huhw")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_pivf1"]
+device = 1
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_hnbie"]
+device = 1
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_kxwjf"]
+device = 1
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_13ry3"]
+device = 1
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_at4e8"]
+device = 1
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_rvedu"]
+device = 1
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_kdmxg"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_kxwjf")
+second2 = SubResource("InputEventJoypadMotion_13ry3")
+third1 = SubResource("InputEventJoypadButton_at4e8")
+third2 = SubResource("InputEventJoypadButton_rvedu")
+fourth1 = SubResource("InputEventJoypadButton_pivf1")
+fourth2 = SubResource("InputEventJoypadMotion_hnbie")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_21yyf"]
+device = 2
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_vof5o"]
+device = 2
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_8goon"]
+device = 2
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_vdu3v"]
+device = 2
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_701qj"]
+device = 2
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_3ivsp"]
+device = 2
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_walhx"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_8goon")
+second2 = SubResource("InputEventJoypadMotion_vdu3v")
+third1 = SubResource("InputEventJoypadButton_701qj")
+third2 = SubResource("InputEventJoypadButton_3ivsp")
+fourth1 = SubResource("InputEventJoypadButton_21yyf")
+fourth2 = SubResource("InputEventJoypadMotion_vof5o")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_88vin"]
+device = 3
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_5rvbf"]
+device = 3
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_cib3i"]
+device = 3
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_8ac1e"]
+device = 3
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_n5to0"]
+device = 3
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_rd1h2"]
+device = 3
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_8d2xm"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_cib3i")
+second2 = SubResource("InputEventJoypadMotion_8ac1e")
+third1 = SubResource("InputEventJoypadButton_n5to0")
+third2 = SubResource("InputEventJoypadButton_rd1h2")
+fourth1 = SubResource("InputEventJoypadButton_88vin")
+fourth2 = SubResource("InputEventJoypadMotion_5rvbf")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_dukm3"]
+device = 4
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_36qfa"]
+device = 4
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_jgnbc"]
+device = 4
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_53x2b"]
+device = 4
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_l2dhi"]
+device = 4
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_0huhw"]
+device = 4
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_qw3n5"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_jgnbc")
+second2 = SubResource("InputEventJoypadMotion_53x2b")
+third1 = SubResource("InputEventJoypadButton_l2dhi")
+third2 = SubResource("InputEventJoypadButton_0huhw")
+fourth1 = SubResource("InputEventJoypadButton_dukm3")
+fourth2 = SubResource("InputEventJoypadMotion_36qfa")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_gn3aq"]
+device = 5
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_yy774"]
+device = 5
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_w1d8t"]
+device = 5
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_pivf1"]
+device = 5
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_hnbie"]
+device = 5
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_13ry3"]
+device = 5
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_j6t20"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_w1d8t")
+second2 = SubResource("InputEventJoypadMotion_pivf1")
+third1 = SubResource("InputEventJoypadButton_hnbie")
+third2 = SubResource("InputEventJoypadButton_13ry3")
+fourth1 = SubResource("InputEventJoypadButton_gn3aq")
+fourth2 = SubResource("InputEventJoypadMotion_yy774")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_kdmxg"]
+device = 6
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_walhx"]
+device = 6
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_8d2xm"]
+device = 6
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_qw3n5"]
+device = 6
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_j6t20"]
+device = 6
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_c0bqy"]
+device = 6
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_c0bqy"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_8d2xm")
+second2 = SubResource("InputEventJoypadMotion_qw3n5")
+third1 = SubResource("InputEventJoypadButton_j6t20")
+third2 = SubResource("InputEventJoypadButton_c0bqy")
+fourth1 = SubResource("InputEventJoypadButton_kdmxg")
+fourth2 = SubResource("InputEventJoypadMotion_walhx")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_ivm0l"]
+device = 7
+button_index = 9
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_7k7ya"]
+device = 7
+axis = 4
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_8i5jx"]
+device = 7
+button_index = 10
+pressed = true
+
+[sub_resource type="InputEventJoypadMotion" id="InputEventJoypadMotion_p264l"]
+device = 7
+axis = 5
+axis_value = 1.0
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_srxfc"]
+device = 7
+button_index = 2
+pressed = true
+
+[sub_resource type="InputEventJoypadButton" id="InputEventJoypadButton_17xcq"]
+device = 7
+button_index = 3
+pressed = true
+
+[sub_resource type="Resource" id="Resource_ivm0l"]
+script = ExtResource("1_3ci6j")
+second1 = SubResource("InputEventJoypadButton_8i5jx")
+second2 = SubResource("InputEventJoypadMotion_p264l")
+third1 = SubResource("InputEventJoypadButton_srxfc")
+third2 = SubResource("InputEventJoypadButton_17xcq")
+fourth1 = SubResource("InputEventJoypadButton_ivm0l")
+fourth2 = SubResource("InputEventJoypadMotion_7k7ya")
+metadata/_custom_type_script = "uid://bmblcnktnixxf"
 
 [sub_resource type="InputEventKey" id="InputEventKey_guy0i"]
 device = -1
@@ -23,6 +388,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_3ci6j")
 rightButtons = SubResource("InputEventKey_c2esd")
 jumpButtons = SubResource("InputEventKey_guy0i")
+controller = false
 controlSetupName = "WASD"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -46,6 +412,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_coori")
 rightButtons = SubResource("InputEventKey_chnmr")
 jumpButtons = SubResource("InputEventKey_6tei6")
+controller = false
 controlSetupName = "ESDF"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -69,6 +436,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_8goon")
 rightButtons = SubResource("InputEventKey_vdu3v")
 jumpButtons = SubResource("InputEventKey_2gd10")
+controller = false
 controlSetupName = "RDFG"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -92,6 +460,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_21yyf")
 rightButtons = SubResource("InputEventKey_vof5o")
 jumpButtons = SubResource("InputEventKey_afgsp")
+controller = false
 controlSetupName = "TFGH"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -115,11 +484,13 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_5yb8o")
 rightButtons = SubResource("InputEventKey_j5obp")
 jumpButtons = SubResource("InputEventKey_kxja2")
+controller = false
 controlSetupName = "YGHJ"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
 [sub_resource type="Resource" id="Resource_32ixl"]
 script = ExtResource("1_guy0i")
+controller = false
 controlSetupName = "UHJK"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -143,6 +514,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_qwido")
 rightButtons = SubResource("InputEventKey_nyxk8")
 jumpButtons = SubResource("InputEventKey_7ytwf")
+controller = false
 controlSetupName = "IJKL"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -166,6 +538,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_4mnke")
 rightButtons = SubResource("InputEventKey_lf38k")
 jumpButtons = SubResource("InputEventKey_tgn06")
+controller = false
 controlSetupName = "OKL;"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -189,6 +562,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_lcv08")
 rightButtons = SubResource("InputEventKey_701qj")
 jumpButtons = SubResource("InputEventKey_0etg4")
+controller = false
 controlSetupName = "PL;'"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -209,6 +583,7 @@ script = ExtResource("1_guy0i")
 leftButtons = SubResource("InputEventKey_egkaw")
 rightButtons = SubResource("InputEventKey_32ixl")
 jumpButtons = SubResource("InputEventKey_6evul")
+controller = false
 controlSetupName = "Arrow Keys"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -242,6 +617,7 @@ rightButtons = SubResource("InputEventKey_3ivsp")
 jumpButtons = SubResource("InputEventKey_vqqje")
 jumpButton2 = SubResource("InputEventKey_ug2ju")
 jumpButton3 = SubResource("InputEventKey_6dxt8")
+controller = true
 controlSetupName = "Arrows with Z/X/C"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -275,6 +651,7 @@ rightButtons = SubResource("InputEventKey_k4s0i")
 jumpButtons = SubResource("InputEventKey_88vin")
 leftButton2 = SubResource("InputEventKey_5rvbf")
 rightButton2 = SubResource("InputEventKey_v0flm")
+controller = false
 controlSetupName = "Arrows/WASD with space"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -307,6 +684,7 @@ jumpButtons = SubResource("InputEventJoypadButton_3ci6j")
 leftButton2 = SubResource("InputEventJoypadButton_c2esd")
 rightButton2 = SubResource("InputEventJoypadButton_coori")
 jumpButton2 = SubResource("InputEventJoypadButton_guy0i")
+controller = true
 controlSetupName = "Controller 1"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -345,6 +723,7 @@ jumpButtons = SubResource("InputEventJoypadButton_2gd10")
 leftButton2 = SubResource("InputEventJoypadButton_7ytwf")
 rightButton2 = SubResource("InputEventJoypadButton_nyxk8")
 jumpButton2 = SubResource("InputEventJoypadButton_vof5o")
+controller = true
 controlSetupName = "Controller 2"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -383,6 +762,7 @@ jumpButtons = SubResource("InputEventJoypadButton_kxja2")
 leftButton2 = SubResource("InputEventJoypadButton_5yb8o")
 rightButton2 = SubResource("InputEventJoypadButton_egkaw")
 jumpButton2 = SubResource("InputEventJoypadButton_6evul")
+controller = true
 controlSetupName = "Controller 3"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -421,6 +801,7 @@ jumpButtons = SubResource("InputEventJoypadButton_lf38k")
 leftButton2 = SubResource("InputEventJoypadButton_ug2ju")
 rightButton2 = SubResource("InputEventJoypadButton_lcv08")
 jumpButton2 = SubResource("InputEventJoypadButton_4mnke")
+controller = true
 controlSetupName = "Controller 4"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -459,6 +840,7 @@ jumpButtons = SubResource("InputEventJoypadButton_chnmr")
 leftButton2 = SubResource("InputEventJoypadButton_afgsp")
 rightButton2 = SubResource("InputEventJoypadButton_qwido")
 jumpButton2 = SubResource("InputEventJoypadButton_6tei6")
+controller = true
 controlSetupName = "Controller 5"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -497,6 +879,7 @@ jumpButtons = SubResource("InputEventJoypadButton_32ixl")
 leftButton2 = SubResource("InputEventJoypadButton_tgn06")
 rightButton2 = SubResource("InputEventJoypadButton_0etg4")
 jumpButton2 = SubResource("InputEventJoypadButton_j5obp")
+controller = true
 controlSetupName = "Controller 6"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -535,6 +918,7 @@ jumpButtons = SubResource("InputEventJoypadButton_vqqje")
 leftButton2 = SubResource("InputEventJoypadButton_qchec")
 rightButton2 = SubResource("InputEventJoypadButton_t8i1w")
 jumpButton2 = SubResource("InputEventJoypadButton_6dxt8")
+controller = true
 controlSetupName = "Controller 7"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
@@ -573,10 +957,13 @@ jumpButtons = SubResource("InputEventJoypadButton_v0flm")
 leftButton2 = SubResource("InputEventJoypadButton_k4s0i")
 rightButton2 = SubResource("InputEventJoypadButton_8ac1e")
 jumpButton2 = SubResource("InputEventJoypadButton_kqesj")
+controller = true
 controlSetupName = "Controller 8"
 metadata/_custom_type_script = "uid://b6cp7poqpeh2r"
 
 [resource]
 script = ExtResource("2_3ci6j")
 inputMappings = Array[ExtResource("1_guy0i")]([SubResource("Resource_6tei6"), SubResource("Resource_afgsp"), SubResource("Resource_6evul"), SubResource("Resource_2gd10"), SubResource("Resource_egkaw"), SubResource("Resource_32ixl"), SubResource("Resource_8goon"), SubResource("Resource_ug2ju"), SubResource("Resource_6dxt8"), SubResource("Resource_vqqje"), SubResource("Resource_t8i1w"), SubResource("Resource_cib3i"), SubResource("Resource_21yyf"), SubResource("Resource_vdu3v"), SubResource("Resource_tgn06"), SubResource("Resource_qchec"), SubResource("Resource_kxja2"), SubResource("Resource_701qj"), SubResource("Resource_5rvbf"), SubResource("Resource_rd1h2")])
+hotSwapMappings = Array[ExtResource("1_3ci6j")]([SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_dukm3"), SubResource("Resource_l2dhi"), SubResource("Resource_dukm3"), SubResource("Resource_w1d8t"), SubResource("Resource_kdmxg"), SubResource("Resource_walhx"), SubResource("Resource_8d2xm"), SubResource("Resource_qw3n5"), SubResource("Resource_j6t20"), SubResource("Resource_c0bqy"), SubResource("Resource_ivm0l")])
 playerInputMappings = Array[int]([9, 0, 3, 6])
+controlMode = 0

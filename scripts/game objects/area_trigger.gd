@@ -1,6 +1,8 @@
+class_name AreaTrigger
 extends Area2D
 
 @export var player_number := 0
+@export var active_player_only := false
 var triggers: Array[Trigger]
 var open := 0
 
@@ -11,6 +13,8 @@ func _ready() -> void:
 			triggers.append(node)
 
 func _on_body_entered(body: Node2D) -> void:
+	if body is not Player:
+		return
 	var correct: bool
 	match (player_number):
 		1:
@@ -23,13 +27,14 @@ func _on_body_entered(body: Node2D) -> void:
 			correct = body is Player4
 		_:
 			correct = true
+	if active_player_only and correct:
+		correct = body.add_to_area_list(self)
 	if correct:
-		if not open:
-			for trigger in triggers:
-				trigger.activate(0)
-		open += 1
+		increment()
 
 func _on_body_exited(body: Node2D) -> void:
+	if body is not Player:
+		return
 	var correct: bool
 	match (player_number):
 		1:
@@ -42,8 +47,19 @@ func _on_body_exited(body: Node2D) -> void:
 			correct = body is Player4
 		_:
 			correct = true
+	if active_player_only and correct:
+		correct = body.remove_from_area_list(self)
 	if correct:
-		open -= 1
-		if not open:
-			for trigger in triggers:
-				trigger.activate(1)
+		decrement()
+
+func increment() -> void:
+	if not open:
+		for trigger in triggers:
+			trigger.activate(0)
+	open += 1
+
+func decrement() -> void:
+	open -= 1
+	if not open:
+		for trigger in triggers:
+			trigger.activate(1)

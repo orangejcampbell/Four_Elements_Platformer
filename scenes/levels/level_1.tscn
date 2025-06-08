@@ -78,6 +78,7 @@ player_number = 4
 
 [node name="Starting Area" parent="Camera" instance=ExtResource("8_dga24")]
 position = Vector2(25, -109)
+active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Starting Area"]
 position = Vector2(115, -11)
@@ -92,6 +93,7 @@ position = Vector2(296, -240)
 
 [node name="Merging Corridors" parent="Camera" instance=ExtResource("8_dga24")]
 position = Vector2(50, -218)
+active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Merging Corridors"]
 position = Vector2(256, 98)
@@ -108,6 +110,7 @@ position = Vector2(416, -240)
 
 [node name="Goal Area" parent="Camera" instance=ExtResource("8_dga24")]
 position = Vector2(50, -218)
+active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Goal Area"]
 position = Vector2(406, 58)

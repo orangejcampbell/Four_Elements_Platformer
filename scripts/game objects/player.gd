@@ -13,6 +13,8 @@ const JUMP_HEIGHT := 24.0
 var jumping := false
 var deltaHeight := 0.0
 var checkpoint: Checkpoint = null
+var active := true
+var in_area_trigger: Array[AreaTrigger] = []
 
 func _physics_process(delta: float) -> void:
 	handleJump()
@@ -25,12 +27,14 @@ func _physics_process(delta: float) -> void:
 	deltaHeight += velocity.y
 
 func handleJump() -> void:
-	jumping = Input.is_action_pressed(action("jump"))
+	jumping = active and Input.is_action_pressed(action("jump"))
 	if jumping and is_on_floor():
 		velocity.y = calculateJumpVelocity()
 
 func handleMove(delta: float) -> void:
 	var direction := Input.get_axis(action("left"), action("right"))
+	if not active:
+		direction = 0
 	if direction:
 		if direction * velocity.x < 0:
 			if is_on_floor():
@@ -61,3 +65,21 @@ func set_checkpoint(cp: Checkpoint) -> void:
 	if checkpoint != null:
 		checkpoint.deactivate()
 	checkpoint = cp
+
+func set_active(player: int) -> bool:
+	if not active and player == player_number:
+		for area in in_area_trigger:
+			area.increment()
+	elif active and player != player_number:
+		for area in in_area_trigger:
+			area.decrement()
+	active = player == player_number
+	return active
+
+func add_to_area_list(area: AreaTrigger) -> bool:
+	in_area_trigger.append(area)
+	return active
+
+func remove_from_area_list(area: AreaTrigger) -> bool:
+	in_area_trigger.erase(area)
+	return active
