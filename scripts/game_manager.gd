@@ -45,17 +45,17 @@ func _ready() -> void:
 	number_of_players = goals_array.size()
 	lives = players_array.size() * LIVES_PER_PLAYER
 	level_ui.update_lives(lives)
-	for player in players_array:
-		if player.set_active(currentPlayer):
-			camera_points.append(player)
-	updateScreen(true)
 	for node in triggers_array:
 		if node is Trigger:
 			node.activate(0)
 	if inputMappings.controlMode != inputMappings.modes.MULTIPLAYER:
-		for node in players_array:
-			if node is Player:
-				node.set_active(currentPlayer)
+		for player in players_array:
+			if player.set_active(currentPlayer):
+				camera_points.append(player)
+	else:
+		for player in players_array:
+			camera_points.append(player)
+	updateScreen(true)
 	
 	if tilemaps:
 		place_tile_particles()
