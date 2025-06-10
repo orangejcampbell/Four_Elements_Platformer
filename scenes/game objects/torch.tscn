@@ -20,6 +20,8 @@ color = Color(1, 0.55, 0.1, 1)
 collision_mode = 2
 
 [node name="Torch" type="Area2D"]
+light_mask = 2
+visibility_layer = 2
 collision_layer = 64
 collision_mask = 2
 script = ExtResource("1_3qcqv")
@@ -32,8 +34,8 @@ texture = ExtResource("2_hpp2f")
 hframes = 2
 
 [node name="Embers" type="GPUParticles2D" parent="."]
-light_mask = 3
-z_index = -1
+light_mask = 2
+visibility_layer = 2
 amount = 5
 lifetime = 10.0
 randomness = 0.5

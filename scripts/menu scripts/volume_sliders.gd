@@ -8,7 +8,7 @@ extends Control
 
 var volume_changed := false
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready():
 	master_volume.set_value_no_signal(MenuGlobal.master_sound_volume)
 	music_volume.set_value_no_signal(MenuGlobal.music_volume)
