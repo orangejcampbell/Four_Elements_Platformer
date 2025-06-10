@@ -28,13 +28,14 @@ size = Vector2(176, 184)
 
 [node name="Level 2" type="Node2D"]
 
-[node name="GameManager" type="Node" parent="."]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("tilemaps")]
 unique_name_in_owner = true
 script = ExtResource("1_j2425")
 camera_top_edge_coord = -296.0
 camera_bottom_edge_coord = -48.0
 camera_left_edge_coord = 64.0
 camera_right_edge_coord = 520.0
+tilemaps = [NodePath("../Level Tilemap"), NodePath("../Movement Gate/Right Side Gate"), NodePath("../Movement Gate/Left Side Gate")]
 
 [node name="Players" type="Node" parent="."]
 unique_name_in_owner = true
@@ -120,7 +121,7 @@ tile_set = ExtResource("6_r88tb")
 [node name="Logic Gate Trigger" parent="Movement Gate" instance=ExtResource("7_3p04p")]
 
 [node name="Left Trigger" parent="Movement Gate/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("8_qsp8v")]
-offset = Vector2(-40, 0)
+offset = Vector2(-41, 0)
 moveTime = 3.0
 target = NodePath("../../Left Side Gate")
 
@@ -134,7 +135,7 @@ end_of_sound = 4.0
 looping = true
 
 [node name="Right Trigger" parent="Movement Gate/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("8_qsp8v")]
-offset = Vector2(40, 0)
+offset = Vector2(41, 0)
 moveTime = 3.0
 target = NodePath("../../Right Side Gate")
 

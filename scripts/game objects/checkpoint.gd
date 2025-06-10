@@ -13,7 +13,6 @@ func deactivate() -> void:
 	active = false
 
 
-
 func _on_body_entered(body: Node2D) -> void:
 	if active:
 		return
@@ -30,6 +29,10 @@ func _on_body_entered(body: Node2D) -> void:
 		4:
 			if body is not Player4:
 				return
+			# GameManager preloads particles once so that it don't lag
+			var fire_flare: GPUParticles2D = %GameManager.fire_flare_particles.instantiate()
+			self.add_child(fire_flare)
+			
 	active = true
 	sprite.frame += 1
 	body.set_checkpoint(self)

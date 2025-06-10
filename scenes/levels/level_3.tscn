@@ -23,13 +23,14 @@ size = Vector2(232, 240)
 
 [node name="Level 3" type="Node2D"]
 
-[node name="GameManager" type="Node" parent="."]
+[node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("tilemaps")]
 unique_name_in_owner = true
 script = ExtResource("1_fkk1g")
 camera_top_edge_coord = -200.0
 camera_bottom_edge_coord = 80.0
 camera_left_edge_coord = -16.0
 camera_right_edge_coord = 560.0
+tilemaps = [NodePath("../LevelTilemap")]
 
 [node name="Move Trigger" parent="GameManager" node_paths=PackedStringArray("target") instance=ExtResource("2_pimnq")]
 offset = Vector2(128, 0)
