@@ -115,19 +115,35 @@ func player_left_goal() -> void:
 
 func _process(delta: float) -> void:
 	updateScreen(delta)
+	#print("{0} fps".format([1/delta]))
 	
 	var changingPlayer := false
 	if Input.is_action_just_pressed("p1 hot swap"):
 		currentPlayer = 1
 		changingPlayer = true
 	if Input.is_action_just_pressed("p2 hot swap"):
-		currentPlayer = 2
+		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
+			currentPlayer += 1
+			if currentPlayer == 5:
+				currentPlayer = 1
+		else:
+			currentPlayer = 2
 		changingPlayer = true
 	if Input.is_action_just_pressed("p3 hot swap"):
-		currentPlayer = 3
+		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
+			currentPlayer += 2
+			if currentPlayer >= 5:
+				currentPlayer -= 4
+		else:
+			currentPlayer = 3
 		changingPlayer = true
 	if Input.is_action_just_pressed("p4 hot swap"):
-		currentPlayer = 4
+		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
+			currentPlayer -= 1
+			if currentPlayer == 0:
+				currentPlayer = 4
+		else:
+			currentPlayer = 4
 		changingPlayer = true
 	if changingPlayer:
 		for player in players_node.get_children():
