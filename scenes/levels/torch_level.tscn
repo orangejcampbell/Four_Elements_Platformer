@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://bhimnrh6d6i66"]
+[gd_scene load_steps=20 format=4 uid="uid://bhimnrh6d6i66"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j1lob"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="1_jpoor"]
@@ -14,9 +14,13 @@
 [ext_resource type="PackedScene" uid="uid://cwrqrn8hxvaip" path="res://scenes/game objects/cloud_pickup.tscn" id="7_viimk"]
 [ext_resource type="PackedScene" uid="uid://bwat2evo6x156" path="res://scenes/game objects/torch.tscn" id="8_boiid"]
 [ext_resource type="AudioStream" uid="uid://divhi6wjdfk4u" path="res://assets/sounds/stone_sliding_sfx.mp3" id="8_q3hx3"]
+[ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="8_rf2mi"]
 [ext_resource type="PackedScene" uid="uid://ct34qofphm0xj" path="res://scenes/game objects/pressure_plate.tscn" id="10_dxet7"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="10_q3hx3"]
 [ext_resource type="PackedScene" uid="uid://c2cvfgrjbb7j" path="res://scenes/game objects/checkpoint.tscn" id="17_q3hx3"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dor4x"]
+distance = 681.0
 
 [node name="TorchLevel" type="Node2D"]
 
@@ -92,6 +96,14 @@ target = NodePath("../../../../MoveWater/BottomWater")
 forward_num = 1
 backward_num = 0
 
+[node name="Camera Include Trigger" parent="Logic/Torches/WaterTorch/Move Trigger" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="Logic/Torches/WaterTorch/Move Trigger/Camera Include Trigger"]
+position = Vector2(192, 8)
+
+[node name="Node2D2" type="Node2D" parent="Logic/Torches/WaterTorch/Move Trigger/Camera Include Trigger"]
+position = Vector2(320, -24)
+
 [node name="Pressure Plate" parent="Logic" instance=ExtResource("10_dxet7")]
 position = Vector2(336, -122)
 
@@ -113,6 +125,58 @@ sound_effect = ExtResource("8_q3hx3")
 sound_offset = 0.1
 end_of_sound = 4.0
 looping = true
+
+[node name="Camera Include Trigger" parent="Logic/Pressure Plate/Move Trigger2" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="Logic/Pressure Plate/Move Trigger2/Camera Include Trigger"]
+position = Vector2(192, -280)
+
+[node name="Node2D2" type="Node2D" parent="Logic/Pressure Plate/Move Trigger2/Camera Include Trigger"]
+position = Vector2(264, -232)
+
+[node name="Multiplayer Check" type="Node" parent="Logic"]
+
+[node name="Area Trigger" parent="Logic/Multiplayer Check" instance=ExtResource("8_rf2mi")]
+player_number = 1
+active_player_only = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Logic/Multiplayer Check/Area Trigger"]
+shape = SubResource("WorldBoundaryShape2D_dor4x")
+
+[node name="Redirect Trigger" parent="Logic/Multiplayer Check/Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("../../Logic Gate Trigger")
+
+[node name="Redirect Trigger2" parent="Logic/Multiplayer Check/Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("../../Logic Gate Trigger")
+in_num = 1
+out_num = 1
+
+[node name="Area Trigger2" parent="Logic/Multiplayer Check" instance=ExtResource("8_rf2mi")]
+player_number = 2
+active_player_only = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Logic/Multiplayer Check/Area Trigger2"]
+shape = SubResource("WorldBoundaryShape2D_dor4x")
+
+[node name="Redirect Trigger" parent="Logic/Multiplayer Check/Area Trigger2" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("../../Logic Gate Trigger")
+out_num = 2
+
+[node name="Redirect Trigger2" parent="Logic/Multiplayer Check/Area Trigger2" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("../../Logic Gate Trigger")
+in_num = 1
+out_num = 3
+
+[node name="Logic Gate Trigger" parent="Logic/Multiplayer Check" instance=ExtResource("1_jpoor")]
+
+[node name="Redirect Trigger" parent="Logic/Multiplayer Check/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("../../../../GameManager/Move Trigger4/Logic Gate Trigger/Logic Gate Trigger")
+out_num = 2
+
+[node name="Redirect Trigger2" parent="Logic/Multiplayer Check/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("../../../../GameManager/Move Trigger4/Logic Gate Trigger/Logic Gate Trigger")
+in_num = 1
+out_num = 3
 
 [node name="GameManager" type="Node" parent="." node_paths=PackedStringArray("tilemaps")]
 unique_name_in_owner = true
@@ -152,12 +216,15 @@ sound_offset = 0.1
 end_of_sound = 4.0
 looping = true
 
-[node name="Camera Include Trigger" parent="GameManager" instance=ExtResource("10_q3hx3")]
+[node name="Logic Gate Trigger" parent="GameManager/Move Trigger4/Logic Gate Trigger" instance=ExtResource("1_jpoor")]
+logic_operator = 1
 
-[node name="Node2D" type="Node2D" parent="GameManager/Camera Include Trigger"]
+[node name="Camera Include Trigger" parent="GameManager/Move Trigger4/Logic Gate Trigger/Logic Gate Trigger" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="GameManager/Move Trigger4/Logic Gate Trigger/Logic Gate Trigger/Camera Include Trigger"]
 position = Vector2(112, 16)
 
-[node name="Node2D2" type="Node2D" parent="GameManager/Camera Include Trigger"]
+[node name="Node2D2" type="Node2D" parent="GameManager/Move Trigger4/Logic Gate Trigger/Logic Gate Trigger/Camera Include Trigger"]
 position = Vector2(528, -400)
 
 [node name="Players" type="Node" parent="."]
