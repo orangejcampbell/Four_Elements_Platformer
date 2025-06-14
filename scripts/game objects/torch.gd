@@ -7,6 +7,10 @@ var triggers: Array[Trigger]
 # Particles:
 @onready var embers := $Embers
 
+# Lights:
+@onready var main_light := $MainLight
+@onready var tile_light := $TileLight  #This only lights up floor tiles
+
 
 func _ready() -> void:
 	embers.preprocess = randf_range(0.0, 2.5)
@@ -15,6 +19,8 @@ func _ready() -> void:
 			triggers.append(node)
 	if not lit:
 		embers.emitting = false
+		main_light.enabled = false
+		tile_light.enabled = false
 		sprite_frames.frame = 1
 
 func _on_body_entered(body: Node2D) -> void:
@@ -24,6 +30,8 @@ func _on_body_entered(body: Node2D) -> void:
 				trigger.activate(1)
 			lit = false
 			embers.emitting = false
+			main_light.enabled = false
+			tile_light.enabled = false
 			sprite_frames.frame = 1
 			
 			# Smoke Particles
@@ -36,6 +44,8 @@ func _on_body_entered(body: Node2D) -> void:
 		lit = true
 		sprite_frames.frame = 0
 		embers.emitting = true
+		main_light.enabled = true
+		tile_light.enabled = true
 		
 		# GameManager preloads particles once so that it don't lag
 		var fire_flare: OneShotParticles = %GameManager.fire_flare_particles.instantiate()
