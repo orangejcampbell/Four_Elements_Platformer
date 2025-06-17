@@ -51,7 +51,7 @@ tile_set = ExtResource("1_2k0jb")
 
 [node name="Polygon2D" type="Polygon2D" parent="BackgroundTiles"]
 light_mask = 3
-position = Vector2(410, 170)
+position = Vector2(410, 169)
 color = Color(0.52, 0.52, 0.52, 0.521569)
 polygon = PackedVector2Array(318, -217, 318, -137, 166, -137, 166, -217)
 
@@ -61,7 +61,7 @@ tile_map_data = PackedByteArray("AAAAAAQAAQABAAEAAAABAAQAAQADAAEAAAACAAQAAQADAAE
 tile_set = ExtResource("1_2k0jb")
 
 [node name="Torch" parent="." instance=ExtResource("2_krt52")]
-position = Vector2(468, -20)
+position = Vector2(468, -21)
 lit = true
 
 [node name="Torch2" parent="." instance=ExtResource("2_krt52")]

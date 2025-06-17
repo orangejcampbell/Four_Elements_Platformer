@@ -23,9 +23,9 @@ var pause_menu: CanvasLayer = preload("res://scenes/pause_menu.tscn").instantiat
 var beat_level_menu: CanvasLayer = preload("res://scenes/beat_level_menu.tscn").instantiate()
 var transition := preload("res://scenes/transition.tscn").instantiate()
 var level_ui := preload("res://scenes/level_ui.tscn").instantiate()
-var water_drip_particles := preload("res://scenes/particles/water_drips.tscn")
-var fire_flare_particles := preload("res://scenes/particles/lit_particles.tscn")
-var smoke_flare_particles := preload("res://scenes/particles/smoke.tscn")
+var water_drip_particles := preload("res://scenes/particles/water_drips.tscn").instantiate()
+var fire_flare_particles := preload("res://scenes/particles/lit_particles.tscn").instantiate()
+var smoke_flare_particles := preload("res://scenes/particles/smoke.tscn").instantiate()
 var number_of_players: int
 var camera_points: Array[Node2D]
 var cameraZoom: float
@@ -86,7 +86,7 @@ func place_tile_particles():
 		for atlas_id in [Vector2i(9, 1), Vector2i(11, 1), Vector2i(9, 3), Vector2i(11, 3), Vector2i(13, 3)]:
 			for water_tile in tile_layer.get_used_cells_by_id(-1, atlas_id):
 				if validate_water_tile(water_tile, tile_layer):
-					var water_particle: GPUParticles2D = water_drip_particles.instantiate()
+					var water_particle: GPUParticles2D = water_drip_particles.duplicate()
 					water_particle.preprocess = randf_range(0.0, 15.0)
 					tile_layer.add_child(water_particle)
 					water_particle.position = tile_layer.map_to_local(water_tile)

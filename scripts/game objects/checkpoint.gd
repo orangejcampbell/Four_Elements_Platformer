@@ -30,7 +30,7 @@ func _on_body_entered(body: Node2D) -> void:
 			if body is not Player4:
 				return
 			# GameManager preloads particles once so that it don't lag
-			var fire_flare: GPUParticles2D = %GameManager.fire_flare_particles.instantiate()
+			var fire_flare: GPUParticles2D = %GameManager.fire_flare_particles.duplicate()
 			self.add_child(fire_flare)
 			
 	active = true

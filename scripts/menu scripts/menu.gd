@@ -57,7 +57,8 @@ func _ready():
 		if right_menu_scroll.visible and menu_index == level_select_pages.size() - 1:
 			set_right_scroll_button_visibility(false)
 		MenuGlobal.from_pause_menu = false
-		transition.transition(1)
+		
+		await transition.transition(1)
 		
 		grab_level_select_focus()
 	else:
