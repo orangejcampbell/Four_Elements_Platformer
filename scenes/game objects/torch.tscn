@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://bwat2evo6x156"]
+[gd_scene load_steps=7 format=3 uid="uid://bwat2evo6x156"]
 
 [ext_resource type="Script" uid="uid://dx8guvlsjyg0w" path="res://scripts/game objects/torch.gd" id="1_3qcqv"]
 [ext_resource type="Texture2D" uid="uid://ds58d2votd0ht" path="res://assets/sprites/torch.png" id="2_hpp2f"]
@@ -16,10 +16,22 @@ direction = Vector3(0, -1, 0)
 initial_velocity_min = 20.0
 initial_velocity_max = 50.0
 gravity = Vector3(0, 77, 0)
-color = Color(1, 0.55, 0.1, 1)
+color = Color(1, 0.5, 0, 1)
 collision_mode = 2
 
+[sub_resource type="Gradient" id="Gradient_2k0jb"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.0555556, 0.25817, 0.542484, 0.787582)
+colors = PackedColorArray(1, 1, 1, 1, 0.826324, 0.826324, 0.826324, 1, 0.544411, 0.544411, 0.544411, 1, 0.21463, 0.21463, 0.21463, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hpp2f"]
+gradient = SubResource("Gradient_2k0jb")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Torch" type="Area2D"]
+light_mask = 2
+visibility_layer = 2
 collision_layer = 64
 collision_mask = 2
 script = ExtResource("1_3qcqv")
@@ -32,11 +44,37 @@ texture = ExtResource("2_hpp2f")
 hframes = 2
 
 [node name="Embers" type="GPUParticles2D" parent="."]
-light_mask = 3
-z_index = -1
+light_mask = 0
+visibility_layer = 2
 amount = 5
 lifetime = 10.0
 randomness = 0.5
+collision_base_size = 0.1
 process_material = SubResource("ParticleProcessMaterial_hpp2f")
+
+[node name="MainLight" type="PointLight2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(2.80481, 2.80481)
+color = Color(0.983104, 0.563915, 0.16119, 1)
+energy = 1.1
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_filter_smooth = 1.0
+texture = SubResource("GradientTexture2D_hpp2f")
+offset = Vector2(0.5, 0.5)
+
+[node name="TileLight" type="PointLight2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.830404, 0.82717)
+color = Color(0.92, 0.598, 0.368, 1)
+range_z_min = -2
+range_z_max = 1
+range_item_cull_mask = 4
+shadow_color = Color(1, 0, 0.0166664, 0)
+shadow_item_cull_mask = 0
+texture = SubResource("GradientTexture2D_hpp2f")
+offset = Vector2(0.5, 0.5)
+texture_scale = 1.2
+metadata/_edit_lock_ = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
