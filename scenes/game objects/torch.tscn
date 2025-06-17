@@ -44,8 +44,10 @@ texture = ExtResource("2_hpp2f")
 hframes = 2
 
 [node name="Embers" type="GPUParticles2D" parent="."]
+visible = false
 light_mask = 0
 visibility_layer = 2
+emitting = false
 amount = 5
 lifetime = 10.0
 randomness = 0.5
