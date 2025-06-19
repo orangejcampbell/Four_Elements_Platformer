@@ -5,12 +5,17 @@ extends CanvasLayer
 @onready var sfx := $AudioStreamPlayer
 @onready var player_indicator := $"Player Indicator"
 @onready var player_labels := [$"Player Indicator/p1 label", $"Player Indicator/p2 label", $"Player Indicator/p3 label", $"Player Indicator/p4 label"]
+@onready var fps_label := $FpsLabel
 
 func update_lives(amount: int) -> void:
 	label.text = ": " + str(amount)
 
 func _ready():
 	gg_menu.hide()
+
+
+func _process(delta: float) -> void:
+	fps_label.set_text("{0} fps".format([int(1/delta)]))
 
 
 func reveal_gg_screen() -> void:
