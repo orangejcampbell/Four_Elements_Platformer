@@ -72,11 +72,11 @@ position = Vector2(468, -149)
 player_number = 1
 
 [node name="Goal 3" parent="Goals" instance=ExtResource("8_s8va5")]
-position = Vector2(428, -181)
+position = Vector2(428, -149)
 player_number = 3
 
 [node name="Goal 4" parent="Goals" instance=ExtResource("8_s8va5")]
-position = Vector2(428, -149)
+position = Vector2(428, -181)
 player_number = 4
 
 [node name="Camera" type="Node" parent="."]
