@@ -52,9 +52,11 @@ func _ready() -> void:
 		for player in players_array:
 			if player.set_active(currentPlayer):
 				camera_points.append(player)
+		level_ui.update_player_indicator(1)
 	else:
 		for player in players_array:
 			camera_points.append(player)
+		level_ui.update_player_indicator(0)
 	updateScreen(true)
 	
 	if tilemaps:
@@ -152,6 +154,7 @@ func _process(delta: float) -> void:
 					camera_points.erase(player)
 				elif player not in camera_points:
 					camera_points.append(player)
+		level_ui.update_player_indicator(currentPlayer)
 	
 	if reload:
 		reload = false
