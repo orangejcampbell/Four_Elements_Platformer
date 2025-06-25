@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dwxj4q7oicpik"
+path="res://.godot/imported/You did something right.ogg-71d1e383a798f1d2acb463bc03493271.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/You did something right.ogg"
+dest_files=["res://.godot/imported/You did something right.ogg-71d1e383a798f1d2acb463bc03493271.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
