@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsoa37dwbwmey"]
+
+[ext_resource type="PackedScene" uid="uid://da12emfprtf33" path="res://scenes/triggers/trigger.tscn" id="1_nysuo"]
+[ext_resource type="Script" uid="uid://cu46xptm5mctt" path="res://scripts/triggers/star_trigger.gd" id="2_pdb35"]
+
+[node name="Star Trigger" instance=ExtResource("1_nysuo")]
+script = ExtResource("2_pdb35")
+star_number = 0
+amount = 1
+increment_num = 0
+decrement_num = 1

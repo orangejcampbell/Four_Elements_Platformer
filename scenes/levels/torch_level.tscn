@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://bhimnrh6d6i66"]
+[gd_scene load_steps=22 format=4 uid="uid://bhimnrh6d6i66"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j1lob"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="1_jpoor"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="2_ds6w1"]
 [ext_resource type="PackedScene" uid="uid://dt24rnv36tlgq" path="res://scenes/game objects/player_2.tscn" id="3_boiid"]
 [ext_resource type="PackedScene" uid="uid://443iq5qovla5" path="res://scenes/triggers/move_trigger.tscn" id="3_kr76e"]
+[ext_resource type="PackedScene" uid="uid://bsoa37dwbwmey" path="res://scenes/triggers/star_trigger.tscn" id="4_dor4x"]
 [ext_resource type="PackedScene" uid="uid://u2eo5jjed5nn" path="res://scenes/game objects/player_3.tscn" id="4_viimk"]
 [ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_dxet7"]
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="6_kr76e"]
@@ -21,6 +22,9 @@
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dor4x"]
 distance = 681.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dor4x"]
+size = Vector2(4, 4)
 
 [node name="TorchLevel" type="Node2D"]
 
@@ -65,6 +69,8 @@ position = Vector2(396, -36)
 [node name="Redirect Trigger" parent="Logic/Torches/Torch" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
 target = NodePath("../../LogicGates/Logic Gate Trigger")
 
+[node name="Star Trigger" parent="Logic/Torches/Torch" instance=ExtResource("4_dor4x")]
+
 [node name="Torch2" parent="Logic/Torches" instance=ExtResource("8_boiid")]
 position = Vector2(232, -264)
 
@@ -72,11 +78,15 @@ position = Vector2(232, -264)
 target = NodePath("../../LogicGates/Logic Gate Trigger")
 out_num = 2
 
+[node name="Star Trigger" parent="Logic/Torches/Torch2" instance=ExtResource("4_dor4x")]
+
 [node name="Torch3" parent="Logic/Torches" instance=ExtResource("8_boiid")]
 position = Vector2(228, -100)
 
 [node name="Redirect Trigger" parent="Logic/Torches/Torch3" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
 target = NodePath("../../LogicGates/Logic Gate Trigger2")
+
+[node name="Star Trigger" parent="Logic/Torches/Torch3" instance=ExtResource("4_dor4x")]
 
 [node name="Torch4" parent="Logic/Torches" instance=ExtResource("8_boiid")]
 position = Vector2(376, -280)
@@ -84,6 +94,8 @@ position = Vector2(376, -280)
 [node name="Redirect Trigger" parent="Logic/Torches/Torch4" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
 target = NodePath("../../LogicGates/Logic Gate Trigger2")
 out_num = 2
+
+[node name="Star Trigger" parent="Logic/Torches/Torch4" instance=ExtResource("4_dor4x")]
 
 [node name="WaterTorch" parent="Logic/Torches" instance=ExtResource("8_boiid")]
 position = Vector2(440, -376)
@@ -103,6 +115,8 @@ position = Vector2(192, 8)
 
 [node name="Node2D2" type="Node2D" parent="Logic/Torches/WaterTorch/Move Trigger/Camera Include Trigger"]
 position = Vector2(320, -24)
+
+[node name="Star Trigger" parent="Logic/Torches/WaterTorch" instance=ExtResource("4_dor4x")]
 
 [node name="Pressure Plate" parent="Logic" instance=ExtResource("10_dxet7")]
 position = Vector2(336, -122)
@@ -186,6 +200,8 @@ camera_bottom_edge_coord = 200.0
 camera_left_edge_coord = -72.0
 camera_right_edge_coord = 712.0
 tilemaps = [NodePath("../LevelTilemap"), NodePath("../MoveWater/BottomWater")]
+star_2_requirement = 5
+star_3_under = true
 
 [node name="Move Trigger" parent="GameManager" node_paths=PackedStringArray("target") instance=ExtResource("3_kr76e")]
 offset = Vector2(-64, 0)
@@ -227,6 +243,8 @@ position = Vector2(112, 16)
 [node name="Node2D2" type="Node2D" parent="GameManager/Move Trigger4/Logic Gate Trigger/Logic Gate Trigger/Camera Include Trigger"]
 position = Vector2(528, -400)
 
+[node name="Star Trigger" parent="GameManager" instance=ExtResource("4_dor4x")]
+
 [node name="Players" type="Node" parent="."]
 unique_name_in_owner = true
 
@@ -255,6 +273,17 @@ position = Vector2(500, -140)
 
 [node name="Cloud Pickup2" parent="CloudPickups" instance=ExtResource("7_viimk")]
 position = Vector2(484, -52)
+
+[node name="Area Trigger" parent="CloudPickups" instance=ExtResource("8_rf2mi")]
+player_number = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CloudPickups/Area Trigger"]
+position = Vector2(500, -140)
+shape = SubResource("RectangleShape2D_dor4x")
+
+[node name="Star Trigger" parent="CloudPickups/Area Trigger" instance=ExtResource("4_dor4x")]
+star_number = 1
+decrement_num = -1
 
 [node name="Goals" type="Node" parent="."]
 unique_name_in_owner = true

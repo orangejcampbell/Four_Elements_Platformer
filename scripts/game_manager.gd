@@ -8,6 +8,10 @@ const LIVES_PER_PLAYER := 5
 @export var camera_right_edge_coord: float
 ## Provide tilemaps that you want water and fire particles to appear on
 @export var tilemaps: Array[TileMapLayer]
+@export var star_2_requirement := 1
+@export var star_2_under := false
+@export var star_3_requirement := 1
+@export var star_3_under := false
 @onready var players_node := %"Players"
 @onready var goals_node := %"Goals"
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
@@ -33,6 +37,8 @@ var defaultCameraZoom := 240.0
 var reload := false
 var goal_reached := 0
 var lives: int
+var star2 := 0
+var star3 := 0
 
 func _ready() -> void:
 	self.add_child(level_ui)
@@ -108,6 +114,14 @@ func player_reached_goal() -> void:
 		print("Yay! Everyone reached the goal!")
 		self.remove_child(pause_menu)
 		MenuGlobal.level_beat()
+		if star_2_under:
+			beat_level_menu.update_star_status(StarTrigger.stars.SECOND, star2, star_2_requirement, star2 < star_2_requirement)
+		else:
+			beat_level_menu.update_star_status(StarTrigger.stars.SECOND, star2, star_2_requirement, star2 >= star_2_requirement)
+		if star_3_under:
+			beat_level_menu.update_star_status(StarTrigger.stars.THIRD, star3, star_3_requirement, star3 < star_3_requirement)
+		else:
+			beat_level_menu.update_star_status(StarTrigger.stars.THIRD, star3, star_3_requirement, star3 >= star_3_requirement)
 		# NOTE - following pauses game:
 		beat_level_menu.reveal()
 		#reload = true
@@ -303,3 +317,9 @@ func camera_edge(coord: float, edge: int, lock := true) -> void:
 				camera_right_borders.erase(coord)
 				if camera_right_borders.max() > camera_edges[3]:
 					camera_edges[3] = camera_right_borders.max()
+
+func update_star(star: StarTrigger.stars, increment: int) -> void:
+	if star == StarTrigger.stars.SECOND:
+		star2 += increment
+	else:
+		star3 += increment
