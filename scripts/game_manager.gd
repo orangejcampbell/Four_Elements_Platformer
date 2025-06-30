@@ -133,42 +133,32 @@ func _process(delta: float) -> void:
 	updateScreen(delta)
 	#print("{0} fps".format([1/delta]))
 	
-	var changingPlayer := false
+	var changingPlayer: int = level_ui.fetch_player()
 	if Input.is_action_just_pressed("p1 hot swap"):
-		currentPlayer = 1
-		changingPlayer = true
+		changingPlayer = 1
 	if Input.is_action_just_pressed("p2 hot swap"):
 		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
-			currentPlayer += 1
-			if currentPlayer == 5:
-				currentPlayer = 1
+			changingPlayer = currentPlayer + 1
+			if changingPlayer == 5:
+				changingPlayer = 1
 		else:
-			currentPlayer = 2
-		changingPlayer = true
+			changingPlayer = 2
 	if Input.is_action_just_pressed("p3 hot swap"):
 		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
-			currentPlayer += 2
-			if currentPlayer >= 5:
-				currentPlayer -= 4
+			changingPlayer = currentPlayer + 2
+			if changingPlayer >= 5:
+				changingPlayer -= 4
 		else:
-			currentPlayer = 3
-		changingPlayer = true
+			changingPlayer = 3
 	if Input.is_action_just_pressed("p4 hot swap"):
 		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
-			currentPlayer -= 1
-			if currentPlayer == 0:
-				currentPlayer = 4
+			changingPlayer = currentPlayer - 1
+			if changingPlayer == 0:
+				changingPlayer = 4
 		else:
-			currentPlayer = 4
-		changingPlayer = true
+			changingPlayer = 4
 	if changingPlayer:
-		for player in players_node.get_children():
-			if player is Player:
-				if not player.set_active(currentPlayer):
-					camera_points.erase(player)
-				elif player not in camera_points:
-					camera_points.append(player)
-		level_ui.update_player_indicator(currentPlayer)
+		updatePlayer(changingPlayer)
 	
 	if reload:
 		reload = false
@@ -176,6 +166,16 @@ func _process(delta: float) -> void:
 		await transition.transition(0, 0.5)
 		get_tree().paused = false
 		get_tree().call_deferred("reload_current_scene")
+
+func updatePlayer(player: int) -> void:
+	currentPlayer = player
+	for p in players_node.get_children():
+		if p is Player:
+			if not p.set_active(currentPlayer):
+				camera_points.erase(p)
+			elif p not in camera_points:
+				camera_points.append(p)
+	level_ui.update_player_indicator(currentPlayer)
 
 
 func updateScreen(delta := 0.0) -> void:

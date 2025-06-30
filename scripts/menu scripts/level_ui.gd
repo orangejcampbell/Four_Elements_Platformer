@@ -6,16 +6,26 @@ extends CanvasLayer
 @onready var player_indicator := $"Player Indicator"
 @onready var player_labels := [$"Player Indicator/p1 label", $"Player Indicator/p2 label", $"Player Indicator/p3 label", $"Player Indicator/p4 label"]
 @onready var fps_label := $FpsLabel
+var fps_seconds := 0.0
+var fps_frames := 0
+var player_change_to := 0
 
 func update_lives(amount: int) -> void:
 	label.text = ": " + str(amount)
 
 func _ready():
 	gg_menu.hide()
+	for l in player_labels:
+		l.set_focus_mode(Control.FocusMode.FOCUS_CLICK)
 
 
 func _process(delta: float) -> void:
-	fps_label.set_text("{0} fps".format([int(1/delta)]))
+	fps_frames += 1
+	fps_seconds += delta
+	if fps_seconds >= 1:
+		fps_label.set_text("{0} fps".format([fps_frames]))
+		fps_frames = 0
+		fps_seconds = 0
 
 
 func reveal_gg_screen() -> void:
@@ -33,3 +43,26 @@ func update_player_indicator(player: int):
 				player_labels[n].show()
 			else:
 				player_labels[n].hide()
+
+
+
+func _on_p1_button_pressed() -> void:
+	player_change_to = 1
+
+
+func _on_p2_button_pressed() -> void:
+	player_change_to = 2
+
+
+func _on_p3_button_pressed() -> void:
+	player_change_to = 3
+
+
+func _on_p4_button_pressed() -> void:
+	player_change_to = 4
+
+
+func fetch_player() -> int:
+	var temp := player_change_to
+	player_change_to = 0
+	return temp

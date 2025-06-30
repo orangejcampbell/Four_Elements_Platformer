@@ -155,4 +155,9 @@ text = "player 4"
 [node name="FpsLabel" type="Label" parent="."]
 offset_right = 40.0
 offset_bottom = 23.0
-text = "0 fps"
+text = "fps label"
+
+[connection signal="pressed" from="Player Indicator/p1 button" to="." method="_on_p1_button_pressed"]
+[connection signal="pressed" from="Player Indicator/p2 button" to="." method="_on_p2_button_pressed"]
+[connection signal="pressed" from="Player Indicator/p3 button" to="." method="_on_p3_button_pressed"]
+[connection signal="pressed" from="Player Indicator/p4 button" to="." method="_on_p4_button_pressed"]
