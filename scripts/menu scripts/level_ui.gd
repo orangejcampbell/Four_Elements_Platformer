@@ -4,7 +4,7 @@ extends CanvasLayer
 @onready var gg_menu := $GGMenu
 @onready var sfx := $AudioStreamPlayer
 @onready var player_indicator := $"Player Indicator"
-@onready var player_labels := [$"Player Indicator/p1 label", $"Player Indicator/p2 label", $"Player Indicator/p3 label", $"Player Indicator/p4 label"]
+@onready var player_buttons := [$"Player Indicator/p1 button", $"Player Indicator/p2 button", $"Player Indicator/p3 button", $"Player Indicator/p4 button"]
 @onready var fps_label := $FpsLabel
 var fps_seconds := 0.0
 var fps_frames := 0
@@ -15,8 +15,9 @@ func update_lives(amount: int) -> void:
 
 func _ready():
 	gg_menu.hide()
-	for l in player_labels:
+	for l in player_buttons:
 		l.set_focus_mode(Control.FocusMode.FOCUS_CLICK)
+	player_buttons[0].call_deferred("grab_focus")
 
 
 func _process(delta: float) -> void:
@@ -38,11 +39,7 @@ func update_player_indicator(player: int):
 		player_indicator.hide()
 	else:
 		player_indicator.show()
-		for n in range(4):
-			if player == n + 1:
-				player_labels[n].show()
-			else:
-				player_labels[n].hide()
+		player_buttons[player - 1].call_deferred("grab_focus")
 
 
 
