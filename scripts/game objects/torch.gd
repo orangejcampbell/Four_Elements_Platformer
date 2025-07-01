@@ -10,6 +10,7 @@ var triggers: Array[Trigger]
 # Lights:
 @onready var main_light := $MainLight
 @onready var tile_light := $TileLight  #This only lights up floor tiles
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 func _ready() -> void:
@@ -46,6 +47,7 @@ func _on_body_entered(body: Node2D) -> void:
 		#embers.emitting = true
 		main_light.enabled = true
 		tile_light.enabled = true
+		animation_player.play("light_startup")
 		
 		# GameManager preloads particles once so that it don't lag
 		var fire_flare: OneShotParticles = %GameManager.fire_flare_particles.duplicate()
