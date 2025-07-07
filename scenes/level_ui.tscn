@@ -75,14 +75,14 @@ bus = &"GameSFX"
 
 [node name="Player Indicator" type="Panel" parent="."]
 anchors_preset = -1
-anchor_left = 0.389
-anchor_top = 0.847
-anchor_right = 0.647
-anchor_bottom = 0.982
-offset_left = -0.880066
-offset_top = 0.239929
-offset_right = -0.23999
-offset_bottom = 0.439941
+anchor_left = 0.382
+anchor_top = 0.811
+anchor_right = 0.641
+anchor_bottom = 0.946
+offset_left = 0.559937
+offset_top = 0.119934
+offset_right = -0.720093
+offset_bottom = 0.319885
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -138,6 +138,13 @@ text = "player 4"
 offset_right = 40.0
 offset_bottom = 23.0
 text = "fps label"
+
+[node name="PauseButton" type="Button" parent="."]
+offset_left = 874.0
+offset_top = 11.0
+offset_right = 1072.0
+offset_bottom = 97.0
+text = "pause"
 
 [connection signal="pressed" from="Player Indicator/p1 button" to="." method="_on_p1_button_pressed"]
 [connection signal="pressed" from="Player Indicator/p2 button" to="." method="_on_p2_button_pressed"]

@@ -134,6 +134,10 @@ func _process(delta: float) -> void:
 	#print("{0} fps".format([1/delta]))
 	
 	var changingPlayer: int = level_ui.fetch_player()
+	if changingPlayer & 8:
+		changingPlayer -= 8
+		pause_menu.toggle_pause()
+	
 	if Input.is_action_just_pressed("p1 hot swap"):
 		changingPlayer = 1
 	if Input.is_action_just_pressed("p2 hot swap"):

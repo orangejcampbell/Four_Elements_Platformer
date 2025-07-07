@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var player_indicator := $"Player Indicator"
 @onready var player_buttons := [$"Player Indicator/p1 button", $"Player Indicator/p2 button", $"Player Indicator/p3 button", $"Player Indicator/p4 button"]
 @onready var fps_label := $FpsLabel
+@onready var pause_button := $PauseButton
 var fps_seconds := 0.0
 var fps_frames := 0
 var player_change_to := 0
@@ -62,4 +63,7 @@ func _on_p4_button_pressed() -> void:
 func fetch_player() -> int:
 	var temp := player_change_to
 	player_change_to = 0
+	if pause_button.is_pressed():
+		temp += 8
 	return temp
+	

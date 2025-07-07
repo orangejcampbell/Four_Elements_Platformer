@@ -22,14 +22,17 @@ func _ready():
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Escape"):
-		if get_tree().paused == false:
-			get_tree().paused = true
-			self.show()
-			focus_block = true
-			continue_button.call_deferred("grab_focus")
-		else:
-			get_tree().paused = false
-			self.hide()
+		toggle_pause()
+		
+func toggle_pause() -> void:
+	if get_tree().paused == false:
+		get_tree().paused = true
+		self.show()
+		focus_block = true
+		continue_button.call_deferred("grab_focus")
+	else:
+		get_tree().paused = false
+		self.hide()
 
 
 func _prompt_modal(header: String, message: String, confirm_text: String = "Yes", cancel_text: String = "No") -> bool:
