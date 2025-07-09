@@ -169,7 +169,7 @@ func set_input_mappings() -> void:
 					InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton2)
 				if i.jumpButton3 != null:
 					InputMap.action_add_event("p" + str(n + 1) + " jump", i.jumpButton3)
-		inputMappings.modes.KEYBOARD:
+		inputMappings.modes.KEYBOARD, inputMappings.modes.CONTROLLER:
 			var i := inputMappings.inputMappings[inputMappings.playerInputMappings[0]]
 			var h := inputMappings.hotSwapMappings[inputMappings.playerInputMappings[0]]
 			InputMap.action_add_event("p1 left", i.leftButtons)
@@ -204,7 +204,8 @@ func set_input_mappings() -> void:
 				InputMap.action_add_event("p2 jump", i.jumpButton3)
 				InputMap.action_add_event("p3 jump", i.jumpButton3)
 				InputMap.action_add_event("p4 jump", i.jumpButton3)
-			InputMap.action_add_event("p1 hot swap", h.first1)
+			if inputMappings.controlMode == inputMappings.modes.KEYBOARD:
+				InputMap.action_add_event("p1 hot swap", h.first1)
 			InputMap.action_add_event("p2 hot swap", h.second1)
 			InputMap.action_add_event("p3 hot swap", h.third1)
 			InputMap.action_add_event("p4 hot swap", h.fourth1)
@@ -418,6 +419,11 @@ func _input(event: InputEvent) -> void:
 	
 	controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
 	control_set = -1
+	if inputMappings.controlMode != inputMappings.modes.MULTIPLAYER:
+		if inputMappings.inputMappings[inputMappings.playerInputMappings[0]].controller:
+			inputMappings.controlMode = inputMappings.modes.CONTROLLER
+		else:
+			inputMappings.controlMode = inputMappings.modes.KEYBOARD
 	get_viewport().set_input_as_handled()
 
 
@@ -455,6 +461,9 @@ func _on_mouse_hover() -> void:
 
 func _on_test_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		inputMappings.controlMode = inputMappings.modes.KEYBOARD
+		if inputMappings.inputMappings[inputMappings.playerInputMappings[0]].controller:
+			inputMappings.controlMode = inputMappings.modes.CONTROLLER
+		else:
+			inputMappings.controlMode = inputMappings.modes.KEYBOARD
 	else:
 		inputMappings.controlMode = inputMappings.modes.MULTIPLAYER

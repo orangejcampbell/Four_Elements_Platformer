@@ -4,6 +4,8 @@ extends CanvasLayer
 @onready var retry_level_button := $"BackgroundFade/Buttons/ButtonPanel/MarginContainer/BoxContainer/Retry Level Button"
 @onready var transition := $Transition
 @onready var timer := $"Timer"
+@onready var star_labels = [$"BackgroundFade/StarPanel/Panel/Star1Label", $"BackgroundFade/StarPanel/Panel/Star2Label", $"BackgroundFade/StarPanel/Panel/Star3Label"]
+@onready var star_req_labels = [$"BackgroundFade/StarPanel/Panel/Star1ReqLabel", $"BackgroundFade/StarPanel/Panel/Star2ReqLabel", $"BackgroundFade/StarPanel/Panel/Star3ReqLabel"]
 
 var focus_block: bool = false
 
@@ -69,3 +71,18 @@ func _on_timer_timeout() -> void:
 		next_level_button.call_deferred("grab_focus")
 	else:
 		retry_level_button.call_deferred("grab_focus")
+
+
+func update_star_status(star: StarTrigger.stars, amount: int, outOf: int, completed: bool) -> void:
+	if star == StarTrigger.stars.SECOND:
+		if completed:
+			star_labels[1].show()
+		else:
+			star_labels[1].hide()
+		star_req_labels[1].set_text("{0}/{1}".format([amount, outOf]))
+	else:
+		if completed:
+			star_labels[2].show()
+		else:
+			star_labels[2].hide()
+		star_req_labels[2].set_text("{0}/{1}".format([amount, outOf]))

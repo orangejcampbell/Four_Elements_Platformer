@@ -3,14 +3,67 @@ extends CanvasLayer
 @onready var label := %Label
 @onready var gg_menu := $GGMenu
 @onready var sfx := $AudioStreamPlayer
+@onready var player_indicator := $"Player Indicator"
+@onready var player_buttons := [$"Player Indicator/p1 button", $"Player Indicator/p2 button", $"Player Indicator/p3 button", $"Player Indicator/p4 button"]
+@onready var fps_label := $FpsLabel
+@onready var pause_button := $PauseButton
+var fps_seconds := 0.0
+var fps_frames := 0
+var player_change_to := 0
 
 func update_lives(amount: int) -> void:
 	label.text = ": " + str(amount)
 
 func _ready():
 	gg_menu.hide()
+	for l in player_buttons:
+		l.set_focus_mode(Control.FocusMode.FOCUS_CLICK)
+	player_buttons[0].call_deferred("grab_focus")
+
+
+func _process(delta: float) -> void:
+	fps_frames += 1
+	fps_seconds += delta
+	if fps_seconds >= 1:
+		fps_label.set_text("{0} fps".format([fps_frames]))
+		fps_frames = 0
+		fps_seconds = 0
 
 
 func reveal_gg_screen() -> void:
 	gg_menu.show()
 	sfx.play()
+
+
+func update_player_indicator(player: int):
+	if not player:
+		player_indicator.hide()
+	else:
+		player_indicator.show()
+		player_buttons[player - 1].call_deferred("grab_focus")
+
+
+
+func _on_p1_button_pressed() -> void:
+	player_change_to = 1
+
+
+func _on_p2_button_pressed() -> void:
+	player_change_to = 2
+
+
+func _on_p3_button_pressed() -> void:
+	player_change_to = 3
+
+
+func _on_p4_button_pressed() -> void:
+	player_change_to = 4
+
+
+func fetch_player() -> int:
+	var temp := player_change_to
+	player_change_to = 0
+	if pause_button.is_pressed():
+		temp += 8
+	return temp
+	

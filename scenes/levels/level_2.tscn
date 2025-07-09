@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://6ue2bkbgqm6v"]
+[gd_scene load_steps=21 format=4 uid="uid://6ue2bkbgqm6v"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j2425"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_l37oo"]
@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="12_r88tb"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="13_1yj8c"]
 [ext_resource type="AudioStream" uid="uid://divhi6wjdfk4u" path="res://assets/sounds/stone_sliding_sfx.mp3" id="13_v8d84"]
+[ext_resource type="AudioStream" uid="uid://dwxj4q7oicpik" path="res://assets/sounds/You did something right.ogg" id="15_v8d84"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ndlae"]
 size = Vector2(96, 72)
@@ -134,14 +135,31 @@ sound_offset = 0.1
 end_of_sound = 4.0
 looping = true
 
+[node name="Camera Include Trigger" parent="Movement Gate/Logic Gate Trigger/Left Trigger" instance=ExtResource("13_1yj8c")]
+
+[node name="Top Left" type="Node2D" parent="Movement Gate/Logic Gate Trigger/Left Trigger/Camera Include Trigger"]
+position = Vector2(256, -176)
+
+[node name="Bottom Right" type="Node2D" parent="Movement Gate/Logic Gate Trigger/Left Trigger/Camera Include Trigger"]
+position = Vector2(352, -120)
+
 [node name="Right Trigger" parent="Movement Gate/Logic Gate Trigger" node_paths=PackedStringArray("target") instance=ExtResource("8_qsp8v")]
 offset = Vector2(41, 0)
 moveTime = 3.0
 target = NodePath("../../Right Side Gate")
 
+[node name="Redirect Trigger" parent="Movement Gate/Logic Gate Trigger/Right Trigger" node_paths=PackedStringArray("target") instance=ExtResource("9_nt80m")]
+target = NodePath("Sound Effect Trigger")
+in_num = 1
+single_use = true
+
+[node name="Sound Effect Trigger" parent="Movement Gate/Logic Gate Trigger/Right Trigger/Redirect Trigger" instance=ExtResource("12_ndlae")]
+sound_effect = ExtResource("15_v8d84")
+
 [node name="Left Side Camera" type="Node" parent="."]
 
 [node name="Area Trigger" parent="Left Side Camera" instance=ExtResource("12_r88tb")]
+visible = false
 active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Left Side Camera/Area Trigger"]
@@ -157,6 +175,7 @@ in_num = 1
 out_num = 1
 
 [node name="Area Trigger2" parent="Left Side Camera" instance=ExtResource("12_r88tb")]
+visible = false
 player_number = 4
 active_player_only = true
 
@@ -178,13 +197,14 @@ logic_operator = 1
 
 [node name="Camera Include Trigger" parent="Left Side Camera/Logic Gate Trigger" instance=ExtResource("13_1yj8c")]
 
-[node name="Node2D" type="Node2D" parent="Left Side Camera/Logic Gate Trigger/Camera Include Trigger"]
+[node name="Bottom Left" type="Node2D" parent="Left Side Camera/Logic Gate Trigger/Camera Include Trigger"]
 position = Vector2(64, -72)
 
-[node name="Node2D2" type="Node2D" parent="Left Side Camera/Logic Gate Trigger/Camera Include Trigger"]
+[node name="Top Right" type="Node2D" parent="Left Side Camera/Logic Gate Trigger/Camera Include Trigger"]
 position = Vector2(256, -248)
 
 [node name="Right Side Camera" parent="." instance=ExtResource("12_r88tb")]
+visible = false
 player_number = 3
 active_player_only = true
 
@@ -194,10 +214,10 @@ shape = SubResource("RectangleShape2D_r88tb")
 
 [node name="Camera Include Trigger" parent="Right Side Camera" instance=ExtResource("13_1yj8c")]
 
-[node name="Node2D" type="Node2D" parent="Right Side Camera/Camera Include Trigger"]
+[node name="Bottom Left" type="Node2D" parent="Right Side Camera/Camera Include Trigger"]
 position = Vector2(352, -72)
 
-[node name="Node2D2" type="Node2D" parent="Right Side Camera/Camera Include Trigger"]
+[node name="Top Right" type="Node2D" parent="Right Side Camera/Camera Include Trigger"]
 position = Vector2(528, -256)
 
 [node name="Cloud Pickup" parent="." instance=ExtResource("12_brxtv")]

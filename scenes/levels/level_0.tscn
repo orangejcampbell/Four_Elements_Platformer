@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="16_0qejo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erlbe"]
-size = Vector2(496, 57)
+size = Vector2(496, 58)
 
 [node name="Level0" type="Node2D"]
 
@@ -155,7 +155,7 @@ position = Vector2(-49, -226)
 active_player_only = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger"]
-position = Vector2(321, 182.5)
+position = Vector2(321, 183)
 shape = SubResource("RectangleShape2D_erlbe")
 
 [node name="Redirect Trigger" parent="Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("16_0qejo")]

@@ -8,6 +8,10 @@ const LIVES_PER_PLAYER := 5
 @export var camera_right_edge_coord: float
 ## Provide tilemaps that you want water and fire particles to appear on
 @export var tilemaps: Array[TileMapLayer]
+@export var star_2_requirement := 1
+@export var star_2_under := false
+@export var star_3_requirement := 1
+@export var star_3_under := false
 @onready var players_node := %"Players"
 @onready var goals_node := %"Goals"
 @onready var screenSize := Vector2(ProjectSettings.get_setting("display/window/size/viewport_width"), ProjectSettings.get_setting("display/window/size/viewport_height"))
@@ -33,6 +37,8 @@ var defaultCameraZoom := 240.0
 var reload := false
 var goal_reached := 0
 var lives: int
+var star2 := 0
+var star3 := 0
 
 func _ready() -> void:
 	self.add_child(level_ui)
@@ -52,9 +58,11 @@ func _ready() -> void:
 		for player in players_array:
 			if player.set_active(currentPlayer):
 				camera_points.append(player)
+		level_ui.update_player_indicator(1)
 	else:
 		for player in players_array:
 			camera_points.append(player)
+		level_ui.update_player_indicator(0)
 	updateScreen(true)
 	
 	if tilemaps:
@@ -106,6 +114,14 @@ func player_reached_goal() -> void:
 		print("Yay! Everyone reached the goal!")
 		self.remove_child(pause_menu)
 		MenuGlobal.level_beat()
+		if star_2_under:
+			beat_level_menu.update_star_status(StarTrigger.stars.SECOND, star2, star_2_requirement, star2 < star_2_requirement)
+		else:
+			beat_level_menu.update_star_status(StarTrigger.stars.SECOND, star2, star_2_requirement, star2 >= star_2_requirement)
+		if star_3_under:
+			beat_level_menu.update_star_status(StarTrigger.stars.THIRD, star3, star_3_requirement, star3 < star_3_requirement)
+		else:
+			beat_level_menu.update_star_status(StarTrigger.stars.THIRD, star3, star_3_requirement, star3 >= star_3_requirement)
 		# NOTE - following pauses game:
 		beat_level_menu.reveal()
 		#reload = true
@@ -115,27 +131,38 @@ func player_left_goal() -> void:
 
 func _process(delta: float) -> void:
 	updateScreen(delta)
+	#print("{0} fps".format([1/delta]))
 	
-	var changingPlayer := false
+	var changingPlayer: int = level_ui.fetch_player()
+	if changingPlayer & 8:
+		changingPlayer -= 8
+		pause_menu.toggle_pause()
+	
 	if Input.is_action_just_pressed("p1 hot swap"):
-		currentPlayer = 1
-		changingPlayer = true
+		changingPlayer = 1
 	if Input.is_action_just_pressed("p2 hot swap"):
-		currentPlayer = 2
-		changingPlayer = true
+		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
+			changingPlayer = currentPlayer + 1
+			if changingPlayer == 5:
+				changingPlayer = 1
+		else:
+			changingPlayer = 2
 	if Input.is_action_just_pressed("p3 hot swap"):
-		currentPlayer = 3
-		changingPlayer = true
+		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
+			changingPlayer = currentPlayer + 2
+			if changingPlayer >= 5:
+				changingPlayer -= 4
+		else:
+			changingPlayer = 3
 	if Input.is_action_just_pressed("p4 hot swap"):
-		currentPlayer = 4
-		changingPlayer = true
+		if inputMappings.controlMode == inputMappings.modes.CONTROLLER:
+			changingPlayer = currentPlayer - 1
+			if changingPlayer == 0:
+				changingPlayer = 4
+		else:
+			changingPlayer = 4
 	if changingPlayer:
-		for player in players_node.get_children():
-			if player is Player:
-				if not player.set_active(currentPlayer):
-					camera_points.erase(player)
-				elif player not in camera_points:
-					camera_points.append(player)
+		updatePlayer(changingPlayer)
 	
 	if reload:
 		reload = false
@@ -143,6 +170,16 @@ func _process(delta: float) -> void:
 		await transition.transition(0, 0.5)
 		get_tree().paused = false
 		get_tree().call_deferred("reload_current_scene")
+
+func updatePlayer(player: int) -> void:
+	currentPlayer = player
+	for p in players_node.get_children():
+		if p is Player:
+			if not p.set_active(currentPlayer):
+				camera_points.erase(p)
+			elif p not in camera_points:
+				camera_points.append(p)
+	level_ui.update_player_indicator(currentPlayer)
 
 
 func updateScreen(delta := 0.0) -> void:
@@ -284,3 +321,9 @@ func camera_edge(coord: float, edge: int, lock := true) -> void:
 				camera_right_borders.erase(coord)
 				if camera_right_borders.max() > camera_edges[3]:
 					camera_edges[3] = camera_right_borders.max()
+
+func update_star(star: StarTrigger.stars, increment: int) -> void:
+	if star == StarTrigger.stars.SECOND:
+		star2 += increment
+	else:
+		star3 += increment

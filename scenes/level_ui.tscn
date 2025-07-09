@@ -72,3 +72,81 @@ autoplay = "gif"
 stream = ExtResource("4_0tasm")
 volume_db = -4.5
 bus = &"GameSFX"
+
+[node name="Player Indicator" type="Panel" parent="."]
+anchors_preset = -1
+anchor_left = 0.382
+anchor_top = 0.811
+anchor_right = 0.641
+anchor_bottom = 0.946
+offset_left = 0.559937
+offset_top = 0.119934
+offset_right = -0.720093
+offset_bottom = 0.319885
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="p1 button" type="Button" parent="Player Indicator"]
+layout_mode = 2
+offset_left = 22.0
+offset_top = 72.0
+offset_right = 106.0
+offset_bottom = 123.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+text = "player 1"
+
+[node name="p2 button" type="Button" parent="Player Indicator"]
+layout_mode = 2
+offset_left = 134.0
+offset_top = 72.0
+offset_right = 226.0
+offset_bottom = 126.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+text = "player 2"
+
+[node name="p3 button" type="Button" parent="Player Indicator"]
+layout_mode = 2
+offset_left = 259.0
+offset_top = 73.0
+offset_right = 347.0
+offset_bottom = 126.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+text = "player 3"
+
+[node name="p4 button" type="Button" parent="Player Indicator"]
+layout_mode = 2
+offset_left = 382.0
+offset_top = 60.0
+offset_right = 475.0
+offset_bottom = 117.0
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+text = "player 4"
+
+[node name="FpsLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "fps label"
+
+[node name="PauseButton" type="Button" parent="."]
+offset_left = 874.0
+offset_top = 11.0
+offset_right = 1072.0
+offset_bottom = 97.0
+text = "pause"
+
+[connection signal="pressed" from="Player Indicator/p1 button" to="." method="_on_p1_button_pressed"]
+[connection signal="pressed" from="Player Indicator/p2 button" to="." method="_on_p2_button_pressed"]
+[connection signal="pressed" from="Player Indicator/p3 button" to="." method="_on_p3_button_pressed"]
+[connection signal="pressed" from="Player Indicator/p4 button" to="." method="_on_p4_button_pressed"]
