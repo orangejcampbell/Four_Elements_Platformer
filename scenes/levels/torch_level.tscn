@@ -58,6 +58,9 @@ out_num = 1
 [node name="Torch" parent="Logic/Torches" instance=ExtResource("8_boiid")]
 position = Vector2(396, -36)
 
+[node name="MainLight" parent="Logic/Torches/Torch" index="3"]
+texture_scale = 1.0
+
 [node name="Redirect Trigger" parent="Logic/Torches/Torch" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
 target = NodePath("../../LogicGates/Logic Gate Trigger")
 
@@ -289,3 +292,5 @@ player_num = 2
 [node name="Checkpoint5" parent="." instance=ExtResource("17_q3hx3")]
 position = Vector2(460, -340)
 player_num = 4
+
+[editable path="Logic/Torches/Torch"]
