@@ -87,7 +87,7 @@ func die() -> bool:
 	return false
 
 
-# Function that places the water and (soon) fire particles onto the tilemaps provided
+# Function that places the water and (not so soon) fire particles onto the tilemaps provided
 func place_tile_particles():
 	for tile_layer in tilemaps:
 		# atlas_id are all the water tiles types in the tilemap atlas
