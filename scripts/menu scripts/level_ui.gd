@@ -10,24 +10,47 @@ extends CanvasLayer
 var fps_seconds := 0.0
 var fps_frames := 0
 var player_change_to := 0
+var current_player := 0
+var blink_delay := 0.0
+var blink_timer := 0.0
 
 func update_lives(amount: int) -> void:
 	label.text = ": " + str(amount)
+	match (amount):
+		1:
+			blink_delay = 0.05
+		5:
+			blink_delay = 0.5
+		10:
+			blink_delay = 1.0
 
 func _ready():
 	gg_menu.hide()
 	for l in player_buttons:
 		l.set_focus_mode(Control.FocusMode.FOCUS_CLICK)
 	player_buttons[0].call_deferred("grab_focus")
+	label.label_settings.set_font_color(Color.WHITE)
 
 
 func _process(delta: float) -> void:
-	fps_frames += 1
-	fps_seconds += delta
-	if fps_seconds >= 1:
-		fps_label.set_text("{0} fps".format([fps_frames]))
-		fps_frames = 0
-		fps_seconds = 0
+	if not get_tree().paused:
+		fps_frames += 1
+		fps_seconds += delta
+		if fps_seconds >= 1:
+			fps_label.set_text("{0} fps".format([fps_frames]))
+			fps_frames = 0
+			fps_seconds = 0
+			if current_player:
+				player_buttons[current_player - 1].call_deferred("grab_focus")
+		
+		if blink_delay > 0:
+			blink_timer += delta
+			if blink_timer >= blink_delay:
+				if label.label_settings.font_color == Color.WHITE:
+					label.label_settings.set_font_color(Color.RED)
+				else:
+					label.label_settings.set_font_color(Color.WHITE)
+				blink_timer = 0
 
 
 func reveal_gg_screen() -> void:
@@ -41,7 +64,7 @@ func update_player_indicator(player: int):
 	else:
 		player_indicator.show()
 		player_buttons[player - 1].call_deferred("grab_focus")
-
+	current_player = player
 
 
 func _on_p1_button_pressed() -> void:

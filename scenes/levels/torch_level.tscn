@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://bhimnrh6d6i66"]
+[gd_scene load_steps=27 format=4 uid="uid://bhimnrh6d6i66"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_j1lob"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="1_jpoor"]
@@ -23,6 +23,18 @@
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dor4x"]
 distance = 681.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3j7dl"]
+size = Vector2(96, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5sdi7"]
+size = Vector2(136, 192)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pxwcs"]
+size = Vector2(96, 184)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_me7an"]
+size = Vector2(104, 124)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dor4x"]
 size = Vector2(4, 4)
@@ -270,6 +282,64 @@ position = Vector2(528, -400)
 
 [node name="Star Trigger" parent="GameManager" instance=ExtResource("4_dor4x")]
 
+[node name="Camera" type="Node" parent="."]
+
+[node name="Area Trigger" parent="Camera" instance=ExtResource("8_rf2mi")]
+active_player_only = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area Trigger"]
+position = Vector2(464, -256)
+shape = SubResource("RectangleShape2D_3j7dl")
+
+[node name="Camera Include Trigger" parent="Camera/Area Trigger" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="Camera/Area Trigger/Camera Include Trigger"]
+position = Vector2(408, -328)
+
+[node name="Node2D2" type="Node2D" parent="Camera/Area Trigger/Camera Include Trigger"]
+position = Vector2(528, -176)
+
+[node name="Area Trigger2" parent="Camera" instance=ExtResource("8_rf2mi")]
+active_player_only = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area Trigger2"]
+position = Vector2(444, -96)
+shape = SubResource("RectangleShape2D_5sdi7")
+
+[node name="Camera Include Trigger" parent="Camera/Area Trigger2" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="Camera/Area Trigger2/Camera Include Trigger"]
+position = Vector2(360, -208)
+
+[node name="Node2D2" type="Node2D" parent="Camera/Area Trigger2/Camera Include Trigger"]
+position = Vector2(528, 16)
+
+[node name="Area Trigger3" parent="Camera" instance=ExtResource("8_rf2mi")]
+active_player_only = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area Trigger3"]
+position = Vector2(176, -228)
+shape = SubResource("RectangleShape2D_pxwcs")
+
+[node name="Camera Include Trigger" parent="Camera/Area Trigger3" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="Camera/Area Trigger3/Camera Include Trigger"]
+position = Vector2(160, -80)
+
+[node name="Node2D2" type="Node2D" parent="Camera/Area Trigger3/Camera Include Trigger"]
+position = Vector2(184, -304)
+
+[node name="Area Trigger4" parent="Camera" instance=ExtResource("8_rf2mi")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera/Area Trigger4"]
+position = Vector2(300, -62)
+shape = SubResource("RectangleShape2D_me7an")
+
+[node name="Camera Include Trigger" parent="Camera/Area Trigger4" instance=ExtResource("10_q3hx3")]
+
+[node name="Node2D" type="Node2D" parent="Camera/Area Trigger4/Camera Include Trigger"]
+position = Vector2(348, -136)
+
 [node name="Players" type="Node" parent="."]
 unique_name_in_owner = true
 
@@ -306,9 +376,12 @@ player_number = 2
 position = Vector2(500, -140)
 shape = SubResource("RectangleShape2D_dor4x")
 
-[node name="Star Trigger" parent="CloudPickups/Area Trigger" instance=ExtResource("4_dor4x")]
+[node name="Redirect Trigger" parent="CloudPickups/Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("2_ds6w1")]
+target = NodePath("Star Trigger")
+single_use = true
+
+[node name="Star Trigger" parent="CloudPickups/Area Trigger/Redirect Trigger" instance=ExtResource("4_dor4x")]
 star_number = 1
-decrement_num = -1
 
 [node name="Goals" type="Node" parent="."]
 unique_name_in_owner = true
