@@ -8,9 +8,9 @@ var triggers: Array[Trigger]
 #@onready var embers := $Embers
 
 # Lights:
-@onready var main_light := $MainLight
+@onready var main_light: TorchLight = $MainLight
+# NOTE: Following is disabled and will prolly be removed:
 @onready var tile_light := $TileLight  #This only lights up floor tiles
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
 func _ready() -> void:
@@ -39,7 +39,7 @@ func _on_body_entered(body: Node2D) -> void:
 			var smoke: OneShotParticles = %GameManager.smoke_flare_particles.duplicate()
 			self.add_child(smoke)
 			
-			animation_player.play("light_off", 1)
+			main_light.play_light_off_anim()
 			
 	elif body is Player4:
 		for trigger in triggers:
@@ -48,7 +48,7 @@ func _on_body_entered(body: Node2D) -> void:
 		sprite_frames.frame = 0
 		#embers.emitting = true
 		#tile_light.enabled = true
-		animation_player.play("light_startup", 1)
+		main_light.play_light_on_anim()
 		
 		# GameManager preloads particles once so that it don't lag
 		var fire_flare: OneShotParticles = %GameManager.fire_flare_particles.duplicate()

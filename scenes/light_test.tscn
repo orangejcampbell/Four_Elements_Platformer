@@ -61,9 +61,11 @@ tile_map_data = PackedByteArray("AAAAAAQAAQABAAEAAAABAAQAAQADAAEAAAACAAQAAQADAAE
 tile_set = ExtResource("1_2k0jb")
 
 [node name="Torch" parent="." instance=ExtResource("2_krt52")]
+process_mode = 4
 position = Vector2(468, -21)
 lit = true
 
 [node name="Torch2" parent="." instance=ExtResource("2_krt52")]
+process_mode = 4
 position = Vector2(652, -20)
 lit = true

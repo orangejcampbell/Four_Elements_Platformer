@@ -1,7 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://bwat2evo6x156"]
+[gd_scene load_steps=8 format=3 uid="uid://bwat2evo6x156"]
 
 [ext_resource type="Script" uid="uid://dx8guvlsjyg0w" path="res://scripts/game objects/torch.gd" id="1_3qcqv"]
 [ext_resource type="Texture2D" uid="uid://ds58d2votd0ht" path="res://assets/sprites/torch.png" id="2_hpp2f"]
+[ext_resource type="PackedScene" uid="uid://d2s62870embw2" path="res://scenes/game objects/torch_light.tscn" id="3_hshdc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0ri"]
 size = Vector2(8, 8)
@@ -32,187 +33,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.917431, 0.100917)
 
-[sub_resource type="Animation" id="Animation_hshdc"]
-length = 0.001
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MainLight:energy")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1.1, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MainLight:texture_scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(1, -0.0005, 0, 0.0005, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("MainLight:process_mode")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [4]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TileLight:process_mode")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [4]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("MainLight:enabled")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-
-[sub_resource type="Animation" id="Animation_hpp2f"]
-resource_name = "light_startup"
-length = 2.0
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MainLight:energy")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0, 0, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.266667, 0, 2.41637, -0.25, 0, 0.25, 0, 1.1, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0, 1, 2)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MainLight:texture_scale")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0, 2, 0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1.59174, -0.287222, -1.25452, 0.233333, 1.01915, 1, -0.3, -0.0438627, 0.25, 0),
-"times": PackedFloat32Array(0, 1, 2)
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("MainLight:process_mode")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 4]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("TileLight:process_mode")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 4]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("MainLight:enabled")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0, 2),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [true, true]
-}
-
-[sub_resource type="Animation" id="Animation_r0ilp"]
-resource_name = "light_off"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("MainLight:process_mode")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [0, 4]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("MainLight:enabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(1),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("MainLight:energy")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [1.1, 0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("MainLight:texture_scale")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(1),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [1.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_hshdc"]
-_data = {
-&"RESET": SubResource("Animation_hshdc"),
-&"light_off": SubResource("Animation_r0ilp"),
-&"light_startup": SubResource("Animation_hpp2f")
-}
-
 [node name="Torch" type="Area2D"]
 light_mask = 2
 visibility_layer = 2
@@ -240,16 +60,9 @@ randomness = 0.5
 collision_base_size = 0.1
 process_material = SubResource("ParticleProcessMaterial_hpp2f")
 
-[node name="MainLight" type="PointLight2D" parent="."]
-process_mode = 4
+[node name="MainLight" parent="." instance=ExtResource("3_hshdc")]
 position = Vector2(0, -1)
-scale = Vector2(8.9375, 8.9375)
-color = Color(0.983104, 0.563915, 0.16119, 1)
-energy = 1.1
-range_item_cull_mask = 2
-shadow_filter_smooth = 1.0
-texture = SubResource("GradientTexture2D_hpp2f")
-metadata/_edit_lock_ = true
+scale = Vector2(9, 9)
 
 [node name="TileLight" type="PointLight2D" parent="."]
 process_mode = 4
@@ -264,10 +77,5 @@ shadow_color = Color(1, 0, 0.0166664, 0)
 shadow_item_cull_mask = 0
 texture = SubResource("GradientTexture2D_hpp2f")
 texture_scale = 5.0
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_hshdc")
-}
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
