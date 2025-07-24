@@ -11,18 +11,18 @@ var fps_seconds := 0.0
 var fps_frames := 0
 var player_change_to := 0
 var current_player := 0
-var blink_delay := 0
-var blink_timer := 0
+var blink_delay := 0.0
+var blink_timer := 0.0
 
 func update_lives(amount: int) -> void:
 	label.text = ": " + str(amount)
 	match (amount):
 		1:
-			blink_delay = 5
+			blink_delay = 0.05
 		5:
-			blink_delay = 10
+			blink_delay = 0.5
 		10:
-			blink_delay = 100
+			blink_delay = 1.0
 
 func _ready():
 	gg_menu.hide()
@@ -43,8 +43,8 @@ func _process(delta: float) -> void:
 			if current_player:
 				player_buttons[current_player - 1].call_deferred("grab_focus")
 		
-		if blink_delay:
-			blink_timer += 1
+		if blink_delay > 0:
+			blink_timer += delta
 			if blink_timer >= blink_delay:
 				if label.label_settings.font_color == Color.WHITE:
 					label.label_settings.set_font_color(Color.RED)
