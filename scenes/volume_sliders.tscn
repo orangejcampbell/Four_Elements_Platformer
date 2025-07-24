@@ -74,21 +74,21 @@ unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
-value = 1.0
+value = 0.5
 
 [node name="MusicVolume" type="HSlider" parent="PanelContainer/VBoxContainer2/HBoxContainer/SliderSeparators"]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
-value = 1.0
+value = 0.5
 
 [node name="SFXVolume" type="HSlider" parent="PanelContainer/VBoxContainer2/HBoxContainer/SliderSeparators"]
 unique_name_in_owner = true
 layout_mode = 2
 max_value = 1.0
 step = 0.01
-value = 1.0
+value = 0.5
 
 [connection signal="focus_entered" from="PanelContainer/VBoxContainer2/HBoxContainer/SliderSeparators/MasterVolume" to="." method="_on_focused"]
 [connection signal="focus_exited" from="PanelContainer/VBoxContainer2/HBoxContainer/SliderSeparators/MasterVolume" to="." method="_on_focused_exited"]
