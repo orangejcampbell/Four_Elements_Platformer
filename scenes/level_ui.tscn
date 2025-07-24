@@ -15,7 +15,7 @@ border_width_bottom = 8
 
 [sub_resource type="LabelSettings" id="LabelSettings_mb5y1"]
 font_size = 48
-outline_size = 16
+outline_size = 25
 outline_color = Color(0, 0, 0, 1)
 
 [node name="LevelUI" type="CanvasLayer"]
