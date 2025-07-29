@@ -17,12 +17,28 @@ var blink_timer := 0.0
 func update_lives(amount: int) -> void:
 	label.text = ": " + str(amount)
 	match (amount):
-		1:
-			blink_delay = 0.05
-		5:
-			blink_delay = 0.5
 		10:
 			blink_delay = 1.0
+		9:
+			blink_delay = 0.8
+		8:
+			blink_delay = 0.6
+		7:
+			blink_delay = 0.5
+		6:
+			blink_delay = 0.4
+		5:
+			blink_delay = 0.3
+		4:
+			blink_delay = 0.25
+		3:
+			blink_delay = 0.2
+		2:
+			blink_delay = 0.15
+		1:
+			blink_delay = 0.1
+		0:
+			blink_delay = 0.075
 
 func _ready():
 	gg_menu.hide()
