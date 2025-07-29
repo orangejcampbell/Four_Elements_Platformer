@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var gamemanager = %"GameManager"
 const SPEED := 100.0
 const ACCEL := 400.0
-const FRIC := 250.0
+const FRIC := 300.0
 const TURN := 550.0
 const JUMP_HEIGHT := 24.0
 @export var player_number := 0
