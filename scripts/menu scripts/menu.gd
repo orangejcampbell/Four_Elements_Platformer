@@ -10,12 +10,16 @@ extends CanvasLayer
 @onready var data_reset := $"Start Menu/Data Reset"
 @onready var controls_select_menu := $"Control Select"
 @onready var controls_select_menu_labels := [$"Control Select/MarginContainer/HBoxContainer/Player 1 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 2 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 3 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 4 Button/Label"]
+@onready var sp_controls_select_menu := $"SP Control Select"
+@onready var sp_controls_select_menu_label := $"SP Control Select/Controls Label"
 @onready var transition := $Transition
 
 # Focus Buttons:
 @onready var play := $"Start Menu/MarginContainer/BoxContainer/Play"
 @onready var no_reset := $"Reset Confirmation/No"
 @onready var player_1_button := $"Control Select/MarginContainer/HBoxContainer/Player 1 Button"
+@onready var mp_button := $"Control Select/TestButton"
+@onready var sp_button := $"SP Control Select/TestButton"
 
 var control_set := -1
 
@@ -252,12 +256,16 @@ func _on_quit_pressed() -> void:
 func _on_play_pressed() -> void:
 	data_reset.visible = false
 	start_menu.visible = false
-	controls_select_menu.visible = true
+	if inputMappings.controlMode == inputMappings.modes.MULTIPLAYER:
+		controls_select_menu.visible = true
+	else:
+		sp_controls_select_menu.visible = true
 	#level_select_menu.visible = true
 	#level_select_pages[menu_index].visible = true
 	
 	for n in range(4):
 		controls_select_menu_labels[n].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[n]].controlSetupName)
+	sp_controls_select_menu_label.set_text(format_controls(inputMappings.tutorials[inputMappings.playerInputMappings[control_set]]))
 	
 	focus_block = true
 	SoundPlayer.play_select()
@@ -366,8 +374,17 @@ func set_controls(playerNumber: int) -> void:
 	else:
 		if control_set != -1:
 			controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
+			sp_controls_select_menu_label.set_text(format_controls(inputMappings.tutorials[inputMappings.playerInputMappings[control_set]]))
 		controls_select_menu_labels[playerNumber].set_text("Press start/jump")
 		control_set = playerNumber
+
+
+func format_controls(input: String) -> String:
+	var c := input.split("|")
+	var s := "Move: {0}\nJump: {1}\nCycle: {2}".format([c[0], c[1], c[2]])
+	if len(c) == 4:
+		s += "\nCycle twice: {0}".format([c[3]])
+	return s
 
 
 func _input(event: InputEvent) -> void:
@@ -429,6 +446,7 @@ func _input(event: InputEvent) -> void:
 
 func _on_back_2_pressed():
 	controls_select_menu.visible = false
+	sp_controls_select_menu.visible = false
 	start_menu.visible = true
 	
 	focus_block = true
@@ -438,6 +456,7 @@ func _on_back_2_pressed():
 
 func _on_confirm_pressed():
 	controls_select_menu.visible = false
+	sp_controls_select_menu.visible = false
 	level_select_menu.visible = true
 	level_select_pages[menu_index].visible = true
 	
@@ -459,11 +478,17 @@ func _on_mouse_hover() -> void:
 	SoundPlayer.play_focus()
 
 
-func _on_test_button_toggled(toggled_on: bool) -> void:
-	if toggled_on:
+func _on_test_button_pressed() -> void:
+	if inputMappings.controlMode == inputMappings.modes.MULTIPLAYER:
 		if inputMappings.inputMappings[inputMappings.playerInputMappings[0]].controller:
 			inputMappings.controlMode = inputMappings.modes.CONTROLLER
 		else:
 			inputMappings.controlMode = inputMappings.modes.KEYBOARD
+		controls_select_menu.visible = false
+		sp_controls_select_menu.visible = true
+		sp_button.call_deferred("grab_focus")
 	else:
 		inputMappings.controlMode = inputMappings.modes.MULTIPLAYER
+		sp_controls_select_menu.visible = false
+		controls_select_menu.visible = true
+		mp_button.call_deferred("grab_focus")

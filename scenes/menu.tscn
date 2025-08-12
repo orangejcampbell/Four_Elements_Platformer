@@ -657,14 +657,132 @@ grow_vertical = 0
 scale = Vector2(8, 8)
 text = "Back"
 
-[node name="TestButton" type="CheckButton" parent="Control Select"]
-layout_mode = 0
-offset_left = 834.0
-offset_top = 856.0
-offset_right = 1066.0
-offset_bottom = 971.0
+[node name="TestButton" type="Button" parent="Control Select"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 553.0
+offset_top = -239.0
+offset_right = 639.0
+offset_bottom = -220.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "single player"
 
 [node name="Select Characters" type="Label" parent="Control Select"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -488.0
+offset_top = 128.0
+offset_right = 488.0
+offset_bottom = 184.0
+grow_horizontal = 2
+text = "Character Selection"
+
+[node name="SP Control Select" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_70i5f")
+
+[node name="CharacterPanel" type="PanelContainer" parent="SP Control Select"]
+z_index = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 1896.0
+offset_bottom = 1072.0
+
+[node name="CharTextBackground" type="Panel" parent="SP Control Select/CharacterPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SP Control Select"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -649.0
+offset_top = -237.0
+offset_right = -587.0
+offset_bottom = -208.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+
+[node name="Player 1 Button" type="Button" parent="SP Control Select/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BorderButton"
+text = "click to
+change"
+icon_alignment = 1
+
+[node name="Controls Label" type="Label" parent="SP Control Select"]
+layout_mode = 2
+offset_left = 912.0
+offset_top = 310.0
+offset_right = 1688.0
+offset_bottom = 630.0
+text = "Move: ???
+Jump: ???
+Cycle: ???
+Cycle twice: ???"
+
+[node name="Confirm" type="Button" parent="SP Control Select"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -496.0
+offset_top = -216.0
+offset_right = -442.0
+offset_bottom = -197.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Confirm"
+
+[node name="Back" type="Button" parent="SP Control Select"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -216.0
+offset_right = 98.0
+offset_bottom = -197.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Back"
+
+[node name="TestButton" type="Button" parent="SP Control Select"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 553.0
+offset_top = -239.0
+offset_right = 639.0
+offset_bottom = -220.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "multiplayer"
+
+[node name="Select Characters" type="Label" parent="SP Control Select"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -720,4 +838,14 @@ text = "Character Selection"
 [connection signal="focus_entered" from="Control Select/Back" to="." method="_on_focus_changed"]
 [connection signal="mouse_entered" from="Control Select/Back" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Control Select/Back" to="." method="_on_back_2_pressed"]
-[connection signal="toggled" from="Control Select/TestButton" to="." method="_on_test_button_toggled"]
+[connection signal="pressed" from="Control Select/TestButton" to="." method="_on_test_button_pressed"]
+[connection signal="button_down" from="SP Control Select/MarginContainer/Player 1 Button" to="." method="_on_player_1_button_down"]
+[connection signal="focus_entered" from="SP Control Select/MarginContainer/Player 1 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="SP Control Select/MarginContainer/Player 1 Button" to="." method="_on_mouse_hover"]
+[connection signal="focus_entered" from="SP Control Select/Confirm" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="SP Control Select/Confirm" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="SP Control Select/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="focus_entered" from="SP Control Select/Back" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="SP Control Select/Back" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="SP Control Select/Back" to="." method="_on_back_2_pressed"]
+[connection signal="pressed" from="SP Control Select/TestButton" to="." method="_on_test_button_pressed"]
