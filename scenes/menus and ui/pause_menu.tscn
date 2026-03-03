@@ -1,14 +1,14 @@
 [gd_scene load_steps=6 format=3 uid="uid://c3hfm6a0glur8"]
 
-[ext_resource type="Script" uid="uid://4q3vcfywdt0k" path="res://scripts/menu scripts/pause_menu.gd" id="1_n87rw"]
-[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="3_7l7mv"]
-[ext_resource type="PackedScene" uid="uid://cs65oorkof5xs" path="res://scenes/confirmation_modal.tscn" id="3_kukqi"]
-[ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="4_5d2l8"]
-[ext_resource type="PackedScene" uid="uid://cb1sqxjbd3x12" path="res://scenes/volume_sliders.tscn" id="5_7l7mv"]
+[ext_resource type="Script" uid="uid://4q3vcfywdt0k" path="res://scripts/menu scripts/pause_menu.gd" id="1_247qo"]
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="2_3j1kt"]
+[ext_resource type="PackedScene" uid="uid://cs65oorkof5xs" path="res://scenes/menus and ui/confirmation_modal.tscn" id="3_5mx4u"]
+[ext_resource type="PackedScene" uid="uid://cb1sqxjbd3x12" path="res://scenes/menus and ui/volume_sliders.tscn" id="4_3sjo4"]
+[ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="5_cl43i"]
 
 [node name="Pause Menu" type="CanvasLayer"]
 process_mode = 3
-script = ExtResource("1_n87rw")
+script = ExtResource("1_247qo")
 
 [node name="PauseControl" type="Control" parent="."]
 layout_mode = 3
@@ -17,9 +17,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("3_7l7mv")
+theme = ExtResource("2_3j1kt")
 
-[node name="ConfirmationModal" parent="PauseControl" instance=ExtResource("3_kukqi")]
+[node name="ConfirmationModal" parent="PauseControl" instance=ExtResource("3_5mx4u")]
 visible = false
 layout_mode = 1
 
@@ -32,7 +32,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.168627, 0.168627, 0.168627, 0.568627)
 
-[node name="VolumeSliders" parent="PauseControl/Background Fade" node_paths=PackedStringArray("nav_top_neighbor", "nav_bottom_neighbor") instance=ExtResource("5_7l7mv")]
+[node name="VolumeSliders" parent="PauseControl/Background Fade" node_paths=PackedStringArray("nav_top_neighbor", "nav_bottom_neighbor") instance=ExtResource("4_3sjo4")]
 z_index = 1
 layout_mode = 1
 anchors_preset = 2
@@ -126,7 +126,7 @@ layout_mode = 2
 size_flags_vertical = 3
 text = "Quit"
 
-[node name="Transition" parent="." instance=ExtResource("4_5d2l8")]
+[node name="Transition" parent="." instance=ExtResource("5_cl43i")]
 layer = 2
 
 [connection signal="focus_entered" from="PauseControl/Background Fade/MarginContainer/BoxContainer/Continue Button" to="." method="_on_button_focused"]

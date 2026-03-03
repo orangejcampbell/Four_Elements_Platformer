@@ -1,13 +1,10 @@
 extends CanvasLayer
 
-@onready var start_menu: Control = $"Start Menu"
-@onready var level_select_menu: Control = $"Level Select"
-@onready var left_menu_scroll: Button = $"Level Select/Left Menu Scroll"
-@onready var right_menu_scroll: Button = $"Level Select/Right Menu Scroll"
+@onready var start_menu: StartMenu = $"Start Menu"
+@onready var level_select_menu: LevelSelect = $"Level Select"
 @onready var left_panel := $"Level Select/LeftPanel"
 @onready var right_panel := $"Level Select/RightPanel"
 @onready var reset_confirmation: Control = $"Reset Confirmation"
-@onready var data_reset := $"Start Menu/Data Reset"
 @onready var controls_select_menu := $"Control Select"
 @onready var controls_select_menu_labels := [$"Control Select/MarginContainer/HBoxContainer/Player 1 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 2 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 3 Button/Label", $"Control Select/MarginContainer/HBoxContainer/Player 4 Button/Label"]
 @onready var sp_controls_select_menu := $"SP Control Select"
@@ -15,7 +12,6 @@ extends CanvasLayer
 @onready var transition := $Transition
 
 # Focus Buttons:
-@onready var play := $"Start Menu/MarginContainer/BoxContainer/Play"
 @onready var no_reset := $"Reset Confirmation/No"
 @onready var player_1_button := $"Control Select/MarginContainer/HBoxContainer/Player 1 Button"
 @onready var mp_button := $"Control Select/TestButton"
@@ -25,14 +21,8 @@ var control_set := -1
 
 var inputMappings := preload("res://scripts/resources/player_input_mappings.tres")
 
-var level_select_pages: Array[Node] = []
-var menu_index: int = 0
-
 # Blocks sfx from playing if set to true
 var focus_block: bool = false
-
-# Prevents double scrolling for level select portion of menu:
-var scroll_lock: bool = false
 
 #NOTE: Use the grab_focus() method to make controllers and keyboards work
 #func _ready():
@@ -40,81 +30,23 @@ var scroll_lock: bool = false
 
 func _ready():
 	reset_confirmation.visible = false
-	data_reset.visible = false
 	controls_select_menu.visible = false
 	
-	create_level_select()
-	
-	set_left_scroll_button_visibility(false)
-	if MenuGlobal.level_amount <= 6:
-		set_right_scroll_button_visibility(false)
-	else:
-		set_right_scroll_button_visibility(true)
-	
 	if MenuGlobal.from_pause_menu == true:
-		menu_index = MenuGlobal.curr_menu_index
-		start_menu.visible = false
-		level_select_menu.visible = true
-		level_select_pages[menu_index].visible = true
-		if menu_index > 0:
-			set_left_scroll_button_visibility(true)
-		if right_menu_scroll.visible and menu_index == level_select_pages.size() - 1:
-			set_right_scroll_button_visibility(false)
-		MenuGlobal.from_pause_menu = false
-		
+		start_menu.off()
+		level_select_menu.on(true)
 		await transition.transition(1)
-		
-		grab_level_select_focus()
+		focus_block = true
 	else:
-		start_menu.visible = true
-		level_select_menu.visible = false
+		start_menu.on()
+		level_select_menu.off()
 		controls_select_menu.visible = false
 		focus_block = true
-		play.call_deferred("grab_focus")
-
-
-func grab_level_select_focus() -> void:
-	var button_containers = level_select_pages[menu_index].get_button_containers()
-	button_containers[0].get_children()[0].call_deferred("grab_focus")
-	focus_block = true
-
-
-func create_level_select(reset: bool = true) -> void:
-	level_select_pages = level_select_menu.get_node("Button Pages").get_children()
-	
-	var active_levels: int = MenuGlobal.level_amount
-	var button_index: int = 0
-	var super_break: bool = false
-	
-	for page in level_select_pages:
-		if reset:
-			page.level_select_button_activated.connect(_on_level_select_button_activated)
-			page.button_focused.connect(_on_focus_changed)
-			page.mouse_hover.connect(_on_mouse_hover)
-		
-		left_menu_scroll.focus_neighbor_right = page.button_1.get_path()
-		page.button_1.focus_neighbor_left = left_menu_scroll.get_path()
-		page.button_4.focus_neighbor_left = left_menu_scroll.get_path()
-		
-		for container in page.get_button_containers():
-			if super_break: break
-			container.visible = true
-			
-			for button in container.get_children():
-				button.visible = true
-				var button_text: String = MenuGlobal.level_menu_data.levels[button_index].level_name
-				_set_button_text(button, button_text)
-				button.set_disabled(!MenuGlobal.level_menu_data.levels[button_index].unlocked)
-				
-				button_index += 1
-				if button_index > active_levels - 1:
-					super_break = true
-					break
 
 
 # Automatic text resizing does not exist in Godot so I had to make it from scratch
 # NOTICE: This method is no longer used due to the new font visual style
-func _set_button_text(button: Button, text: String) -> void:
+#func _set_button_text(button: Button, text: String) -> void:
 	#var font_size: int = button.get_theme_font_size("font_size")
 	#var font: FontFile = FontFile.new()
 	#var text_size: Vector2 = font.get_multiline_string_size(text, button.alignment, button.size[0] - 64, font_size)
@@ -130,26 +62,7 @@ func _set_button_text(button: Button, text: String) -> void:
 	#button.remove_theme_font_size_override("font_size")
 	#button.add_theme_font_size_override("font_size", font_size)
 	
-	button.text = text
-
-
-func set_left_scroll_button_visibility(p_show: bool) -> void:
-	if p_show:
-		left_menu_scroll.show()
-		left_panel.show()
-	else:
-		left_menu_scroll.hide()
-		left_panel.hide()
-
-
-func set_right_scroll_button_visibility(p_show: bool) -> void:
-	if p_show:
-		right_menu_scroll.show()
-		right_panel.show()
-	else:
-		right_menu_scroll.hide()
-		right_panel.hide()
-
+	#button.text = text
 
 func set_input_mappings() -> void:
 	for n in range(inputMappings.playerInputMappings.size()):
@@ -224,7 +137,7 @@ func set_input_mappings() -> void:
 
 
 
-func _on_level_select_button_activated(button_number: int) -> void:
+func _on_level_select_button_activated(button_number: int, menu_index: int) -> void:
 	MenuGlobal.curr_menu_index = menu_index
 	MenuGlobal.curr_level = 6 * menu_index + button_number
 	var level_path: String = MenuGlobal.level_menu_data.levels[MenuGlobal.curr_level].level_path
@@ -245,17 +158,15 @@ func _process(_delta) -> void:
 		else:
 			controls_select_menu_labels[control_set].set_text(inputMappings.inputMappings[inputMappings.playerInputMappings[control_set]].controlSetupName)
 			control_set = -1
-	scroll_lock = false
 
 
-func _on_quit_pressed() -> void:
+func _on_start_menu_quit() -> void:
 	SoundPlayer.play_select()
 	get_tree().call_deferred("quit")
 
 
-func _on_play_pressed() -> void:
-	data_reset.visible = false
-	start_menu.visible = false
+func _on_start_menu_play() -> void:
+	start_menu.off()
 	if inputMappings.controlMode == inputMappings.modes.MULTIPLAYER:
 		controls_select_menu.visible = true
 	else:
@@ -272,74 +183,38 @@ func _on_play_pressed() -> void:
 	player_1_button.call_deferred("grab_focus")
 
 
-func _on_back_pressed():
-	start_menu.visible = true
-	level_select_menu.visible = false
-	level_select_pages[menu_index].visible = false
-	set_left_scroll_button_visibility(false)
-	if MenuGlobal.level_amount <= 6:
-		set_right_scroll_button_visibility(false)
-	else:
-		set_right_scroll_button_visibility(true)
-	menu_index = 0
+func _on_level_select_back():
+	start_menu.on()
+	level_select_menu.off()
 	
 	focus_block = true
 	SoundPlayer.play_select()
-	play.call_deferred("grab_focus")
 
 
-func _on_left_menu_scroll_pressed():
-	if not scroll_lock:
-		scroll_lock = true
-		level_select_pages[menu_index].visible = false
-		menu_index -= 1
-		level_select_pages[menu_index].visible = true
-		set_right_scroll_button_visibility(true)
-		focus_block = true
-		right_menu_scroll.call_deferred("grab_focus")
-		if menu_index == 0:
-			set_left_scroll_button_visibility(false)
-		SoundPlayer.play_select()
-
-
-func _on_right_menu_scroll_pressed():
-	if not scroll_lock:
-		scroll_lock = true
-		level_select_pages[menu_index].visible = false
-		menu_index += 1
-		level_select_pages[menu_index].visible = true
-		set_left_scroll_button_visibility(true)
-		focus_block = true
-		left_menu_scroll.call_deferred("grab_focus")
-		if menu_index == level_select_pages.size() - 1:
-			set_right_scroll_button_visibility(false)
-		SoundPlayer.play_select()
+func _on_level_select_menu_scroll() -> void:
+	SoundPlayer.play_select()
 
 
 # These two signals relate to resetting save data
 func _on_yes_pressed():
 	MenuGlobal.reset_progress()
-	create_level_select(false)
+	level_select_menu.create_level_select(false)
 	reset_confirmation.visible = false
-	start_menu.visible = true
-	data_reset.visible = true
+	start_menu.on(true)
 	
 	focus_block = true
-	play.call_deferred("grab_focus")
 	SoundPlayer.play_select()
 
 
 func _on_no_pressed():
-	reset_confirmation.visible = false
-	start_menu.visible = true
+	start_menu.on(false)
 	
 	focus_block = true
-	play.call_deferred("grab_focus")
 	SoundPlayer.play_select()
 
 
-func _on_reset_save_pressed():
-	start_menu.visible = false
+func _on_start_menu_reset():
+	start_menu.off()
 	reset_confirmation.visible = true
 	
 	focus_block = true
@@ -447,21 +322,18 @@ func _input(event: InputEvent) -> void:
 func _on_back_2_pressed():
 	controls_select_menu.visible = false
 	sp_controls_select_menu.visible = false
-	start_menu.visible = true
+	start_menu.on()
 	
 	focus_block = true
 	SoundPlayer.play_select()
-	play.call_deferred("grab_focus")
 
 
 func _on_confirm_pressed():
 	controls_select_menu.visible = false
 	sp_controls_select_menu.visible = false
-	level_select_menu.visible = true
-	level_select_pages[menu_index].visible = true
+	level_select_menu.on()
 	
 	SoundPlayer.play_select()
-	grab_level_select_focus()
 
 
 func _on_focus_changed() -> void:

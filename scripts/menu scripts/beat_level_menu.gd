@@ -27,7 +27,7 @@ func _on_level_select_button_pressed():
 	await transition.transition()
 	get_tree().paused = false
 	MenuGlobal.from_pause_menu = true
-	get_tree().change_scene_to_file("res://scenes/menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/menus and ui/menu.tscn")
 
 
 func _on_retry_level_button_pressed():

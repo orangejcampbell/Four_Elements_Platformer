@@ -75,7 +75,7 @@ func _on_level_select_pressed():
 		
 		MenuGlobal.from_pause_menu = true
 		get_tree().paused = false
-		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+		get_tree().change_scene_to_file("res://scenes/menus and ui/menu.tscn")
 	else:
 		continue_button.call_deferred("grab_focus")
 

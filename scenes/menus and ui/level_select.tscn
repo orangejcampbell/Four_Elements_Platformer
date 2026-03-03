@@ -1,0 +1,156 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkpu2jlsiuchu"]
+
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="1_8ac0b"]
+[ext_resource type="Script" uid="uid://cilc3sv3un28g" path="res://scripts/menu scripts/level_select.gd" id="2_m8w2s"]
+[ext_resource type="PackedScene" uid="uid://bygubls7knis6" path="res://scenes/menus and ui/level_buttons.tscn" id="3_dyeyk"]
+
+[node name="Level Select" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme = ExtResource("1_8ac0b")
+script = ExtResource("2_m8w2s")
+
+[node name="Button Pages" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page 1" parent="Button Pages" instance=ExtResource("3_dyeyk")]
+visible = false
+layout_mode = 1
+
+[node name="Page 2" parent="Button Pages" instance=ExtResource("3_dyeyk")]
+visible = false
+layout_mode = 1
+
+[node name="SelectPanel" type="PanelContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -352.0
+offset_top = 72.0
+offset_right = 352.0
+offset_bottom = 256.0
+grow_horizontal = 2
+
+[node name="SelectBackground" type="Panel" parent="SelectPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="Select Level" type="Label" parent="SelectPanel"]
+layout_mode = 2
+text = "Select Level"
+horizontal_alignment = 1
+
+[node name="BackPanel" type="PanelContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -256.0
+offset_right = 376.0
+offset_bottom = -8.0
+grow_vertical = 0
+
+[node name="BackBackground" type="Panel" parent="BackPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 48.0
+offset_top = -100.0
+offset_right = 216.0
+offset_bottom = 148.0
+grow_vertical = 2
+
+[node name="LeftBackground" type="Panel" parent="LeftPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="RightPanel" type="PanelContainer" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -100.0
+offset_right = -48.0
+offset_bottom = 148.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="RightBackground" type="Panel" parent="RightPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="Back" type="Button" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -216.0
+offset_right = 98.0
+offset_bottom = -197.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Back"
+
+[node name="Left Menu Scroll" type="Button" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 88.0
+offset_top = -60.0
+offset_right = 99.0
+offset_bottom = -41.0
+grow_vertical = 2
+scale = Vector2(8, 8)
+text = "<"
+
+[node name="Right Menu Scroll" type="Button" parent="."]
+z_index = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -176.0
+offset_top = -60.0
+offset_right = -165.0
+offset_bottom = -41.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(8, 8)
+text = ">"
+
+[connection signal="focus_entered" from="Back" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="Back" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="focus_entered" from="Left Menu Scroll" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="Left Menu Scroll" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="Left Menu Scroll" to="." method="_on_left_menu_scroll_pressed"]
+[connection signal="focus_entered" from="Right Menu Scroll" to="." method="_on_button_focused"]
+[connection signal="mouse_entered" from="Right Menu Scroll" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="Right Menu Scroll" to="." method="_on_right_menu_scroll_pressed"]

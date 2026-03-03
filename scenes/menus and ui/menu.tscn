@@ -1,48 +1,39 @@
-[gd_scene load_steps=20 format=3 uid="uid://bsnkp2un43men"]
+[gd_scene load_steps=17 format=3 uid="uid://bsnkp2un43men"]
 
-[ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_yqeox"]
-[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="2_70i5f"]
-[ext_resource type="Texture2D" uid="uid://dwly4s8nlq27y" path="res://assets/sprites/Menu_cloud1.png" id="2_mj5lg"]
-[ext_resource type="Script" uid="uid://ds3xduhkb0y8p" path="res://scripts/menu scripts/clouds.gd" id="2_ufwb2"]
-[ext_resource type="Texture2D" uid="uid://c16rdheumxesk" path="res://assets/sprites/burning_plant.png" id="2_vjb58"]
-[ext_resource type="Script" uid="uid://boip5ex7p7skk" path="res://scripts/menu scripts/texture_rect.gd" id="3_con2f"]
-[ext_resource type="Texture2D" uid="uid://blktn0cp532bh" path="res://assets/sprites/menu_cloud2.png" id="4_6cdou"]
-[ext_resource type="PackedScene" uid="uid://bygubls7knis6" path="res://scenes/level_buttons.tscn" id="4_mhnvy"]
-[ext_resource type="Texture2D" uid="uid://0mf0ckk3xh4i" path="res://assets/sprites/player_1.png" id="5_4ytvr"]
-[ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="6_13sgg"]
-[ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="7_i6lef"]
-[ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="8_70i5f"]
-[ext_resource type="PackedScene" uid="uid://cb1sqxjbd3x12" path="res://scenes/volume_sliders.tscn" id="8_i42df"]
-[ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="9_i6lef"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cdou"]
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0, 0, 0, 1)
+[ext_resource type="Script" uid="uid://27f4j8ef5kst" path="res://scripts/menu scripts/menu.gd" id="1_7smqj"]
+[ext_resource type="Script" uid="uid://ds3xduhkb0y8p" path="res://scripts/menu scripts/clouds.gd" id="2_vm0j7"]
+[ext_resource type="Texture2D" uid="uid://dwly4s8nlq27y" path="res://assets/sprites/Menu_cloud1.png" id="3_rsjjj"]
+[ext_resource type="Texture2D" uid="uid://blktn0cp532bh" path="res://assets/sprites/menu_cloud2.png" id="4_tl1q8"]
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="5_ja0f6"]
+[ext_resource type="PackedScene" uid="uid://dhrllmfgqjslg" path="res://scenes/menus and ui/start_menu.tscn" id="5_vm0j7"]
+[ext_resource type="PackedScene" uid="uid://dkpu2jlsiuchu" path="res://scenes/menus and ui/level_select.tscn" id="6_40xdr"]
+[ext_resource type="Texture2D" uid="uid://0mf0ckk3xh4i" path="res://assets/sprites/player_1.png" id="10_4slr1"]
+[ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="11_a4iai"]
+[ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="12_tjfya"]
+[ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="13_b7e6j"]
+[ext_resource type="PackedScene" uid="uid://boimwcr700j1q" path="res://scenes/transition.tscn" id="14_rw1k1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g3eks"]
-atlas = ExtResource("5_4ytvr")
+atlas = ExtResource("10_4slr1")
 region = Rect2(3, 0, 17, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mj5lg"]
-atlas = ExtResource("6_13sgg")
+atlas = ExtResource("11_a4iai")
 region = Rect2(4, 4, 8, 9)
 margin = Rect2(4, 5, 8, 10)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ufwb2"]
-atlas = ExtResource("7_i6lef")
+atlas = ExtResource("12_tjfya")
 region = Rect2(3, 4, 10, 10)
 margin = Rect2(4, 5, 8, 10)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6cdou"]
-atlas = ExtResource("8_70i5f")
+atlas = ExtResource("13_b7e6j")
 region = Rect2(3, 3, 10, 10)
 margin = Rect2(4, 5, 8, 10)
 
 [node name="Menu" type="CanvasLayer"]
-script = ExtResource("1_yqeox")
+script = ExtResource("1_7smqj")
 
 [node name="Background" type="ColorRect" parent="."]
 z_index = -1
@@ -57,333 +48,32 @@ metadata/_edit_lock_ = true
 [node name="Clouds" type="Node2D" parent="."]
 z_index = -1
 scale = Vector2(8, 8)
-script = ExtResource("2_ufwb2")
+script = ExtResource("2_vm0j7")
 
 [node name="Cloud1" type="Sprite2D" parent="Clouds"]
 position = Vector2(109, 55)
-texture = ExtResource("2_mj5lg")
+texture = ExtResource("3_rsjjj")
 
 [node name="Cloud2" type="Sprite2D" parent="Clouds"]
 position = Vector2(187, 79)
-texture = ExtResource("2_mj5lg")
+texture = ExtResource("3_rsjjj")
 
 [node name="Cloud3" type="Sprite2D" parent="Clouds"]
 position = Vector2(195, 35)
-texture = ExtResource("2_mj5lg")
+texture = ExtResource("3_rsjjj")
 
 [node name="Cloud4" type="Sprite2D" parent="Clouds"]
 position = Vector2(36, 13)
-texture = ExtResource("4_6cdou")
+texture = ExtResource("4_tl1q8")
 
 [node name="Cloud5" type="Sprite2D" parent="Clouds"]
 position = Vector2(50, 106)
-texture = ExtResource("4_6cdou")
+texture = ExtResource("4_tl1q8")
 
-[node name="Start Menu" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 8
-theme = ExtResource("2_70i5f")
-metadata/_edit_lock_ = true
+[node name="Start Menu" parent="." instance=ExtResource("5_vm0j7")]
 
-[node name="ButtonPanel" type="PanelContainer" parent="Start Menu"]
-z_index = 1
-layout_mode = 0
-offset_left = 776.0
-offset_top = 600.0
-offset_right = 1144.0
-offset_bottom = 1024.0
-
-[node name="ButtonBackground" type="Panel" parent="Start Menu/ButtonPanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Start Menu"]
-z_index = 1
-layout_mode = 0
-offset_left = 816.0
-offset_top = 640.0
-offset_right = 852.0
-offset_bottom = 681.0
-scale = Vector2(8, 8)
-
-[node name="BoxContainer" type="BoxContainer" parent="Start Menu/MarginContainer"]
-layout_mode = 2
-theme_override_constants/separation = 1
-alignment = 1
-vertical = true
-
-[node name="Play" type="Button" parent="Start Menu/MarginContainer/BoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Play"
-
-[node name="Quit" type="Button" parent="Start Menu/MarginContainer/BoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-text = "Quit
-"
-
-[node name="SpinBorder" type="PanelContainer" parent="Start Menu"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -112.0
-offset_top = -224.0
-offset_right = 112.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_6cdou")
-script = ExtResource("3_con2f")
-
-[node name="Speeeeeeen" type="TextureRect" parent="Start Menu/SpinBorder"]
-layout_mode = 2
-texture = ExtResource("2_vjb58")
-expand_mode = 1
-
-[node name="TitlePanel" type="PanelContainer" parent="Start Menu"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -680.0
-offset_top = 72.0
-offset_right = 680.0
-offset_bottom = 256.0
-grow_horizontal = 2
-
-[node name="TitleBackground" type="Panel" parent="Start Menu/TitlePanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Start Menu/TitlePanel"]
-layout_mode = 2
-text = "Four Elements Platformer"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ResetPanel" type="PanelContainer" parent="Start Menu"]
-z_index = 1
-layout_mode = 0
-offset_left = 1552.0
-offset_top = 728.0
-offset_right = 1832.0
-offset_bottom = 1024.0
-
-[node name="ResetBackground" type="Panel" parent="Start Menu/ResetPanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="Reset Save" type="Button" parent="Start Menu"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -328.0
-offset_top = -312.0
-offset_right = -303.0
-offset_bottom = -287.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(8, 8)
-focus_neighbor_left = NodePath("../MarginContainer/BoxContainer/Play")
-theme = ExtResource("2_70i5f")
-theme_type_variation = &"SmallButton"
-text = "Reset Save Data"
-autowrap_mode = 2
-
-[node name="Data Reset" type="Label" parent="Start Menu"]
+[node name="Level Select" parent="." instance=ExtResource("6_40xdr")]
 visible = false
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -352.0
-offset_top = -575.0
-offset_right = -104.0
-offset_bottom = -387.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_colors/font_color = Color(0, 0.913725, 0, 1)
-theme_override_constants/line_spacing = 12
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_constants/outline_size = 16
-theme_override_constants/shadow_outline_size = 16
-theme_override_font_sizes/font_size = 32
-text = "Save data has been reset successfully"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
-
-[node name="VolumeSliders" parent="Start Menu" node_paths=PackedStringArray("nav_top_neighbor", "nav_bottom_neighbor") instance=ExtResource("8_i42df")]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 88.0
-offset_top = -392.0
-offset_right = 536.0
-offset_bottom = -56.0
-grow_vertical = 0
-nav_top_neighbor = NodePath("../MarginContainer/BoxContainer/Play")
-nav_bottom_neighbor = NodePath("../MarginContainer/BoxContainer/Play")
-
-[node name="Level Select" type="Control" parent="."]
-visible = false
-layout_mode = 3
-anchors_preset = 0
-offset_right = 1920.0
-offset_bottom = 1080.0
-theme = ExtResource("2_70i5f")
-metadata/_edit_lock_ = true
-
-[node name="Button Pages" type="Control" parent="Level Select"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_lock_ = true
-
-[node name="Page 1" parent="Level Select/Button Pages" instance=ExtResource("4_mhnvy")]
-visible = false
-layout_mode = 1
-
-[node name="Page 2" parent="Level Select/Button Pages" instance=ExtResource("4_mhnvy")]
-visible = false
-layout_mode = 1
-
-[node name="SelectPanel" type="PanelContainer" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -352.0
-offset_top = 72.0
-offset_right = 352.0
-offset_bottom = 256.0
-grow_horizontal = 2
-
-[node name="SelectBackground" type="Panel" parent="Level Select/SelectPanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="Select Level" type="Label" parent="Level Select/SelectPanel"]
-layout_mode = 2
-text = "Select Level"
-horizontal_alignment = 1
-
-[node name="BackPanel" type="PanelContainer" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -256.0
-offset_right = 376.0
-offset_bottom = -8.0
-grow_vertical = 0
-
-[node name="BackBackground" type="Panel" parent="Level Select/BackPanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="LeftPanel" type="PanelContainer" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 48.0
-offset_top = -100.0
-offset_right = 216.0
-offset_bottom = 148.0
-grow_vertical = 2
-
-[node name="LeftBackground" type="Panel" parent="Level Select/LeftPanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="RightPanel" type="PanelContainer" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -216.0
-offset_top = -100.0
-offset_right = -48.0
-offset_bottom = 148.0
-grow_horizontal = 0
-grow_vertical = 2
-
-[node name="RightBackground" type="Panel" parent="Level Select/RightPanel"]
-z_index = -1
-layout_mode = 2
-
-[node name="Back" type="Button" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 64.0
-offset_top = -216.0
-offset_right = 98.0
-offset_bottom = -197.0
-grow_vertical = 0
-scale = Vector2(8, 8)
-text = "Back"
-
-[node name="Left Menu Scroll" type="Button" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 88.0
-offset_top = -60.0
-offset_right = 99.0
-offset_bottom = -41.0
-grow_vertical = 2
-scale = Vector2(8, 8)
-text = "<"
-
-[node name="Right Menu Scroll" type="Button" parent="Level Select"]
-z_index = 1
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -176.0
-offset_top = -60.0
-offset_right = -165.0
-offset_bottom = -41.0
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(8, 8)
-text = ">"
 
 [node name="Reset Confirmation" type="Control" parent="."]
 visible = false
@@ -393,7 +83,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_70i5f")
+theme = ExtResource("5_ja0f6")
 metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
@@ -473,7 +163,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_70i5f")
+theme = ExtResource("5_ja0f6")
 metadata/_edit_lock_ = true
 
 [node name="CharacterPanel" type="PanelContainer" parent="Control Select"]
@@ -690,7 +380,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_70i5f")
+theme = ExtResource("5_ja0f6")
 
 [node name="CharacterPanel" type="PanelContainer" parent="SP Control Select"]
 z_index = 1
@@ -794,26 +484,18 @@ offset_bottom = 184.0
 grow_horizontal = 2
 text = "Character Selection"
 
-[node name="Transition" parent="." instance=ExtResource("9_i6lef")]
+[node name="Transition" parent="." instance=ExtResource("14_rw1k1")]
 
-[connection signal="focus_entered" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_focus_changed"]
-[connection signal="mouse_entered" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_mouse_hover"]
-[connection signal="pressed" from="Start Menu/MarginContainer/BoxContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="focus_entered" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_focus_changed"]
-[connection signal="mouse_entered" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_mouse_hover"]
-[connection signal="pressed" from="Start Menu/MarginContainer/BoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="focus_entered" from="Start Menu/Reset Save" to="." method="_on_focus_changed"]
-[connection signal="mouse_entered" from="Start Menu/Reset Save" to="." method="_on_mouse_hover"]
-[connection signal="pressed" from="Start Menu/Reset Save" to="." method="_on_reset_save_pressed"]
-[connection signal="focus_entered" from="Level Select/Back" to="." method="_on_focus_changed"]
-[connection signal="mouse_entered" from="Level Select/Back" to="." method="_on_mouse_hover"]
-[connection signal="pressed" from="Level Select/Back" to="." method="_on_back_pressed"]
-[connection signal="focus_entered" from="Level Select/Left Menu Scroll" to="." method="_on_focus_changed"]
-[connection signal="mouse_entered" from="Level Select/Left Menu Scroll" to="." method="_on_mouse_hover"]
-[connection signal="pressed" from="Level Select/Left Menu Scroll" to="." method="_on_left_menu_scroll_pressed"]
-[connection signal="focus_entered" from="Level Select/Right Menu Scroll" to="." method="_on_focus_changed"]
-[connection signal="mouse_entered" from="Level Select/Right Menu Scroll" to="." method="_on_mouse_hover"]
-[connection signal="pressed" from="Level Select/Right Menu Scroll" to="." method="_on_right_menu_scroll_pressed"]
+[connection signal="focus_changed" from="Start Menu" to="." method="_on_focus_changed"]
+[connection signal="mouse_hovered" from="Start Menu" to="." method="_on_mouse_hover"]
+[connection signal="play" from="Start Menu" to="." method="_on_start_menu_play"]
+[connection signal="quit" from="Start Menu" to="." method="_on_start_menu_quit"]
+[connection signal="reset" from="Start Menu" to="." method="_on_start_menu_reset"]
+[connection signal="back" from="Level Select" to="." method="_on_level_select_back"]
+[connection signal="button_focused" from="Level Select" to="." method="_on_focus_changed"]
+[connection signal="level_select_button_activated" from="Level Select" to="." method="_on_level_select_button_activated"]
+[connection signal="menu_scroll" from="Level Select" to="." method="_on_level_select_menu_scroll"]
+[connection signal="mouse_hover" from="Level Select" to="." method="_on_mouse_hover"]
 [connection signal="focus_entered" from="Reset Confirmation/Yes" to="." method="_on_focus_changed"]
 [connection signal="mouse_entered" from="Reset Confirmation/Yes" to="." method="_on_mouse_hover"]
 [connection signal="pressed" from="Reset Confirmation/Yes" to="." method="_on_yes_pressed"]
