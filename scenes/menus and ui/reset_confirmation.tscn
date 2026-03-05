@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3 uid="uid://bu0hblki4y4bt"]
+
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="1_y42uf"]
+[ext_resource type="Script" uid="uid://ycdaffwsv6hd" path="res://scripts/menu scripts/reset_confirmation.gd" id="2_7qcc5"]
+
+[node name="Reset Confirmation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_y42uf")
+script = ExtResource("2_7qcc5")
+metadata/_edit_use_anchors_ = true
+
+[node name="Text" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -674.0
+offset_top = 344.0
+offset_right = 674.0
+offset_bottom = 488.0
+grow_horizontal = 2
+text = "Are you sure you want to reset your save data?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -632.0
+offset_top = -260.0
+offset_right = 632.0
+offset_bottom = 284.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="PanelContainer"]
+z_index = -1
+layout_mode = 2
+
+[node name="Yes" type="Button" parent="."]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 64.0
+offset_top = 68.0
+offset_right = 128.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+text = "Yes"
+
+[node name="No" type="Button" parent="."]
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = 68.0
+offset_right = -512.0
+offset_bottom = 88.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+text = "No
+"
+
+[connection signal="focus_entered" from="Yes" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="Yes" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="Yes" to="." method="_on_yes_pressed"]
+[connection signal="focus_entered" from="No" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="No" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="No" to="." method="_on_no_pressed"]

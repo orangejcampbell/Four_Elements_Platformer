@@ -1,0 +1,398 @@
+[gd_scene load_steps=11 format=3 uid="uid://bv22p7pmvpycc"]
+
+[ext_resource type="Script" uid="uid://dsh2awjxhh5dq" path="res://scripts/menu scripts/control_select.gd" id="1_3sysq"]
+[ext_resource type="Theme" uid="uid://b1bia3dmufn17" path="res://scripts/resources/main_theme.tres" id="1_7mkb5"]
+[ext_resource type="Texture2D" uid="uid://0mf0ckk3xh4i" path="res://assets/sprites/player_1.png" id="2_3sysq"]
+[ext_resource type="Texture2D" uid="uid://cfw3v3gavb4b8" path="res://assets/sprites/player_2.png" id="3_akdqc"]
+[ext_resource type="Texture2D" uid="uid://e8iypx5ekrqd" path="res://assets/sprites/player_3.png" id="4_sgxg7"]
+[ext_resource type="Texture2D" uid="uid://cu4hq6diu0saf" path="res://assets/sprites/player_4.png" id="5_d0tvh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kf6mn"]
+atlas = ExtResource("2_3sysq")
+region = Rect2(3, 0, 17, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7fel"]
+atlas = ExtResource("3_akdqc")
+region = Rect2(4, 4, 8, 9)
+margin = Rect2(4, 5, 8, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0sd4x"]
+atlas = ExtResource("4_sgxg7")
+region = Rect2(3, 4, 10, 10)
+margin = Rect2(4, 5, 8, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q456"]
+atlas = ExtResource("5_d0tvh")
+region = Rect2(3, 3, 10, 10)
+margin = Rect2(4, 5, 8, 10)
+
+[node name="Control Select" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3sysq")
+
+[node name="multiplayer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7mkb5")
+
+[node name="CharacterPanel" type="PanelContainer" parent="multiplayer"]
+z_index = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 1896.0
+offset_bottom = 1072.0
+
+[node name="CharTextBackground" type="Panel" parent="multiplayer/CharacterPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="multiplayer"]
+custom_minimum_size = Vector2(160, 24)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -640.0
+offset_top = -228.0
+offset_right = -480.0
+offset_bottom = -200.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="multiplayer/MarginContainer"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+
+[node name="Player 1 Button" type="Button" parent="multiplayer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BorderButton"
+icon = SubResource("AtlasTexture_kf6mn")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="multiplayer/MarginContainer/HBoxContainer/Player 1 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -18.5
+offset_top = 2.0
+offset_right = 278.5
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.125, 0.125)
+theme_override_constants/line_spacing = 22
+theme_override_constants/outline_size = 29
+theme_override_constants/shadow_outline_size = 29
+theme_override_font_sizes/font_size = 56
+text = "p1 label"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Player 2 Button" type="Button" parent="multiplayer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BorderButton"
+icon = SubResource("AtlasTexture_q7fel")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="multiplayer/MarginContainer/HBoxContainer/Player 2 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -18.5
+offset_top = 2.0
+offset_right = 278.5
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.125, 0.125)
+theme_override_constants/line_spacing = 22
+theme_override_constants/outline_size = 29
+theme_override_constants/shadow_outline_size = 29
+theme_override_font_sizes/font_size = 56
+text = "p2 label"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Player 3 Button" type="Button" parent="multiplayer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BorderButton"
+icon = SubResource("AtlasTexture_0sd4x")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="multiplayer/MarginContainer/HBoxContainer/Player 3 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -18.5
+offset_top = 2.0
+offset_right = 277.5
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.125, 0.125)
+theme_override_constants/line_spacing = 22
+theme_override_constants/outline_size = 29
+theme_override_constants/shadow_outline_size = 29
+theme_override_font_sizes/font_size = 56
+text = "p3 label"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Player 4 Button" type="Button" parent="multiplayer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BorderButton"
+icon = SubResource("AtlasTexture_5q456")
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="multiplayer/MarginContainer/HBoxContainer/Player 4 Button"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -18.5
+offset_top = 2.0
+offset_right = 277.5
+offset_bottom = 274.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.125, 0.125)
+theme_override_constants/line_spacing = 22
+theme_override_constants/outline_size = 29
+theme_override_constants/shadow_outline_size = 29
+theme_override_font_sizes/font_size = 56
+text = "p4 label"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Confirm" type="Button" parent="multiplayer"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -496.0
+offset_top = -216.0
+offset_right = -442.0
+offset_bottom = -197.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Confirm"
+
+[node name="Back" type="Button" parent="multiplayer"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -216.0
+offset_right = 98.0
+offset_bottom = -197.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Back"
+
+[node name="Single player" type="Button" parent="multiplayer"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 553.0
+offset_top = -239.0
+offset_right = 639.0
+offset_bottom = -220.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "single player"
+
+[node name="Select Characters" type="Label" parent="multiplayer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -488.0
+offset_top = 128.0
+offset_right = 488.0
+offset_bottom = 184.0
+grow_horizontal = 2
+text = "Change Controls"
+
+[node name="singleplayer" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7mkb5")
+
+[node name="CharacterPanel" type="PanelContainer" parent="singleplayer"]
+z_index = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 1896.0
+offset_bottom = 1072.0
+
+[node name="CharTextBackground" type="Panel" parent="singleplayer/CharacterPanel"]
+z_index = -1
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="singleplayer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -649.0
+offset_top = -237.0
+offset_right = -587.0
+offset_bottom = -208.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(8, 8)
+
+[node name="Player 1 Button" type="Button" parent="singleplayer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"BorderButton"
+text = "click to
+change"
+icon_alignment = 1
+
+[node name="Controls Label" type="Label" parent="singleplayer"]
+layout_mode = 2
+offset_left = 912.0
+offset_top = 310.0
+offset_right = 1688.0
+offset_bottom = 630.0
+text = "Move: ???
+Jump: ???
+Cycle: ???
+Cycle twice: ???"
+
+[node name="Confirm" type="Button" parent="singleplayer"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -496.0
+offset_top = -216.0
+offset_right = -442.0
+offset_bottom = -197.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Confirm"
+
+[node name="Back" type="Button" parent="singleplayer"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -216.0
+offset_right = 98.0
+offset_bottom = -197.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "Back"
+
+[node name="Multiplayer" type="Button" parent="singleplayer"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 553.0
+offset_top = -239.0
+offset_right = 639.0
+offset_bottom = -220.0
+grow_vertical = 0
+scale = Vector2(8, 8)
+text = "multiplayer"
+
+[node name="Select Characters" type="Label" parent="singleplayer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -488.0
+offset_top = 128.0
+offset_right = 488.0
+offset_bottom = 184.0
+grow_horizontal = 2
+text = "Change Controls"
+
+[connection signal="focus_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/MarginContainer/HBoxContainer/Player 1 Button" to="." method="_on_player_1_button_pressed"]
+[connection signal="focus_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/MarginContainer/HBoxContainer/Player 2 Button" to="." method="_on_player_2_button_pressed"]
+[connection signal="focus_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/MarginContainer/HBoxContainer/Player 3 Button" to="." method="_on_player_3_button_pressed"]
+[connection signal="focus_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/MarginContainer/HBoxContainer/Player 4 Button" to="." method="_on_player_4_button_pressed"]
+[connection signal="focus_entered" from="multiplayer/Confirm" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/Confirm" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="focus_entered" from="multiplayer/Back" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/Back" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/Back" to="." method="_on_back_pressed"]
+[connection signal="focus_entered" from="multiplayer/Single player" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="multiplayer/Single player" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="multiplayer/Single player" to="." method="_on_multiplayer_toggle_modes_pressed"]
+[connection signal="focus_entered" from="singleplayer/MarginContainer/Player 1 Button" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="singleplayer/MarginContainer/Player 1 Button" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="singleplayer/MarginContainer/Player 1 Button" to="." method="_on_player_1_button_pressed"]
+[connection signal="focus_entered" from="singleplayer/Confirm" to="." method="_on_confirm_focus_entered"]
+[connection signal="mouse_entered" from="singleplayer/Confirm" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="singleplayer/Confirm" to="." method="_on_confirm_pressed"]
+[connection signal="focus_entered" from="singleplayer/Back" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="singleplayer/Back" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="singleplayer/Back" to="." method="_on_back_pressed"]
+[connection signal="focus_entered" from="singleplayer/Multiplayer" to="." method="_on_focus_changed"]
+[connection signal="mouse_entered" from="singleplayer/Multiplayer" to="." method="_on_mouse_hover"]
+[connection signal="pressed" from="singleplayer/Multiplayer" to="." method="_on_singleplayer_toggle_modes_pressed"]
