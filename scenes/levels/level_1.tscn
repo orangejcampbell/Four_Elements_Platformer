@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=4 uid="uid://ru0ely4m0cm8"]
+[gd_scene load_steps=21 format=4 uid="uid://ru0ely4m0cm8"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_ksju7"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_nsrm0"]
@@ -12,6 +12,10 @@
 [ext_resource type="PackedScene" uid="uid://v3a6w4iku4ms" path="res://scenes/triggers/redirect_trigger.tscn" id="10_iav0o"]
 [ext_resource type="PackedScene" uid="uid://c2cvfgrjbb7j" path="res://scenes/game objects/checkpoint.tscn" id="10_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="11_dnkej"]
+[ext_resource type="Texture2D" uid="uid://bsl24w6f6cq0" path="res://assets/sprites/tutorial1.png" id="13_iwr0g"]
+[ext_resource type="Texture2D" uid="uid://d2neu6ahm63jk" path="res://assets/sprites/tutorial2.png" id="14_bahl2"]
+[ext_resource type="Texture2D" uid="uid://cyrwgl0uf5hvm" path="res://assets/sprites/tutorial3.png" id="15_np2pn"]
+[ext_resource type="Texture2D" uid="uid://b87hcx0ikylyk" path="res://assets/sprites/tutorial4.png" id="16_v6ha0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_excbq"]
 size = Vector2(208, 40)
@@ -279,3 +283,30 @@ player_num = 3
 [node name="Checkpoint4" parent="Checkpoints" instance=ExtResource("10_qxy0u")]
 position = Vector2(364, -164)
 player_num = 4
+
+[node name="Tutorials" type="Node" parent="."]
+
+[node name="Tutorial1" type="Sprite2D" parent="Tutorials"]
+z_index = -1
+position = Vector2(68, -34)
+texture = ExtResource("13_iwr0g")
+
+[node name="Tutorial2" type="Sprite2D" parent="Tutorials"]
+z_index = -1
+position = Vector2(127, -206)
+texture = ExtResource("14_bahl2")
+
+[node name="Tutorial3" type="Sprite2D" parent="Tutorials"]
+z_index = -1
+position = Vector2(127, -150)
+texture = ExtResource("14_bahl2")
+
+[node name="Tutorial4" type="Sprite2D" parent="Tutorials"]
+z_index = -2
+position = Vector2(150, -92)
+texture = ExtResource("15_np2pn")
+
+[node name="Tutorial5" type="Sprite2D" parent="Tutorials"]
+z_index = -1
+position = Vector2(275, -64)
+texture = ExtResource("16_v6ha0")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cq8vkh5qotb6h"
+path="res://.godot/imported/Level complete.ogg-b14d853ef636b5ef05bee6ed3a5991f0.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sounds/Level complete.ogg"
+dest_files=["res://.godot/imported/Level complete.ogg-b14d853ef636b5ef05bee6ed3a5991f0.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

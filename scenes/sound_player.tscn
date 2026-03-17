@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://b8ncplx03h5uf" path="res://assets/sounds/menu_focus.mp3" id="2_2pgf2"]
 [ext_resource type="AudioStream" uid="uid://dlld73to0p6sn" path="res://assets/sounds/menu_select.mp3" id="3_i6ml5"]
 [ext_resource type="AudioStream" uid="uid://boaup8dj5kjgp" path="res://assets/sounds/punch_sfx.wav" id="4_2pgf2"]
-[ext_resource type="AudioStream" uid="uid://svjqyvilapvx" path="res://assets/sounds/win_sfx.mp3" id="5_i6ml5"]
+[ext_resource type="AudioStream" uid="uid://cq8vkh5qotb6h" path="res://assets/sounds/Level complete.ogg" id="5_lfc5a"]
 [ext_resource type="AudioStream" uid="uid://eig52k7yahl5" path="res://assets/sounds/4ep level.mp3" id="6_lfc5a"]
 
 [node name="SoundPlayer" type="Node"]
@@ -27,8 +27,8 @@ pitch_scale = 2.2
 bus = &"GameSFX"
 
 [node name="WinSFX" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("5_i6ml5")
-volume_db = 5.0
+stream = ExtResource("5_lfc5a")
+volume_db = -10.0
 bus = &"Music"
 
 [node name="GameTheme" type="AudioStreamPlayer" parent="."]
