@@ -11,6 +11,24 @@ func _ready() -> void:
 	for node in nodes:
 		if node is Trigger:
 			triggers.append(node)
+	for body in self.get_overlapping_bodies():
+		if body is Player:
+			var correct: bool
+			match (player_number):
+				1:
+					correct = body is Player1
+				2:
+					correct = body is Player2
+				3:
+					correct = body is Player3
+				4:
+					correct = body is Player4
+				_:
+					correct = true
+			if active_player_only and correct:
+				correct = body.add_to_area_list(self)
+			if correct:
+				increment()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is not Player:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://beojgy0q38wsj"]
+[gd_scene load_steps=20 format=4 uid="uid://beojgy0q38wsj"]
 
 [ext_resource type="Script" uid="uid://cd1ipm3hywuy0" path="res://scripts/game_manager.gd" id="1_sxr8l"]
 [ext_resource type="PackedScene" uid="uid://btu8lqj2whm6r" path="res://scenes/game objects/player_1.tscn" id="2_3mnpy"]
@@ -12,7 +12,6 @@
 [ext_resource type="PackedScene" uid="uid://cwvbv15um45a5" path="res://scenes/game objects/player_4.tscn" id="5_p6rmu"]
 [ext_resource type="PackedScene" uid="uid://ci1kafypvsl7g" path="res://scenes/triggers/camera_include_trigger.tscn" id="6_1q7iv"]
 [ext_resource type="PackedScene" uid="uid://c2es3y30qgn5" path="res://scenes/game objects/goal.tscn" id="6_6ayib"]
-[ext_resource type="PackedScene" uid="uid://cyava1bv71oi3" path="res://scenes/triggers/logic_gate_trigger.tscn" id="6_s4l03"]
 [ext_resource type="PackedScene" uid="uid://da12emfprtf33" path="res://scenes/triggers/trigger.tscn" id="8_ypncs"]
 [ext_resource type="TileSet" uid="uid://2c264wyall1y" path="res://scripts/resources/tileset_new.tres" id="13_1q7iv"]
 [ext_resource type="PackedScene" uid="uid://c1dwdwimsrwna" path="res://scenes/triggers/area_trigger.tscn" id="15_ypncs"]
@@ -21,7 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cyrwgl0uf5hvm" path="res://assets/sprites/tutorial3.png" id="17_erlbe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_erlbe"]
-size = Vector2(640, 272)
+size = Vector2(320, 56)
 
 [node name="Level0" type="Node2D"]
 
@@ -44,16 +43,6 @@ target = NodePath("../../../Gates")
 sound_effect = ExtResource("5_1q7iv")
 sound_offset = 0.1
 end_of_sound = 4.1
-
-[node name="Logic Gate Trigger" parent="GameManager" instance=ExtResource("6_s4l03")]
-
-[node name="Camera Include Trigger" parent="GameManager/Logic Gate Trigger" instance=ExtResource("6_1q7iv")]
-
-[node name="Node2D" type="Node2D" parent="GameManager/Logic Gate Trigger/Camera Include Trigger"]
-position = Vector2(688, -312)
-
-[node name="Node2D2" type="Node2D" parent="GameManager/Logic Gate Trigger/Camera Include Trigger"]
-position = Vector2(0, 8)
 
 [node name="Moving platform" parent="GameManager" instance=ExtResource("8_ypncs")]
 
@@ -199,41 +188,34 @@ tile_set = ExtResource("13_1q7iv")
 tile_map_data = PackedByteArray("AABLAPn/AQABAAcAAABMAPn/AQADAAcAAABNAPn/AQADAAcAAABOAPn/AQAFAAcAAAA=")
 tile_set = ExtResource("13_1q7iv")
 
-[node name="Area Trigger" parent="." instance=ExtResource("15_ypncs")]
-position = Vector2(-49, -226)
-monitoring = false
-monitorable = false
+[node name="Earth spawn camera" parent="." instance=ExtResource("15_ypncs")]
 player_number = 1
 active_player_only = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger"]
-position = Vector2(393, 74)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Earth spawn camera"]
+position = Vector2(184, -44)
 shape = SubResource("RectangleShape2D_erlbe")
 
-[node name="Redirect Trigger" parent="Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("16_0qejo")]
-target = NodePath("../../GameManager/Logic Gate Trigger")
+[node name="Camera Include Trigger" parent="Earth spawn camera" instance=ExtResource("6_1q7iv")]
 
-[node name="Redirect Trigger2" parent="Area Trigger" node_paths=PackedStringArray("target") instance=ExtResource("16_0qejo")]
-target = NodePath("../../GameManager/Logic Gate Trigger")
-in_num = 1
-out_num = 1
+[node name="Bottom left" type="Node2D" parent="Earth spawn camera/Camera Include Trigger"]
+position = Vector2(0, 8)
 
-[node name="Area Trigger2" parent="." instance=ExtResource("15_ypncs")]
-position = Vector2(-26, -345)
-monitoring = false
-monitorable = false
-player_number = 2
+[node name="Top right" type="Node2D" parent="Earth spawn camera/Camera Include Trigger"]
+position = Vector2(368, -96)
+
+[node name="Fire spawn camera" parent="." instance=ExtResource("15_ypncs")]
+player_number = 4
 active_player_only = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area Trigger2"]
-position = Vector2(370, 193)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fire spawn camera"]
+position = Vector2(184, -260)
 shape = SubResource("RectangleShape2D_erlbe")
 
-[node name="Redirect Trigger" parent="Area Trigger2" node_paths=PackedStringArray("target") instance=ExtResource("16_0qejo")]
-target = NodePath("../../GameManager/Logic Gate Trigger")
-out_num = 2
+[node name="Camera Include Trigger" parent="Fire spawn camera" instance=ExtResource("6_1q7iv")]
 
-[node name="Redirect Trigger2" parent="Area Trigger2" node_paths=PackedStringArray("target") instance=ExtResource("16_0qejo")]
-target = NodePath("../../GameManager/Logic Gate Trigger")
-in_num = 1
-out_num = 3
+[node name="Bottom left" type="Node2D" parent="Fire spawn camera/Camera Include Trigger"]
+position = Vector2(0, -208)
+
+[node name="Top right" type="Node2D" parent="Fire spawn camera/Camera Include Trigger"]
+position = Vector2(368, -312)
