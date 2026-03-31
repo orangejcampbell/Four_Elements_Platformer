@@ -267,14 +267,14 @@ func updateScreen(delta := 0.0) -> void:
 	
 	cameraZoom = screenSize.x / vectorZoom.x
 	
-	if not delta or delta > 0.5:
+	if not delta or delta > 0.25:
 		canvas_transform[0] = Vector2(cameraZoom, 0)
 		canvas_transform[1] = Vector2(0, cameraZoom)
 		canvas_transform[2] = -center * cameraZoom + screenSize / 2
 	else:
-		canvas_transform[0] = canvas_transform[0] * (1 - delta * 2) + Vector2(cameraZoom, 0) * delta * 2
-		canvas_transform[1] = canvas_transform[1] * (1 - delta * 2) + Vector2(0, cameraZoom) * delta * 2
-		canvas_transform[2] = canvas_transform[2] * (1 - delta * 2) + (-center * cameraZoom + screenSize / 2) * delta * 2
+		canvas_transform[0] = canvas_transform[0] * (1 - delta * 4) + Vector2(cameraZoom, 0) * delta * 4
+		canvas_transform[1] = canvas_transform[1] * (1 - delta * 4) + Vector2(0, cameraZoom) * delta * 4
+		canvas_transform[2] = canvas_transform[2] * (1 - delta * 4) + (-center * cameraZoom + screenSize / 2) * delta * 4
 	get_viewport().set_canvas_transform(canvas_transform)
 
 func camera_include(point: Node2D, include := true) -> void:
