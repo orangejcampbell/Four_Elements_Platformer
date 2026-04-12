@@ -60,10 +60,10 @@ size = Vector2(24, 16)
 [node name="GameManager" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("1_em5fd")
-camera_top_edge_coord = -400.0
-camera_bottom_edge_coord = 400.0
-camera_left_edge_coord = -400.0
-camera_right_edge_coord = 400.0
+camera_top_edge_coord = -120.0
+camera_bottom_edge_coord = 120.0
+camera_left_edge_coord = -280.0
+camera_right_edge_coord = 320.0
 
 [node name="Redirect Trigger" parent="GameManager" node_paths=PackedStringArray("target") instance=ExtResource("2_251u7")]
 target = NodePath("../../Area Trigger/Logic Gate Trigger")
@@ -99,11 +99,11 @@ player_number = 2
 
 [node name="Player 3" parent="Players" instance=ExtResource("5_1yee3")]
 position = Vector2(119, 5)
-player_number = 3
+player_number = 4
 
 [node name="Player 4" parent="Players" instance=ExtResource("6_4thsc")]
 position = Vector2(-90, -75)
-player_number = 4
+player_number = 3
 
 [node name="Goals" type="Node" parent="."]
 unique_name_in_owner = true
