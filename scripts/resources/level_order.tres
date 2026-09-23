@@ -55,14 +55,14 @@ metadata/_custom_type_script = "uid://btamrdnwipq4k"
 [sub_resource type="Resource" id="Resource_umixp"]
 script = ExtResource("1_w2ol4")
 level_name = "esy babi levil"
-unlocked = false
+unlocked = true
 level_path = "uid://cjva6jgpgkmgj"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
 [sub_resource type="Resource" id="Resource_nq7ab"]
 script = ExtResource("1_w2ol4")
 level_name = "IMPOSSIBLE"
-unlocked = false
+unlocked = true
 level_path = "uid://ccs8waigp5vis"
 metadata/_custom_type_script = "uid://btamrdnwipq4k"
 
